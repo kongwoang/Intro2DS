@@ -1,0 +1,12 @@
+HypSeek pinned reproducibility record (A1 + single-target A2.35 only)
+  bash run.sh help          Print this help; NO execution (default)
+  bash run.sh a1            Reconstruct Kaggle A1 environment and export evidence
+  bash run.sh a2-inha       Explicit real GPU inference for DUD-E/inha (not full A2)
+
+Run on a Kaggle GPU Notebook shell with Kaggle inputs mounted. The A2 runner
+requires a trusted author-provided pickle checkpoint and a single free T4.
+Copy a235_strict_smoke_candidate.py, a235_smoke_preflight.py and
+ a235_strict_state_guard.py alongside this run.sh before running a2-inha.
+
+A3, B and C have NOT been run. Full DUD-E/DEKOIS/LIT-PCBA are NOT implemented.
+The original notebook sources are archived separately. No Git writes in repo.
