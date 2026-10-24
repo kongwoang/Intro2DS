@@ -45,3 +45,46 @@ The `inha` result must **not** be compared directly with the published DUD-E mea
 The released author checkpoint was obtained separately from the main upstream source repository and has to be tracked by its SHA256; it must not be confused with a locally retrained checkpoint. Kaggle sessions can reset, so unsaved evidence, FASTA files, and in-memory environment state are not durable; every future scoring/training run must export its logs, per-target outputs, checkpoint hashes, and measured resource usage to persistent storage. The local replay script currently passes syntax and repository validation but has **not** been demonstrated end-to-end on a clean Kaggle GPU runtime. The validator's `run.sh` placeholder detection flags any file containing both angle-bracket characters, including valid shell redirection/heredoc syntax; using separate Python helpers avoided that false positive without changing the upstream evaluator.
 
 Only DUD-E target inventory and one `inha` inference have been verified; DEKOIS and LIT-PCBA benchmark data and full reproduction results require further checks. The published benchmark-level mean must not be treated as the expected score of an individual target. For the affinity-ranking/FEP pathway, the public package used here does not provide the required benchmark result and edge CSV artifacts, so that task is not reported as reproduced. The A1 `wall_clock_hours = 0.0` and `gpu_hours = 0.0` fields reflect the environment-verification-only reporting convention, **not** a measured claim that setup consumed no elapsed time. Subsequent training and evaluation summaries will record actual measured wall-clock and GPU-hour values.
+
+### A2.37 DUD-E pilot and GPU cost (2026-10-25)
+
+**Status:** PARTIAL REPRODUCTION — 5/102 DUD-E targets completed.
+
+Evaluation uses the official HypSeek VS checkpoint averaged over
+epochs 41–50. No model training or weight updates were performed.
+
+| Target | Ligands | AUROC | BEDROC80.5 | EF@1% |
+|---|---:|---:|---:|---:|
+| inha | 2343 | 0.799494 | 0.587056 | 36.325581 |
+| ampc | 2898 | 0.827778 | 0.214090 | 12.491379 |
+| sahh | 3512 | 0.995241 | 0.851876 | 48.003527 |
+| fabp4 | 2796 | 0.953515 | 0.667299 | 40.367781 |
+| pur2 | 2750 | 0.998333 | 0.944610 | 53.035714 |
+
+All five GPU runs passed. Evidence ZIPs were downloaded to
+the local 25-10 backup folder, with matching SHA256 hashes
+and successful ZIP integrity checks.
+
+**Cost inventory:**
+- DUD-E targets inventoried: 102/102.
+- Completed: 5; remaining: 97.
+- Ligands remaining: 1,419,237.
+- Five-pilot measured wall-clock total: 751.06 seconds.
+- Remaining time scenarios:
+  - Constant per-target runtime: 4.05 hours.
+  - Assumed 60-second overhead plus ligand-dependent cost: 12.27 hours.
+  - Same model with 50% buffer: 18.41 hours.
+  - Runtime proportional to ligand count: 20.71 hours.
+
+These are preliminary scenarios, not validated runtime predictions.
+The five completed targets are relatively small, and Kaggle
+GPU-hour accounting has not yet been established.
+
+**Decision:** Pause full DUD-E evaluation pending confirmation of
+resource budget and reproduction scope. DEKOIS, LIT-PCBA and A3
+are not included in the estimates.
+
+The five-target metrics are not the full 102-target DUD-E macro-average.
+
+**Cost evidence:** a237_dude_cost_estimation_20261025.zip
+was backed up locally and passed ZIP integrity verification.
