@@ -113,7 +113,7 @@ def execute(*, output_dir:Path, memory_limit_fraction:float=0.85)->dict:
     assert isinstance(loaded_state,dict) and 'model' in loaded_state
     # No warmstart paths, therefore task.build_model cannot load extra ckpts.
     task=tasks.setup_task(args)
-    model=task.build_model(args)  # May allocate CUDA for logit_scale! 
+    model=task.build_model(args)  # May allocate CUDA for logit_scale!
     strict_report=strict_apply_to_constructed_model(model,loaded_state['model'],expected_key_count=619)
     del loaded_state
     model.half()
