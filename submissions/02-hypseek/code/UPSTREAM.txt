@@ -1,0 +1,4 @@
+url    = https://github.com/jianhuiwemi/HypSeek
+commit = 65520f347ac98a2cf2d6f80c64873763211248cc
+
+notes  = Cloned from the official upstream GitHub repository and checked out to the pinned commit. The Uni-Core dependency was separately pinned to ace6fae1c8479a9751f2bb1e1d6e4047427bc134. Frozen upstream files were not modified.

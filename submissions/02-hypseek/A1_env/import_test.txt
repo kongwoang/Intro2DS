@@ -1,0 +1,10 @@
+fused_multi_tensor is not installed corrected
+fused_rounding is not installed corrected
+fused_layer_norm is not installed corrected
+fused_rms_norm is not installed corrected
+fused_softmax is not installed corrected
+Python: 3.11.8
+PyTorch: 2.7.0+cu118
+Torch CUDA: 11.8
+CUDA available: True
+HypSeek/Uni-Core imports: PASS
