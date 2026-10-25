@@ -1,6 +1,6 @@
 # Report — HypSeek (assignment: 02-hypseek)
 
-**Status as of 24 October 2026:** A1 environment verification and source-integrity checks have passed the current submission validator. A2 has one completed DUD-E/inha GPU smoke evaluation, not a full benchmark reproduction. A3, B, and C have not been run.
+**Status as of 25 October 2026:** A1 environment verification and source-integrity checks have passed the current submission validator. A2 is a **partial reproduction: 6/102 unique DUD-E targets completed** through A2.37/A2.38 (inha, ampc, sahh, fabp4, pur2, urok). The full published-reference DUD-E gate has not been evaluated. A3, B, and C have not been run.
 
 ---
 
@@ -20,9 +20,9 @@ The comparison source is Wang et al., *Learning Protein-Ligand Binding in Hyperb
 
 I used the author-shared screening checkpoint `checkpoint_avg_41-50_vs.pt` (SHA256 `d66859cd964e370df01d77697d517b7a5e52dbf821236a25622f326417c419d4`; 1,555,412,457 bytes), not the affinity-ranking checkpoint. Strict model loading succeeded with 619 state-dictionary keys and no missing or unexpected keys. The protein encoder is based on the `facebook/esm2_t12_35M_UR50D` model with cached snapshot revision `6fbf070e65b0b7291e7bbcd451118c216cff79d8`.
 
-A **single-target GPU smoke run for DUD-E/inha** completed. Its results were 2,343 ligands, including 43 positives, AUROC **0.79949444**, BEDROC80.5 **0.58705643**, and EF@1% **36.32558140**. Additional measured enrichment factors were EF@0.5% **54.48837209**, EF@2% **20.86788718**, and EF@5% **11.54414663**. The independent scikit-learn AUROC check agreed with the original metric computation. The recorded inference interval was approximately **137.08 seconds**; the measured PyTorch peak allocated GPU memory was approximately **361.9 MiB**, excluding framework/driver overhead and other allocations. This is **not** a measured full-run wall-clock or GPU-hour budget.
+An **earlier A2.35 single-target GPU smoke run for DUD-E/inha** completed. Its results were 2,343 ligands, including 43 positives, AUROC **0.79949444**, BEDROC80.5 **0.58705643**, and EF@1% **36.32558140**. Additional measured enrichment factors were EF@0.5% **54.48837209**, EF@2% **20.86788718**, and EF@5% **11.54414663**. The independent scikit-learn AUROC check agreed with the original metric computation. That historical run recorded an inference interval of approximately **137.08 seconds** and PyTorch peak allocated memory of approximately **361.9 MiB**. Later A2.37/A2.38 runs have distinct runtime measurements (see pilot section below). These timing measurements **must not** be treated as a measured full-run wall-clock or GPU-hour budget.
 
-The `inha` result must **not** be compared directly with the published DUD-E mean EF@1% of 51.44 to claim a reproduction gap: the reference covers 102 targets, whereas the smoke run covers one. A dataset inventory verified 102 DUD-E target directories and 101 distinct UniProt accessions mapping to those targets. The previous runtime reset removed unsaved GPU output artifacts and the 102-target FASTA staging backup; the numerical smoke findings remain in the execution record, but the full raw evidence package must be regenerated and saved persistently if required for submission. A full per-target CSV, aggregate DUD-E summary, DEKOIS evaluation, and LIT-PCBA evaluation are still pending. No aggregate relative gap or A2 gate verdict is claimed.
+The **six-target pilot** must **not** be compared directly with the published DUD-E mean EF@1% of 51.44 to claim a reproduction gap: the reference covers all 102 targets. A dataset inventory verified 102 DUD-E target directories and 101 distinct UniProt accessions. A2.37 and A2.38 evidence archives were reportedly downloaded, SHA256-checked, and ZIP-integrity-checked on Windows; their availability and content should be revalidated locally before incorporation into the final A2 submission. The previous runtime reset affected earlier unsaved artifacts, **not** these later backed-up pilots. The full 102-target per-target CSV, DUD-E macro summary, DEKOIS evaluation, and LIT-PCBA evaluation are pending. **No aggregate relative gap or A2 gate verdict is claimed.**
 
 ## A3 — smoke train, and what the real runs will cost
 
@@ -44,47 +44,37 @@ The `inha` result must **not** be compared directly with the published DUD-E mea
 
 The released author checkpoint was obtained separately from the main upstream source repository and has to be tracked by its SHA256; it must not be confused with a locally retrained checkpoint. Kaggle sessions can reset, so unsaved evidence, FASTA files, and in-memory environment state are not durable; every future scoring/training run must export its logs, per-target outputs, checkpoint hashes, and measured resource usage to persistent storage. The local replay script currently passes syntax and repository validation but has **not** been demonstrated end-to-end on a clean Kaggle GPU runtime. The validator's `run.sh` placeholder detection flags any file containing both angle-bracket characters, including valid shell redirection/heredoc syntax; using separate Python helpers avoided that false positive without changing the upstream evaluator.
 
-Only DUD-E target inventory and one `inha` inference have been verified; DEKOIS and LIT-PCBA benchmark data and full reproduction results require further checks. The published benchmark-level mean must not be treated as the expected score of an individual target. For the affinity-ranking/FEP pathway, the public package used here does not provide the required benchmark result and edge CSV artifacts, so that task is not reported as reproduced. The A1 `wall_clock_hours = 0.0` and `gpu_hours = 0.0` fields reflect the environment-verification-only reporting convention, **not** a measured claim that setup consumed no elapsed time. Subsequent training and evaluation summaries will record actual measured wall-clock and GPU-hour values.
+DUD-E target inventory and six distinct target evaluations have been recorded; DEKOIS and LIT-PCBA benchmark data and full reproduction results require further checks. The published benchmark-level mean must not be treated as the expected score of an individual target. For the affinity-ranking/FEP pathway, the public package used here does not provide the required benchmark result and edge CSV artifacts, so that task is not reported as reproduced. The A1 `wall_clock_hours = 0.0` and `gpu_hours = 0.0` fields reflect the environment-verification-only reporting convention, **not** a measured claim that setup consumed no elapsed time. Subsequent training and evaluation summaries will record actual measured wall-clock and GPU-hour values.
 
-### A2.37 DUD-E pilot and GPU cost (2026-10-25)
+### A2.37–A2.38 DUD-E pilot, evidence, and GPU cost (updated 2026-10-25)
 
-**Status:** PARTIAL REPRODUCTION — 5/102 DUD-E targets completed.
+**Status: PARTIAL REPRODUCTION — 6/102 unique DUD-E targets completed, 96 remaining.**
+The released **VS checkpoint** (`checkpoint_avg_41-50_vs.pt`), averaged over epochs 41–50, was used without training or weight updates. The 619/619 strict state-dict compatibility check passed. The metrics below were transcribed from previously verified A2.37/A2.38 pilot reports; **recheck each row against the original local evidence archives before making a submission claim**.
 
-Evaluation uses the official HypSeek VS checkpoint averaged over
-epochs 41–50. No model training or weight updates were performed.
+| Target | Ligands | AUROC | BEDROC80.5 | EF@1% | Run |
+|---|---:|---:|---:|---:|---|
+| inha | 2,343 | 0.799494438827 | 0.587056431044 | 36.325581395349 | A2.37; A2.38 equivalence pilot |
+| ampc | 2,898 | 0.827777777778 | 0.214090426290 | 12.491379310345 | A2.37 |
+| sahh | 3,512 | 0.995241316784 | 0.851876204292 | 48.003527336861 | A2.37 |
+| fabp4 | 2,796 | 0.953515011261 | 0.667299274834 | 40.367781155015 | A2.37 |
+| pur2 | 2,750 | 0.998333333333 | 0.944609940919 | 53.035714285714 | A2.37 |
+| urok | 10,005 | 0.972554914629 | 0.850445032233 | 59.313348001467 | A2.38 |
 
-| Target | Ligands | AUROC | BEDROC80.5 | EF@1% |
-|---|---:|---:|---:|---:|
-| inha | 2343 | 0.799494 | 0.587056 | 36.325581 |
-| ampc | 2898 | 0.827778 | 0.214090 | 12.491379 |
-| sahh | 3512 | 0.995241 | 0.851876 | 48.003527 |
-| fabp4 | 2796 | 0.953515 | 0.667299 | 40.367781 |
-| pur2 | 2750 | 0.998333 | 0.944610 | 53.035714 |
+The pilot covers **24,304 ligands across six unique targets**, with **1,409,232 ligands across 96 unevaluated DUD-E targets**, based on the 1,433,536-ligand benchmark inventory. The repeated INHA run is a numerical-equivalence check, **not** a seventh unique target. AUROC and EF@1% for INHA matched across A2.37/A2.38; this does not establish bit-for-bit identity of every intermediate array.
 
-All five GPU runs passed. Evidence ZIPs were downloaded to
-the local 25-10 backup folder, with matching SHA256 hashes
-and successful ZIP integrity checks.
+#### Execution measurements and provenance
 
-**Cost inventory:**
-- DUD-E targets inventoried: 102/102.
-- Completed: 5; remaining: 97.
-- Ligands remaining: 1,419,237.
-- Five-pilot measured wall-clock total: 751.06 seconds.
-- Remaining time scenarios:
-  - Constant per-target runtime: 4.05 hours.
-  - Assumed 60-second overhead plus ligand-dependent cost: 12.27 hours.
-  - Same model with 50% buffer: 18.41 hours.
-  - Runtime proportional to ligand count: 20.71 hours.
+- **A2.37:** Five individually evaluated targets; measured target wall-time sum **751.06 s** (inha 123.33 s, ampc 119.28 s, sahh 129.75 s, fabp4 185.51 s, pur2 193.19 s). These values are target measurements, not a complete GPU-hour budget.
+- **A2.38:** Single-model-load wrapper reusing the frozen evaluator, one NVIDIA Tesla T4 (`CUDA_VISIBLE_DEVICES=0`). Model load **5.117 s** once. INHA evaluation **85.811 s**; UROK evaluation **557.152 s**. UROK ligand `tqdm` took about **301 s**; the other **~256 s** in the evaluation interval remain unprofiled. INHA equivalence checked AUROC and EF@1% across runs.
+- All original A2.37 and A2.38 evidence was reported as saved in the Windows `25-10` backup folder and verified using SHA256 and ZIP integrity checks. The raw archives are **not included in this `REPORT.md`** or assumed to be Git-tracked.
+- **A2.38 INHA evidence:** `a238_inha_20261024T190944521030Z_evidence.zip`, SHA256 `7034c4bf8992dfcb739e1680dfc1e6a2e3f40a3fca94b8d374b08f9cbcb5b9e2`.
+- **A2.38 UROK evidence:** `a238_urok_20261024T190944521030Z_evidence.zip`, SHA256 `a0f1fc46cc786c7423291593c55ebe269d6bd1116b65f858106f302b4c740ee8`.
+- **A2.37 evidence:** Five per-target ZIPs and a cost-estimation archive were previously checked on Windows. Before promotion to submission evidence, record and verify each exact filename and SHA256 from the local backup folder rather than reconstructing names.
 
-These are preliminary scenarios, not validated runtime predictions.
-The five completed targets are relatively small, and Kaggle
-GPU-hour accounting has not yet been established.
+#### Compute cost and next decision
 
-**Decision:** Pause full DUD-E evaluation pending confirmation of
-resource budget and reproduction scope. DEKOIS, LIT-PCBA and A3
-are not included in the estimates.
+An earlier **five-target-only** estimate used 97 remaining targets and 1,419,237 remaining ligands. Those figures are **superseded** by the A2.38 UROK result and must not be presented as the current outstanding workload. A refreshed full-benchmark cost cannot be considered reliable from six relatively small pilots or from a single UROK throughput measurement. Project GPU quota is distinct from the assignment's approval/notification threshold.
 
-The five-target metrics are not the full 102-target DUD-E macro-average.
+The **newer assignment snapshot** refers to advance notification near a 5 GPU-hour estimate; an older local copy referenced less than 1 GPU-hour. Confirmation from the course lead (`@kongwoang`) is pending. In the meantime, no further GPU-intensive experiment is planned. The externally instrumented A2.40 profiler passed offline tests and **12/12 source landmarks**, but **has not been run on GPU**.
 
-**Cost evidence:** a237_dude_cost_estimation_20261025.zip
-was backed up locally and passed ZIP integrity verification.
+**Final A2 gate: NOT EVALUATED.** The published DUD-E mean EF@1% of **51.44** must be compared only against a complete 102-target reproduction under the approved benchmark definition, not an average over these six targets. DEKOIS, LIT-PCBA, and A3 smoke training remain pending.
