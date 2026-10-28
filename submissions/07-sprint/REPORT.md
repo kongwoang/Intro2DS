@@ -1,0 +1,142 @@
+# Report — SPRINT — Nguyen Hoang Khoi (id: 07-sprint)
+
+Update this as you go. Short prose per section, not bullet soup: we read this, and it is where you
+tell us things the JSON cannot.
+
+---
+
+## A1 — environment
+
+Everything runs on Google Colab under a Google AI Pro plan. On that plan only a **Tesla T4 (15 GB)**
+is selectable; A100, L4 and H100 require the Ultra plan, and there is no High-RAM option, so the
+runtime has **12 GiB RAM** and about 71 GB free disk at start (113 GB total, 43 GB taken by the Colab
+image). The GPU is not shared, but a runtime is reclaimed when the browser tab is idle or closed, and
+`/content` is wiped with it. All outputs are therefore written to Google Drive as they are produced.
+
+Colab now ships Python 3.13, and upstream pins `torch==2.4.1` and `scikit_learn==1.2.2`, which do not
+support it. I used `uv` only to fetch a CPython 3.11 interpreter (3.11.18) and built a plain
+`python -m venv` from it, then `pip install -e .` at upstream commit `ce5bc69`. Every pin resolved
+as written; nothing had to be moved or dropped. The lockfile is `pip freeze` of that venv
+(`A1_env/requirements.txt`, 237 lines). Later sessions rebuild the environment from that lockfile and
+`diff` the new freeze against it; both later sessions were identical (`diff` exit 0).
+
+The import test (`A1_env/import_test.txt`) gives torch 2.4.1+cu121, CUDA 12.1, `cuda.is_available()`
+True on the T4. One thing does not match upstream's intent: the code imports `pytorch_lightning`
+everywhere, but `pyproject.toml` pins only `lightning==2.4.0`, so `pytorch_lightning` is unpinned and
+resolves to **2.6.6**. That is the Lightning the code actually runs on. MMseqs2 is the static release
+`18-8cc5c` (commit `8cc5ce36…`), on PATH for `--similarity-threshold 0.9`.
+
+`code/frozen.sha256` lists 14 files: the whole `ultrafast/` evaluation path (`callbacks.py` with
+`eval_pcba`, `utils.py` with `CalcAUC`/`CalcBEDROC`/`CalcEnrichment`, the featurizers, `datamodules.py`,
+`model.py`, `modules.py`, `contrastive_loss.py`, `tdc_utils.py`, `saprot_utils.py`, `__init__.py`),
+`train.py` (where the evaluation callback is attached), `targets.txt`, `data/download_pcba.sh` and
+`configs/saprot_agg_config.yaml`. It was generated on Colab from a clean checkout
+(`git status --porcelain` empty), not on Windows, so line endings are upstream's.
+
+**Released training data.** `data/MERGED/huge_data/download.sh` fetched the corpus in 23 s (1.4 GB
+unpacked). The positive file passes `apply_variant.py --check-source`: 574,754 rows, digest
+`9d4c46c7abc2b00fa2ce630733007042eab0f15ba3095b73822ba79c3aff0866`. The same check on the negative file
+(64,361,902 rows) was OOM-killed (exit 137) on 12 GiB, so I verified it with
+`tools/verify_spec.py --stream-tsv` instead: SOURCE, COUNT and OUTPUT all PASS, digest
+`7f8478af877727eff460dbfa87108567425c42a72da6f0ac84543102fb7d5cc5`. Both logs are in `A1_env/`. The
+applier now streams large tables (`21a9b40`), so checkpoint C can build its files on this machine.
+
+## A2 — reproducing the published numbers
+
+**Gated metric, named before scoring and posted in issue #7:** LIT-PCBA mean **AUROC**, published
+value **73.4**, from **Table 2 of arXiv 2411.15418v2**, row "SPRINT (16M)". It is the first column of
+that table and the first metric named in the sentence that reports it ("outperform competitor methods
+in AUROC, BEDROC (alpha = 0.85), and across all enrichment factor thresholds"). The abstract claims
+"SOTA enrichment factors" without naming a threshold, so no single EF is the headline. The other
+columns of the same row (BEDROC 12.3, EF 0.5 % 15.90, EF 1 % 10.78, EF 5 % 5.29) are reported with
+their gaps below but not gated.
+
+**What is scored.** The released checkpoint is `checkpoints/sprint.ckpt` from the Google Drive link in
+`checkpoints/README.md`: 191,538,000 bytes, sha256
+`c34e030f6ef7458d31d12c3c92fd6cc01ce49cd6ca40e319ec3541d2e50cc25f`. The callback's BEDROC uses
+**alpha = 85.0** (`callbacks.py:131`), not 80.5; the paper writes "alpha = 0.85", which I take to be a
+typo for 85. EF is computed only at 0.5, 1 and 5 %, so `ef_0.02` stays empty in `per_target.csv`.
+
+**LIT-PCBA source.** Upstream's `data/download_pcba.sh` fetches
+`http://drugdesign.unistra.fr/LIT-PCBA/Files/full_data.tgz`, which on 2026-10-27 redirects to a
+**404**; the group's current page links `.../downloads/datasets/LIT-PCBA_full.tar.gz`, which also
+fails (wget exit 8, 0 bytes). The script does not check for this and still prints "Download and
+extraction completed." with exit 0, leaving `data/lit_pcba` with no target directories. The original
+archive was supplied by the lead (`litpcba-full-data` release: 53,808,890 bytes, sha256
+`93467a5b2a51d303ae7a5e84aa66aae7f371e0502adb006d24aa68905b2b9a7d`); my copy matches. Extracted the
+way `download_pcba.sh` does, it gives exactly the 15 directories of `targets.txt`, with 10,033 actives
+and 2,798,737 inactives, 2,808,770 lines in all. This is the **SMILES release**, not the preprocessed
+LMDB form used elsewhere in the study (2,807,612 molecules); the two are not the same benchmark.
+
+`eval_pcba` labels a molecule active when its SMILES is in the set read from `actives.smi`, so 120
+lines of `inactives.smi` whose SMILES also appear among the actives are scored as actives: the
+evaluator sees **10,153** actives, not 10,033 (for example ALDH1 7,168 → 7,199). `n_actives` in
+`per_target.csv` is the count the evaluator used, produced by `count_pcba.py`, which reads the files
+exactly as `eval_pcba` does.
+
+**Status: not scored yet.** The run cannot fit on the Colab disk (see Problems). The lead will run
+`code/portable/sprint_portable.ipynb` on an institutional machine (RTX A5000 24 GB, 147 GB RAM,
+1.9 TB free); its step 8 scores the checkpoint and `parse_pcba_log.py` writes `per_target.csv`.
+
+## A3 — smoke train, and what the real runs will cost
+
+**Preprocessing before a single training step.** SPRINT featurises the whole MERGED corpus into two
+LMDB caches before it trains or scores anything. Measured on the Colab T4 with upstream's own code on
+samples and extrapolated (`code/colab_probe/probe_result.json`): the Morgan cache is 43.5 GB and
+0.83 CPU-hours, the SaProt per-residue cache 25.3 GB and 3.18 T4-hours, plus 2.6 GB of SaProt weights —
+about **4 hours and 72 GB**. On this corpus that is a cost of the architecture in its own right, of the
+same order as training itself.
+
+**The cache is arm-independent.** Both caches are built from `id_to_smiles.npy` and
+`id_to_saprot_sequence.npy` only (`datamodules.py:1334-1338`, `1368-1369`); the variants replace only
+the training TSVs. So one build serves A2, A3, B and both C variants, it is not part of the per-arm
+cost, and it cannot be a source of difference between B and C. The portable notebook builds it once as
+its own step (`build_cache.py`, with a record count check before it is marked complete) and skips it
+afterwards.
+
+**What will be measured.** On the lead's machine the notebook runs (a) the smoke train: 1 epoch of
+`--task merged --model-size large --ship-model --similarity-threshold 0.9 --replicate 0 --no-wandb`,
+without `--eval-pcba`, on 36 of the 312 targets that carry positives (seed 0, every row of theirs in
+all six TSVs), followed by a reload of `ship_model.ckpt` through upstream's own `--epochs 0
+--checkpoint` path; and (b) one real epoch of the same command on the full corpus, which gives steps
+per second and the epoch wall clock that B (15 epochs) and C are budgeted from. What stops a run is a
+fixed epoch count (`--epochs 15`); there is no early stopping in the ship-model path.
+
+## B — retrain on the released training data
+
+## C — retrain on the supplied variants
+
+## Changes to upstream code
+
+None. `code/changes.diff` is empty.
+
+## Problems
+
+- **The Colab disk is too small for SPRINT's feature caches, for scoring and for training alike.**
+  SPRINT caches every feature as uncompressed float32 in LMDB before training or evaluating. Measured
+  with upstream's own featurizer code on samples (`probe_cache.py`, result in
+  `MyDrive/sprint/a2/probe_result.json`), a 2048-float Morgan vector costs **12.3 KB on disk, not
+  8 KB**: LMDB stores each 8 KB value in three 4 KB overflow pages. That gives MERGED Morgan
+  (3,529,822 SMILES, `featurizers.py:219`) **43.5 GB** and 0.83 h of CPU, MERGED SaProt per-residue
+  (9,394 proteins, 4,926,970 residues, 5,125 B per residue, `featurizers.py:252`) **25.3 GB** and
+  3.18 h of T4, plus 2.6 GB of SaProt weights: **71.4 GB before anything is trained or scored**,
+  against 61.4 GB free on the Colab T4 runtime. The per-target LIT-PCBA caches
+  (`data/lit_pcba/<target>/Morgan_features.lmdb`, also 12.3 KB per unique SMILES) are released as
+  soon as the next target's featurizer is created and deleting one frees its space, so deleting each
+  target after scoring would cap them at the largest target (≤ 4.5 GB) — but that cannot help while
+  the MERGED caches alone do not fit. The earlier 79.8 GB estimate assumed 8 KB per molecule and was
+  low. Raised in issue #7.
+- **LIT-PCBA is gone from both documented locations** and `download_pcba.sh` reports success anyway
+  (above). Checked 2026-10-27.
+- **`pytorch_lightning` is unpinned** while `lightning` is pinned; the code runs on
+  pytorch-lightning 2.6.6.
+- **The paper's BEDROC alpha (0.85) disagrees with the code (85.0).**
+- **120 inactive lines duplicate an active SMILES** and are scored as actives (above).
+- **`apply_variant.py --check-source` cannot hold the 64.4 M-row negative file in 12 GiB**; verified
+  with `verify_spec.py --stream-tsv` instead (now fixed upstream of us in `21a9b40`).
+- **Negatives are sampled once, not per epoch.** `MergedDataset.update_epoch_data()` is meant to
+  redraw the 3:1 negatives each epoch through `on_epoch_end`, but Lightning never calls a Dataset's
+  `on_epoch_end`, so every epoch sees the same negatives. Not changed.
+- **An epoch is not 64.9 M rows.** Each epoch uses all positives plus 3 × as many sampled negatives
+  (`neg_sample_ratio=3`, `datamodules.py:1172`), so its size is about 4 × the positive count, not the
+  full negative table. A3 will measure it.

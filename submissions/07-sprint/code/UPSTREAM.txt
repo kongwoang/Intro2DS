@@ -1,0 +1,6 @@
+# Fill both lines exactly. The commit SHA is what makes your run reconstructible.
+url    = https://github.com/abhinadduri/panspecies-dti
+commit = ce5bc698fcedba5b37cbaf60f876a88ea4cdb051
+
+# How you got it, if not a plain clone (release tarball, fork, zip from the paper page):
+notes  = plain git clone, HEAD of default branch on 2026-10-24

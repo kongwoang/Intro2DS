@@ -1,0 +1,10 @@
+MERGED SMILES               : 3,529,822
+MERGED proteins kept         : 9,394 of 9,394  (residues 4,926,970, max 1023, mean 524)
+LIT-PCBA molecules (lines)   : 2,808,770
+Morgan LMDB, MERGED          :   28.9 GB
+SaProt LMDB, MERGED          :   25.2 GB
+Morgan LMDBs, LIT-PCBA       :   23.0 GB
+SaProt weights               :    2.6 GB
+TOTAL needed (raw payload)   :   79.8 GB
+free on /content now         :   61.1 GB
+DOES NOT FIT

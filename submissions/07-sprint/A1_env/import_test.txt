@@ -1,0 +1,9 @@
+ultrafast: /content/panspecies-dti/ultrafast/__init__.py
+torch.__version__: 2.4.1+cu121
+torch.version.cuda: 12.1
+torch.cuda.is_available(): True
+device: Tesla T4
+pytorch_lightning: 2.6.6
+lightning: 2.4.0
+sklearn: 1.2.2 | rdkit: 2023.09.5
+numpy: 1.26.4 | pandas: 2.1.4
