@@ -4,7 +4,7 @@
 |---|---|
 | **Model** | SPRINT (MLSB @ NeurIPS 2024) |
 | **Upstream repository** | https://github.com/abhinadduri/panspecies-dti |
-| **Benchmarks** | the DTI benchmarks the repository evaluates on (`--task`), and the Lit-PCBA target list in `targets.txt`; list in your report exactly what you ran |
+| **Benchmarks** | LIT-PCBA only, over the full target list (`--target-protein-id "all"`). The repository also evaluates DAVIS, BindingDB, BIOSNAP and the TDC leaderboard, but each needs a checkpoint trained on that task and only the MERGED/LIT-PCBA models are released, so those are out of scope — do not score them |
 | **Your directory** | `submissions/07-sprint/` |
 | **Your branch** | `sub/07-sprint` |
 
@@ -48,6 +48,14 @@ We hold the released corpus and confirmed the training files are TSVs of `ligand
 
 **This is the largest corpus in the study: about 64.9 million training rows.** Your A3 cost extrapolation matters more here than for anyone else, because we will decide the scope of your B and C runs from it. If a full run is impractical, say so at A3 with your numbers and we will reduce the scope — that is a normal outcome, not a failure.
 
+**For A3, a "group" here is a target, not a slice of rows.** Take a few dozen of the 312 targets that carry positives and keep every row belonging to them, so the positive-to-negative structure of a target survives. Download the full MERGED corpus even so — `--check-source` needs the whole file — and **leave the MMseqs2 filter at 0.9**: it is part of the path you are smoke-testing and it is cheap next to training.
+
+**Checkpoint B cannot be resumed, and alone among these models that is a real constraint.** `train.py` calls `trainer.fit(model, datamodule=datamodule)` with no `ckpt_path`, so Lightning cannot restore the optimizer, the schedule or the epoch counter; `--checkpoint` only loads weights and then starts a fresh schedule from epoch 0, which is a different recipe. An interrupted run has to be started again.
+
+**That does not make a full run expensive by itself.** The row count is large but the model is small, and the featurizers preload into an LMDB-backed store rather than running a protein language model per batch, so an epoch is a throughput question, not a given. Measure it: at `batch_size` 64 an epoch is on the order of a million steps, so **report steps per second and the wall clock of one real epoch on the full corpus**, and where your data sits — a network drive will bound you long before the GPU does. Then 15 epochs is arithmetic, and we decide from it.
+
+If that arithmetic exceeds the uninterrupted time you can get, say so at A3 and propose passing `ckpt_path` to `trainer.fit` as a documented diff in `code/changes.diff`. It is a one-line change and it is defensible — but only if the **same patched code runs at B and at C**, and only if you report how many times each arm was interrupted, because a resume boundary is a place where two arms can stop being identical.
+
 This model predicts binary interaction from sequence rather than ranking within a pocket, so the variants were built to preserve the **positive-to-negative ratio exactly** (identical to eight decimal places between the two variants). Do not resample or rebalance the classes: that would change the thing the variants hold fixed.
 
 **The README's own SPRINT command omits `--task merged`, and the config default is `task: davis`.** Run verbatim it trains on DAVIS, your variant file is never opened, and nothing anywhere says so. Pass the task explicitly. `configs/saprot_agg_config.yaml` also defaults to `model_size: "small"` and `epochs: 250`, so the flags are not optional decoration: without them you train the wrong model for sixteen times the budget. The command is
@@ -58,6 +66,8 @@ ultrafast-train --exp-id LitPCBA --config configs/saprot_agg_config.yaml \
     --target-protein-id "all" --similarity-threshold 0.9 \
     --eval-pcba --no-wandb --replicate 0
 ```
+
+**There is no evaluation-only entry point, so A2 needs care.** `--eval-pcba` adds a callback whose hook is `on_validation_epoch_end`, and nothing in the repository calls `trainer.validate()`. To score the released checkpoint you therefore start a run with `--checkpoint <the released file>` and read the first `[PCBA Eval - Epoch 0]` block the callback prints. Lightning runs a sanity-check validation **before** the first optimizer step, so that block should be the released weights and nothing else — but **verify it from your log** and say in `REPORT.md` whether any training step preceded it. If the first block only appears after an epoch of training, then the released checkpoint cannot be scored through this repository at all: open an issue, and A2 becomes a `blocked` gate. Keep it cheap with `--epochs 1` and leave `--ship-model` off at A2.
 
 **The seed flag is `--replicate` (alias `--r`), not `--seed`.** `train.py` calls `torch.manual_seed(config.replicate)` and `np.random.seed(config.replicate)`; the default is 0. Pass it explicitly and keep it identical at B and C. `--no-wandb` matters too: without it the run logs to the project `ConPlexTrain` from the config.
 
@@ -71,8 +81,13 @@ That callback prints, per target, AUROC, BEDROC and EF at 0.005, 0.01 and 0.05 �
 
 # Checkpoint A — environment, reproduction, smoke train
 
-**One pull request containing all three parts.** Total cost: under one GPU-hour. Nothing expensive
-happens until this is merged.
+**One pull request containing all three parts.** Nothing expensive happens until this is merged.
+
+The cost here is A2, and it scales with how many benchmark sets your model reports — a model with
+six of them has cost 2.7 GPU-hours, so treat **a few GPU-hours** as normal and report what you
+actually used. What checkpoint A must not do is approach the cost of a retrain. If your scoring
+looks like it will run past roughly five GPU-hours, say so in the pull request before you spend it,
+rather than after.
 
 ## A1 — environment  → `A1_env/`
 
@@ -92,6 +107,47 @@ benchmarks. For this repository that means the evaluation path and its metric fu
 path moved under your feet between checkpoints. If your repository prints only macro means and you
 need the per-target dump that contract rule 3 allows, **apply it before you generate this file** —
 otherwise the checksum describes code that never scored anything.
+
+### What scoring these benchmarks actually costs
+
+Measured, so you can tell a slow setup from an expensive job. The libraries are:
+
+| benchmark | targets | molecules scored |
+|---|---:|---:|
+| DUD-E | 102 | 1,433,536 |
+| DEKOIS 2.0 | 81 | 100,342 |
+| LIT-PCBA | 15 | 2,808,770 raw / 2,807,612 processed |
+
+**LIT-PCBA's own split overlaps.** 120 lines in the `inactives.smi` files carry a SMILES that also
+appears in an `actives.smi` — ALDH1 alone goes from 7,168 active lines to 7,199 molecules an
+evaluator that labels by SMILES membership will call active. Whether your evaluator resolves those
+as active, inactive or duplicate depends on how it builds its label, so **put the count your own
+evaluator used in `n_actives`**, not the line count of the file, and say in `REPORT.md` which rule
+it applied. Do not deduplicate the benchmark.
+
+The two LIT-PCBA figures are not a typo: the released SMILES files hold 10,033 actives and
+2,798,737 inactives, and one of the processed LMDB releases built from them holds 1,158 fewer
+molecules. Report which form you scored.
+
+**The upstream LIT-PCBA download is dead.** `drugdesign.unistra.fr/LIT-PCBA/Files/full_data.tgz`
+redirects to `lab.drugdesign.unistra.fr` and returns 404, as does the `LIT-PCBA_full.tar.gz` link on
+the group's current page — checked 2026-10-27. Scripts that fetch it without checking, which
+includes at least one upstream `download_pcba.sh`, print success and leave you an empty directory.
+We hold the original archive (`full_data.tgz`, 53,808,890 bytes, sha256
+`93467a5b2a51d303ae7a5e84aa66aae7f371e0502adb006d24aa68905b2b9a7d`, md5
+`46d7573a9cdbb0e62140433c565cee55`), fetched before the link broke; ask in your issue rather than
+looking for a re-host. Note that the processed LMDB copies circulating with the DrugCLIP-family
+releases are **not** interchangeable with it: a model that reads `actives.smi` cannot use them.
+
+One Uni-Mol-based evaluator in this study scored all of DUD-E in **0.53 GPU-hours on an RTX 3060**,
+which is **1.3 ms per molecule**. If your own rate is an order of magnitude worse than that, the
+problem is your setup and not the benchmark: profile one target before you spend a quota on all of
+them. The usual suspects are a `num_workers` that does not match the machine (eight workers on two
+vCPUs is slower than none), fp16 not actually being active, and a dataloader rebuilt per target.
+
+`num_workers` and batch size are execution knobs, not metrics; set them to suit your machine and
+record what you used. Anything that changes **what** is computed has to be proved harmless: re-score
+one target you have already done and show the per-target numbers unchanged.
 
 ### Verify your download now
 
@@ -135,6 +191,22 @@ is gated — so scoring more than you were asked to can never block you.
 
 **The gate is 10 % relative on that metric.** Outside it: open an issue with your evidence and stop.
 Do not go on to A3. A documented non-reproduction is a real result and is not your fault.
+
+**If no published number is reachable from published artifacts at all** — the checkpoint the paper
+scored was never released, or the benchmark files its evaluator reads were never released — then say
+so in `published_reference.blocked` on the gated entry, with which artifact is missing and where you
+looked. That entry then passes on the explanation instead of on a gap. Do not reconstruct the
+missing artifact from a third-party source and compare that to the paper: a number from a rebuilt
+benchmark is not a reproduction, and presenting it as one would be worse than reporting nothing.
+Open an issue first either way.
+
+**If the paper reports nothing for a benchmark you scored** — which happens, since we ask for
+benchmarks a paper does not always cover — say so in `published_reference.unpublished`, naming the
+tables you checked. That entry keeps its metrics and its `per_target.csv` and needs no gap. Never
+attribute another method's number to this one, and do not gate on it.
+
+**`results` is for benchmarks you scored.** A benchmark you could not run at all does not belong
+there as an empty entry; it belongs in `REPORT.md`, said plainly, with what was missing.
 
 Deliver `summary.json`, `per_target.csv` and `log.txt`.
 

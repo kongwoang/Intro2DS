@@ -58,6 +58,14 @@ M = [
           "test/evaluation script",
    notes="This model is the origin of a family of later methods, so its evaluation code is the one "
          "several other repositories inherit. Be especially careful not to modify it.\n\n"
+         "**A session that dies does not cost you the run.** Uni-Core restores from "
+         "`checkpoint_last.pt` in `--save-dir` on its own: `restore_file` defaults to that name, "
+         "and because none of the `--reset-*` flags are set it brings back the optimizer, the LR "
+         "scheduler and the dataloader position, not just the weights. So B and C can be run in "
+         "chunks — as long as **`--save-dir` lives on storage that survives the session**, and you "
+         "never delete `checkpoint_last.pt`. Say in your report how many times each arm was "
+         "resumed. If you are on one GPU instead of four, that is what makes the long wall clock "
+         "survivable.\n\n"
          "**`test_dude` prints only the macro means.** It loops over targets, collects `auc_list` "
          "and the EF dictionaries, and prints `np.mean` of each — the per-target values and the "
          "target names never reach the log. `per_target.csv` therefore needs the print-only patch "
@@ -82,8 +90,14 @@ M = [
  dict(id="02-hypseek", name="HypSeek", venue="AAAI 2026",
    repo="https://github.com/jianhuiwemi/HypSeek",
    artifacts="The repository consumes the training corpus released by LigUnity "
-             "(figshare 10.6084/m9.figshare.27966819, `train_label.zip` plus the blend LMDBs). A "
-             "checkpoint is provided by the repository.",
+             "(figshare 10.6084/m9.figshare.27966819, `train_label.zip` plus the blend LMDBs). "
+             "**It publishes no checkpoint of its own and links none** — see the notes below for "
+             "what exists and what to do about it. The processed benchmarks come from LigUnity "
+             "too: Dekois 2.0 from figshare 10.6084/m9.figshare.27967422 (`DEKOIS_2.0x.zip`, "
+             "2,599,906,193 bytes, md5 `bc334226eb8dbdedf00473ac7d2e9b10`), and DUD-E with "
+             "LIT-PCBA from the DrugCLIP Google Drive release, folder "
+             "`1zW1MGpgunynFxTKXC2Q4RgWxZmg6CInV`. The benchmark index JSONs alone are not "
+             "enough; you need these processed trees.",
    benchmarks="DUD-E, DEKOIS 2.0, and the FEP sets the repository evaluates on",
    replaces="both `train_label_blend_seq_full.json` and `train_label_pdbbind_seq.json` in the "
             "training data directory",
@@ -106,12 +120,70 @@ M = [
          "source-only on PyPI and will try to compile against your CUDA toolchain; nothing here "
          "imports it either, so if that build fails, drop the line. Record both in "
          "`code/changes.diff`.\n\n"
-         "**`train.sh` takes a mode, and you want `CASF`.** `bash train.sh CASF` validates on "
-         "CASF-2016 and sets `--best-checkpoint-metric valid_bedroc --maximize-best-checkpoint-"
-         "metric`, so the repository's own rule is best-by-`valid_bedroc`; score that and say so. "
-         "`bash train.sh FEP` passes `--disable-validation` and sets no best-checkpoint metric, so "
-         "it produces no best checkpoint at all — it is the affinity-ranking configuration, not the "
-         "screening one.\n\n"
+         "**Both checkpoints exist, but not where the paper tells you to look.** The README names "
+         "`checkpoint_avg_41-50_vs.pt` for DUD-E and LIT-PCBA and `checkpoint_avg_41-50_rk.pt` "
+         "for FEP and links neither; the repository has no releases; and "
+         "`huggingface.co/THU-ATOM/HypSeek-AIRDD` holds only the ranking one. The author posted a "
+         "Google Drive folder with **both** in a comment on upstream issue 3 "
+         "(`github.com/jianhuiwemi/HypSeek/issues/3`, 2026-07-23). Use those, and record the "
+         "SHA256 of each file you downloaded. Note in `REPORT.md` that the artifact is reachable "
+         "only from an issue thread and not from the paper, the README or any release — that is a "
+         "finding about the release and it is worth one sentence.\n\n"
+         "What you must still not do is **substitute**: not the ranking checkpoint for screening, "
+         "and not the `fengb/LigUnity_VS` weights, which are a different architecture behind a "
+         "near-identical filename.\n\n"
+         "**The affinity-ranking side is still blocked, for a separate reason.** "
+         "`test_fep_target` reads `bench/fep/<target>/result_dG.csv` and "
+         "`bench/jacs_set/<target>_edges.csv` (or `bench/merck/...`) before it computes anything, "
+         "and neither HypSeek nor LigUnity publishes those files. The LMDBs and `FEP/"
+         "fep_labels.json` are published and do match each other; the CSVs the evaluator needs "
+         "are not. **Do not rebuild them** from Uni-FEP-Benchmarks or the Schrodinger set: the "
+         "ligand SMILES do not correspond one-to-one, and a correlation computed on a rebuilt "
+         "benchmark is not a reproduction of the published one.\n\n"
+         "So **A2 is an ordinary reproduction on the screening side.** Score "
+         "`checkpoint_avg_41-50_vs.pt` with the unmodified evaluator on DUD-E, DEKOIS and "
+         "LIT-PCBA — all three read only published LMDBs plus the index JSONs — and gate on a "
+         "DUD-E metric with a real `relative_gap_pct`. DUD-E has 102 targets and is what the "
+         "paper leads with; its reported early enrichment is 51.44. Use the screening checkpoint "
+         "for all three: DEKOIS 2.0 is a screening benchmark like DUD-E, and the README omits it "
+         "only because it does not mention DEKOIS at all.\n\n"
+         "The ranking checkpoint is for FEP and nothing else, and **FEP stays blocked** for the "
+         "separate reason below — so if you report a FEP entry, that entry carries `blocked` and "
+         "is not the gated one. Do not score DUD-E with the ranking checkpoint: that was a "
+         "workaround for a missing artifact, and the artifact is not missing.\n\n"
+         "If one stage ends up scored with two different checkpoints, put each SHA256 in "
+         "`results[].checkpoint_sha256` instead of forcing both into `run.checkpoint_sha256`.\n\n"
+         "Checkpoints B and C are unaffected, and this is why they matter more here than "
+         "elsewhere: they train from scratch, they never needed a released checkpoint, and the "
+         "comparison between them is internal to your own runs.\n\n"
+         "One thing to watch in that evaluator: `test_dude` wraps each target in "
+         "`except ValueError` and **skips it with only a warning** when a pocket comes back empty. "
+         "A macro mean over 99 targets looks exactly like one over 102. Count the targets that "
+         "actually scored, put that number in `n_targets`, and grep your log for `Skipping`.\n\n"
+         "**The checkpoint rule is an average of the last ten epochs, not the best one.** The "
+         "released files are named `checkpoint_avg_41-50`, `train.sh` runs `--max-epoch 50` and "
+         "keeps `--keep-last-epochs 10`, and those two facts are one fact: the retention policy "
+         "exists so that epochs 41-50 can be averaged. So B and C must average their own epochs "
+         "41-50, and `checkpoint_best.pt` — which CASF mode does produce — is not what the paper "
+         "scored. **Uni-Core ships no averaging utility**, so you will write that step yourself: "
+         "keep it byte-identical between B and C, put it in `run.sh`, and say in `REPORT.md` that "
+         "the averaging is your implementation of what the filename describes. At A2 your "
+         "`checkpoint_rule` describes the released artifact rather than a choice of yours, and CI "
+         "no longer requires it to match the rule you use for training.\n\n"
+         "**`train.sh` takes a mode, and you want `CASF`.** That is the mode the screening model "
+         "is trained in: it validates on CASF-2016 and sets `--best-checkpoint-metric "
+         "valid_bedroc`, which is what produces `checkpoint_best.pt` — useful to have, but not "
+         "the artifact to score, per the paragraph above. `bash train.sh FEP` passes "
+         "`--disable-validation` and sets no best-checkpoint metric at all; it is the "
+         "affinity-ranking configuration, not the screening one.\n\n"
+         "**A session that dies does not cost you the run.** Uni-Core restores from "
+         "`checkpoint_last.pt` in `--save-dir` on its own: `restore_file` defaults to that name, "
+         "and because none of the `--reset-*` flags are set it brings back the optimizer, the LR "
+         "scheduler and the dataloader position, not just the weights. So B and C can be run in "
+         "chunks — as long as **`--save-dir` lives on storage that survives the session**, and you "
+         "never delete `checkpoint_last.pt`. Say in your report how many times each arm was "
+         "resumed. If you are on one GPU instead of four, that is what makes the long wall clock "
+         "survivable.\n\n"
          "**Two placeholders will stop you before anything runs**: `save_root=\"/save_root\"` in "
          "`train.sh` is an absolute path at the filesystem root, which `mkdir -p` cannot create "
          "without root, and `DATA_ROOT=/path/test_datasets` in `test.sh` is not a real path. Set "
@@ -161,6 +233,13 @@ M = [
          "of three. If your A3 estimate shows three `sp` runs do not fit your budget, say so in "
          "the pull request and propose `emb`, which is a smaller configuration — do not switch on "
          "your own.\n\n"
+         "**A session that dies does not cost you the run.** Uni-Core restores from "
+         "`checkpoint_last.pt` in `--save-dir` on its own: `restore_file` defaults to that name, "
+         "and because none of the `--reset-*` flags are set it brings back the optimizer, the LR "
+         "scheduler and the dataloader position, not just the weights. So B and C can be run in "
+         "chunks — as long as **`--save-dir` lives on storage that survives the session**, and you "
+         "never delete `checkpoint_last.pt`. Say in your report how many times each arm was "
+         "resumed.\n\n"
          "**Score `checkpoint_last.pt`, not the best checkpoint.** `scripts/train.sh` passes "
          "`--keep-best-checkpoints 8`, so a best checkpoint will be sitting right next to it, but "
          "the paper and the README both report the last one. State that rule and its source in "
@@ -218,6 +297,10 @@ M = [
          "is not a benchmark. Uncomment `dude` and `litpcba` and drop `default_vs` from the list; "
          "that edit belongs in `code/changes.diff` with its one-line justification. Run verbatim it "
          "would hand you confident numbers for the wrong data.\n\n"
+         "**A session that dies does not cost you the run**, but you have to ask for the resume: "
+         "`python train.py checkpoint_name=<name>` continues from a saved checkpoint, as the README "
+         "documents. Keep `checkpoints/ConGLUDe/` on storage that survives the session, and say in "
+         "your report how many times each arm was resumed.\n\n"
          "**Pass `logger=null` when you train.** `configs/train.yaml` defaults to `logger: wb`, so "
          "a training run will try to log to Weights & Biases and will upload the resolved config, "
          "variant name included, to whatever workspace is configured on the machine.\n\n"
@@ -230,10 +313,22 @@ M = [
          "**Cost: `max_epochs: 500` with early stopping at `patience: 50`.** Report the per-epoch "
          "time and the epoch your B run actually stopped at. B and C may stop at different epochs; "
          "that is the model's own rule, so record it and do not override it.\n\n"
-         "**Only EF@5% is computed.** `model.py` builds `VirtualScreeningMetrics(ef_fractions="
-         "[0.05])`, so leave `ef_0.005`, `ef_0.01` and `ef_0.02` empty and do not add cutoffs. "
-         "BEDROC is at alpha 80.5. The metric class writes a per-target CSV itself, so "
-         "`per_target.csv` needs no patch — point at the file it produces.\n\n"
+         "**Which EF cutoffs you get depends on the path.** `model.py` builds "
+         "`VirtualScreeningMetrics(ef_fractions=[0.05])` for the structure-based train and "
+         "validation loops, but the **test** path and the ligand-based loops construct it with "
+         "its defaults, which are `[0.005, 0.01, 0.05]`. So fill `ef_0.005`, `ef_0.01` and "
+         "`ef_0.05` from the test run and leave only `ef_0.02` empty. BEDROC is at alpha 80.5. "
+         "The metric class writes a per-target CSV itself when `save_per_target_csv` is on, so "
+         "`per_target.csv` needs no patch to the evaluator — point at the file it produces. It "
+         "carries no `n_actives` or `n_total`, though, and those are required: build them "
+         "**outside the repository** from the benchmark `actives.txt` and `inactives.txt` and "
+         "join on the protein column. Doing it that way leaves the evaluator untouched, which "
+         "is worth more than the convenience of adding two columns inside it.\n\n"
+         "**Process `SB_train_val` once and reuse it.** The variants touch only the LB corpus, "
+         "so SB must be identical in B and in every C run — and `process_data.py` downloads PDB "
+         "files from RCSB, which can return something different on a later day. Process it once, "
+         "record the hashes of what it produced, and reuse that tree. Only the LB `processed/` "
+         "tree is regenerated per arm, because only LB changes.\n\n"
          "The repository also ships agent command files under `.claude/`. If you use them, the "
          "evaluation path and the configs are still yours to keep fixed, and `code/frozen.sha256` "
          "is what will catch it if they are not."),
@@ -269,6 +364,13 @@ M = [
          "you used. Only the primary "
          "ligand field was filtered when the variants were built; `decoy_smi` was left untouched, "
          "deliberately, so that your variants differ from the other corpora's in one way only.\n\n"
+         "**A session that dies does not cost you the run.** Uni-Core restores from "
+         "`checkpoint_last.pt` in `--save-dir` on its own: `restore_file` defaults to that name, "
+         "and because none of the `--reset-*` flags are set it brings back the optimizer, the LR "
+         "scheduler and the dataloader position, not just the weights. So B and C can be run in "
+         "chunks — as long as **`--save-dir` lives on storage that survives the session**, and you "
+         "never delete `checkpoint_last.pt`. Say in your report how many times each arm was "
+         "resumed.\n\n"
          "**The README invites you to score both released checkpoints and keep whichever performs "
          "best for your use case. Do not do that here.** Choosing a checkpoint by its score on the "
          "benchmark you are reporting is how a number stops meaning anything. Pick the one the "
@@ -307,6 +409,13 @@ M = [
          "path, not the predecessor's.\n\n"
          "The README mentions optional HomoAug augmentation. **Do not use it** unless the paper's "
          "main results do; if they do, use it identically at B and C and say so.\n\n"
+         "**A session that dies does not cost you the run.** Uni-Core restores from "
+         "`checkpoint_last.pt` in `--save-dir` on its own: `restore_file` defaults to that name, "
+         "and because none of the `--reset-*` flags are set it brings back the optimizer, the LR "
+         "scheduler and the dataloader position, not just the weights. So B and C can be run in "
+         "chunks — as long as **`--save-dir` lives on storage that survives the session**, and you "
+         "never delete `checkpoint_last.pt`. Say in your report how many times each arm was "
+         "resumed.\n\n"
          "**The README has no numbers — its results are images.** `published_reference` must come "
          "from the paper (AAAI 2025, 39:17041-17049, or arXiv 2407.19790). Do not read a value off "
          "`figures/accuracy.png`.\n\n"
@@ -330,8 +439,10 @@ M = [
    artifacts="The MERGED training corpus is fetched by `data/MERGED/huge_data/download.sh`. It "
              "unpacks to TSV files plus three `id_to_*.npy` lookup maps. Checkpoint links are in "
              "`checkpoints/README.md`.",
-   benchmarks="the DTI benchmarks the repository evaluates on (`--task`), and the Lit-PCBA target "
-              "list in `targets.txt`; list in your report exactly what you ran",
+   benchmarks="LIT-PCBA only, over the full target list (`--target-protein-id \"all\"`). The "
+              "repository also evaluates DAVIS, BindingDB, BIOSNAP and the TDC leaderboard, but "
+              "each needs a checkpoint trained on that task and only the MERGED/LIT-PCBA models "
+              "are released, so those are out of scope — do not score them",
    replaces="`merged_pos_uniq_train_rand.tsv` and `merged_neg_uniq_train_rand.tsv` in the MERGED "
             "data directory",
    variants=["sprint_merged_ligandish", "sprint_merged_ligandish_matched"],
@@ -345,6 +456,28 @@ M = [
          "cost extrapolation matters more here than for anyone else, because we will decide the "
          "scope of your B and C runs from it. If a full run is impractical, say so at A3 with your "
          "numbers and we will reduce the scope — that is a normal outcome, not a failure.\n\n"
+         "**For A3, a \"group\" here is a target, not a slice of rows.** Take a few dozen of the "
+         "312 targets that carry positives and keep every row belonging to them, so the "
+         "positive-to-negative structure of a target survives. Download the full MERGED corpus "
+         "even so — `--check-source` needs the whole file — and **leave the MMseqs2 filter at "
+         "0.9**: it is part of the path you are smoke-testing and it is cheap next to training.\n\n"
+         "**Checkpoint B cannot be resumed, and alone among these models that is a real "
+         "constraint.** `train.py` calls `trainer.fit(model, datamodule=datamodule)` with no "
+         "`ckpt_path`, so Lightning cannot restore the optimizer, the schedule or the epoch "
+         "counter; `--checkpoint` only loads weights and then starts a fresh schedule from epoch "
+         "0, which is a different recipe. An interrupted run has to be started again.\n\n"
+         "**That does not make a full run expensive by itself.** The row count is large but the "
+         "model is small, and the featurizers preload into an LMDB-backed store rather than "
+         "running a protein language model per batch, so an epoch is a throughput question, not a "
+         "given. Measure it: at `batch_size` 64 an epoch is on the order of a million steps, so "
+         "**report steps per second and the wall clock of one real epoch on the full corpus**, and "
+         "where your data sits — a network drive will bound you long before the GPU does. Then "
+         "15 epochs is arithmetic, and we decide from it.\n\n"
+         "If that arithmetic exceeds the uninterrupted time you can get, say so at A3 and propose "
+         "passing `ckpt_path` to `trainer.fit` as a documented diff in `code/changes.diff`. It is "
+         "a one-line change and it is defensible — but only if the **same patched code runs at B "
+         "and at C**, and only if you report how many times each arm was interrupted, because a "
+         "resume boundary is a place where two arms can stop being identical.\n\n"
          "This model predicts binary interaction from sequence rather than ranking within a pocket, "
          "so the variants were built to preserve the **positive-to-negative ratio exactly** "
          "(identical to eight decimal places between the two variants). Do not resample or rebalance "
@@ -361,6 +494,16 @@ M = [
          "    --target-protein-id \"all\" --similarity-threshold 0.9 \\\n"
          "    --eval-pcba --no-wandb --replicate 0\n"
          "```\n\n"
+         "**There is no evaluation-only entry point, so A2 needs care.** `--eval-pcba` adds a "
+         "callback whose hook is `on_validation_epoch_end`, and nothing in the repository calls "
+         "`trainer.validate()`. To score the released checkpoint you therefore start a run with "
+         "`--checkpoint <the released file>` and read the first `[PCBA Eval - Epoch 0]` block the "
+         "callback prints. Lightning runs a sanity-check validation **before** the first optimizer "
+         "step, so that block should be the released weights and nothing else — but **verify it "
+         "from your log** and say in `REPORT.md` whether any training step preceded it. If the "
+         "first block only appears after an epoch of training, then the released checkpoint cannot "
+         "be scored through this repository at all: open an issue, and A2 becomes a `blocked` "
+         "gate. Keep it cheap with `--epochs 1` and leave `--ship-model` off at A2.\n\n"
          "**The seed flag is `--replicate` (alias `--r`), not `--seed`.** `train.py` calls "
          "`torch.manual_seed(config.replicate)` and `np.random.seed(config.replicate)`; the default "
          "is 0. Pass it explicitly and keep it identical at B and C. `--no-wandb` matters too: "
@@ -435,8 +578,13 @@ Interpretation is not your problem; accuracy and honest reporting are.
 
 # Checkpoint A — environment, reproduction, smoke train
 
-**One pull request containing all three parts.** Total cost: under one GPU-hour. Nothing expensive
-happens until this is merged.
+**One pull request containing all three parts.** Nothing expensive happens until this is merged.
+
+The cost here is A2, and it scales with how many benchmark sets your model reports — a model with
+six of them has cost 2.7 GPU-hours, so treat **a few GPU-hours** as normal and report what you
+actually used. What checkpoint A must not do is approach the cost of a retrain. If your scoring
+looks like it will run past roughly five GPU-hours, say so in the pull request before you spend it,
+rather than after.
 
 ## A1 — environment  → `A1_env/`
 
@@ -456,6 +604,47 @@ benchmarks. For this repository that means {frozen}. Err on the side of listing 
 path moved under your feet between checkpoints. If your repository prints only macro means and you
 need the per-target dump that contract rule 3 allows, **apply it before you generate this file** —
 otherwise the checksum describes code that never scored anything.
+
+### What scoring these benchmarks actually costs
+
+Measured, so you can tell a slow setup from an expensive job. The libraries are:
+
+| benchmark | targets | molecules scored |
+|---|---:|---:|
+| DUD-E | 102 | 1,433,536 |
+| DEKOIS 2.0 | 81 | 100,342 |
+| LIT-PCBA | 15 | 2,808,770 raw / 2,807,612 processed |
+
+**LIT-PCBA's own split overlaps.** 120 lines in the `inactives.smi` files carry a SMILES that also
+appears in an `actives.smi` — ALDH1 alone goes from 7,168 active lines to 7,199 molecules an
+evaluator that labels by SMILES membership will call active. Whether your evaluator resolves those
+as active, inactive or duplicate depends on how it builds its label, so **put the count your own
+evaluator used in `n_actives`**, not the line count of the file, and say in `REPORT.md` which rule
+it applied. Do not deduplicate the benchmark.
+
+The two LIT-PCBA figures are not a typo: the released SMILES files hold 10,033 actives and
+2,798,737 inactives, and one of the processed LMDB releases built from them holds 1,158 fewer
+molecules. Report which form you scored.
+
+**The upstream LIT-PCBA download is dead.** `drugdesign.unistra.fr/LIT-PCBA/Files/full_data.tgz`
+redirects to `lab.drugdesign.unistra.fr` and returns 404, as does the `LIT-PCBA_full.tar.gz` link on
+the group's current page — checked 2026-10-27. Scripts that fetch it without checking, which
+includes at least one upstream `download_pcba.sh`, print success and leave you an empty directory.
+We hold the original archive (`full_data.tgz`, 53,808,890 bytes, sha256
+`93467a5b2a51d303ae7a5e84aa66aae7f371e0502adb006d24aa68905b2b9a7d`, md5
+`46d7573a9cdbb0e62140433c565cee55`), fetched before the link broke; ask in your issue rather than
+looking for a re-host. Note that the processed LMDB copies circulating with the DrugCLIP-family
+releases are **not** interchangeable with it: a model that reads `actives.smi` cannot use them.
+
+One Uni-Mol-based evaluator in this study scored all of DUD-E in **0.53 GPU-hours on an RTX 3060**,
+which is **1.3 ms per molecule**. If your own rate is an order of magnitude worse than that, the
+problem is your setup and not the benchmark: profile one target before you spend a quota on all of
+them. The usual suspects are a `num_workers` that does not match the machine (eight workers on two
+vCPUs is slower than none), fp16 not actually being active, and a dataloader rebuilt per target.
+
+`num_workers` and batch size are execution knobs, not metrics; set them to suit your machine and
+record what you used. Anything that changes **what** is computed has to be proved harmless: re-score
+one target you have already done and show the per-target numbers unchanged.
 
 ### Verify your download now
 
@@ -499,6 +688,22 @@ is gated — so scoring more than you were asked to can never block you.
 
 **The gate is 10 % relative on that metric.** Outside it: open an issue with your evidence and stop.
 Do not go on to A3. A documented non-reproduction is a real result and is not your fault.
+
+**If no published number is reachable from published artifacts at all** — the checkpoint the paper
+scored was never released, or the benchmark files its evaluator reads were never released — then say
+so in `published_reference.blocked` on the gated entry, with which artifact is missing and where you
+looked. That entry then passes on the explanation instead of on a gap. Do not reconstruct the
+missing artifact from a third-party source and compare that to the paper: a number from a rebuilt
+benchmark is not a reproduction, and presenting it as one would be worse than reporting nothing.
+Open an issue first either way.
+
+**If the paper reports nothing for a benchmark you scored** — which happens, since we ask for
+benchmarks a paper does not always cover — say so in `published_reference.unpublished`, naming the
+tables you checked. That entry keeps its metrics and its `per_target.csv` and needs no gap. Never
+attribute another method's number to this one, and do not gate on it.
+
+**`results` is for benchmarks you scored.** A benchmark you could not run at all does not belong
+there as an empty entry; it belongs in `REPORT.md`, said plainly, with what was missing.
 
 Deliver `summary.json`, `per_target.csv` and `log.txt`.
 

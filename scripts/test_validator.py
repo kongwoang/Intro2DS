@@ -102,3 +102,122 @@ assert "does not match the published manifest" not in out and "missing a verifie
 print("\n-> accepted")
 shutil.rmtree(S, ignore_errors=True)
 print("\nALL VALIDATOR TESTS PASS")
+
+
+print("\n" + "=" * 70, "\nCASE 4: a gate blocked by an unpublished artifact passes on its reason\n", "=" * 70)
+fresh()
+for st in ("A1_env", "A3_smoke"):
+    (S / st / "summary.json").write_text(json.dumps(summ(st)))
+hdr2 = ",".join(["target_id", "n_actives", "n_total", "auroc", "bedroc",
+                 "ef_0.005", "ef_0.01", "ef_0.02", "ef_0.05"])
+csv2 = hdr2 + "\n" + "\n".join(f"t{i},5,100,0.8,0.5,1,2,3,4" for i in range(102)) + "\n"
+(S / "A2_reproduce" / "pt.csv").write_text(csv2)
+(S / "A2_reproduce" / "log.txt").write_text("ran\n")
+REASON = ("the checkpoint the paper scored was never released and the benchmark CSVs its "
+          "evaluator reads were never released either; searched the repository releases and "
+          "every related HuggingFace repository")
+
+
+def a2(ref):
+    (S / "A2_reproduce" / "summary.json").write_text(json.dumps(summ(
+        "A2_reproduce", results=[{"benchmark": "DUD-E", "n_targets": 102,
+                                  "per_target_csv": "pt.csv", "metrics": {},
+                                  "published_reference": ref}])))
+    return run()
+
+
+rc, out = a2({"metric": "ef_0.01", "value": 51.44, "source": "Table 2",
+              "gate": True, "blocked": REASON})
+assert "relative_gap_pct is" not in out, out
+assert "gate = true" not in out, out
+assert "blocked needs a real explanation" not in out, out
+print("-> accepted with no gap at all, because the reason is on the record")
+
+rc, out = a2({"metric": "ef_0.01", "value": 51.44, "source": "Table 2",
+              "gate": True, "blocked": "not available"})
+assert "blocked needs a real explanation" in out, out
+print("-> a one-line excuse is rejected")
+
+rc, out = a2({"metric": "ef_0.01", "value": 51.44, "source": "Table 2", "gate": True})
+assert "relative_gap_pct is" in out, out
+print("-> and omitting both is still a complaint")
+shutil.rmtree(S, ignore_errors=True)
+print("\nALL BLOCKED-GATE TESTS PASS")
+
+
+print("\n" + "=" * 70, "\nCASE 5: the stages must agree about code/frozen.sha256\n", "=" * 70)
+fresh()
+csv3 = hdr2 + "\n" + "\n".join(f"t{i},5,100,0.8,0.5,1,2,3,4" for i in range(102)) + "\n"
+real = __import__("hashlib").sha256((S / "code" / "frozen.sha256").read_bytes()).hexdigest()
+for st in ("A1_env", "A3_smoke"):
+    (S / st / "summary.json").write_text(json.dumps(summ(st, code={
+        "upstream_url": "x", "upstream_commit": "0" * 40, "frozen_sha256_file": real})))
+(S / "A2_reproduce" / "pt.csv").write_text(csv3)
+(S / "A2_reproduce" / "log.txt").write_text("ran\n")
+
+
+def a2f(frozen_claim):
+    (S / "A2_reproduce" / "summary.json").write_text(json.dumps(summ(
+        "A2_reproduce",
+        code={"upstream_url": "x", "upstream_commit": "0" * 40,
+              "frozen_sha256_file": frozen_claim},
+        results=[{"benchmark": "DUD-E", "n_targets": 102, "per_target_csv": "pt.csv",
+                  "metrics": {}, "published_reference": {
+                      "metric": "auroc", "value": 0.8, "source": "T1",
+                      "relative_gap_pct": 1.0, "gate": True}}])))
+    return run()
+
+
+rc, out = a2f(real)
+assert "frozen_sha256_file does not match" not in out and "disagree about" not in out, out
+print("-> the true digest is accepted")
+
+rc, out = a2f("b" * 64)
+assert "frozen_sha256_file does not match" in out, out
+print("-> a digest that does not match the file is caught")
+
+(S / "code" / "frozen.sha256").write_text("deadbeef  only/one/line.py\n")
+rc, out = run()
+assert "usable lines" in out, out
+print("-> and a listing too thin to describe an evaluation path is caught")
+shutil.rmtree(S, ignore_errors=True)
+print("\nALL FROZEN-LISTING TESTS PASS")
+
+
+print("\n" + "=" * 70, "\nCASE 6: a benchmark the paper never reported\n", "=" * 70)
+fresh()
+csv6 = hdr2 + "\n" + "\n".join(f"t{i},5,100,0.8,0.5,1,2,3,4" for i in range(81)) + "\n"
+for st in ("A1_env", "A3_smoke"):
+    (S / st / "summary.json").write_text(json.dumps(summ(st)))
+(S / "A2_reproduce" / "pt.csv").write_text(csv6)
+(S / "A2_reproduce" / "log.txt").write_text("ran\n")
+GATED = {"benchmark": "DUD-E", "n_targets": 81, "per_target_csv": "pt.csv", "metrics": {},
+         "published_reference": {"metric": "ef_0.01", "value": 51.44, "source": "Table 1",
+                                 "gate": True, "relative_gap_pct": -0.046}}
+
+
+def a2u(extra_ref):
+    (S / "A2_reproduce" / "summary.json").write_text(json.dumps(summ(
+        "A2_reproduce", results=[GATED,
+                                 {"benchmark": "DEKOIS 2.0", "n_targets": 81,
+                                  "per_target_csv": "pt.csv", "metrics": {"auroc": 0.925},
+                                  "published_reference": extra_ref}])))
+    return run()
+
+
+rc, out = a2u({"unpublished": "Table 1 reports DUD-E and LIT-PCBA only; checked Tables 1-4 "
+                              "and the appendix"})
+assert "relative_gap_pct is" not in out, out
+assert "unpublished needs to say" not in out, out
+print("-> a scored benchmark with no published number is accepted, with its metrics kept")
+
+rc, out = a2u({"unpublished": "not reported"})
+assert "unpublished needs to say" in out, out
+print("-> a two-word excuse is refused")
+
+rc, out = a2u({"unpublished": "Table 1 covers DUD-E and LIT-PCBA only, checked every table",
+               "gate": True})
+assert "cannot be the gated one" in out, out
+print("-> and it cannot be the gated entry")
+shutil.rmtree(S, ignore_errors=True)
+print("\nALL UNPUBLISHED-REFERENCE TESTS PASS")

@@ -85,6 +85,10 @@
         "changes_justified": {
           "type": "boolean",
           "description": "true if every hunk is justified in REPORT.md"
+        },
+        "frozen_sha256_file": {
+          "type": "string",
+          "description": "sha256 of code/frozen.sha256 itself. CI compares it across stages: the listing is generated once at checkpoint A and must be identical afterwards. The checksums inside it cover upstream files CI does not hold, so this is what catches a regenerated listing."
         }
       }
     },
@@ -240,6 +244,14 @@
               "gate": {
                 "type": "boolean",
                 "description": "true on exactly one result at A2_reproduce: the benchmark and metric your sheet told you to name. The 10 % gate applies to this one alone."
+              },
+              "blocked": {
+                "type": "string",
+                "description": "set when the paper reports a number for this benchmark but no published artifact can reach it -- say which artifact is missing and where you looked. On the gated entry the gate then passes on this explanation instead of on relative_gap_pct. Never use this because your number came out wrong. For a benchmark the paper never reported, use `unpublished`."
+              },
+              "unpublished": {
+                "type": "string",
+                "description": "set when the paper reports no number for this benchmark at all -- say where you looked (which tables you checked). The entry then needs no relative_gap_pct and cannot be the gated one. Do not use this for a number you could not find quickly, and never attribute another method's number to this one."
               }
             },
             "required": [
@@ -251,6 +263,10 @@
           "bedroc_alpha": {
             "type": "number",
             "description": "the alpha your code passes to CalcBEDROC (80.5 and 85 are both in use upstream). Read it out of the code; a bedroc at one alpha is not comparable with a bedroc at another."
+          },
+          "checkpoint_sha256": {
+            "type": "string",
+            "description": "the SHA256 of the checkpoint this benchmark was scored with. Only needed when one stage used more than one checkpoint; otherwise run.checkpoint_sha256 covers it."
           }
         }
       }

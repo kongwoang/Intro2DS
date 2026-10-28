@@ -38,7 +38,7 @@ Interpretation is not your problem; accuracy and honest reporting are.
 
 ## Released artifacts
 
-The repository consumes the training corpus released by LigUnity (figshare 10.6084/m9.figshare.27966819, `train_label.zip` plus the blend LMDBs). A checkpoint is provided by the repository.
+The repository consumes the training corpus released by LigUnity (figshare 10.6084/m9.figshare.27966819, `train_label.zip` plus the blend LMDBs). **It publishes no checkpoint of its own and links none** — see the notes below for what exists and what to do about it. The processed benchmarks come from LigUnity too: Dekois 2.0 from figshare 10.6084/m9.figshare.27967422 (`DEKOIS_2.0x.zip`, 2,599,906,193 bytes, md5 `bc334226eb8dbdedf00473ac7d2e9b10`), and DUD-E with LIT-PCBA from the DrugCLIP Google Drive release, folder `1zW1MGpgunynFxTKXC2Q4RgWxZmg6CInV`. The benchmark index JSONs alone are not enough; you need these processed trees.
 
 ## What we already checked for you
 
@@ -50,7 +50,27 @@ The training task also reads `test_datasets/dude.json`, `PCBA.json` and `dekois.
 
 **Two pins in `environment.yml` are already known to be bad, so do not spend time on them.** `hf-xet==1.1.5rc1` is not on PyPI — that release candidate became `1.1.5` on 2025-06-20 — and pip resolves the whole pip section before installing anything, so the one line fails the entire environment. Use `hf-xet==1.1.5`, or drop it: it is a transfer backend for `huggingface_hub`, which this repository never calls. `torchsort==0.1.10` is source-only on PyPI and will try to compile against your CUDA toolchain; nothing here imports it either, so if that build fails, drop the line. Record both in `code/changes.diff`.
 
-**`train.sh` takes a mode, and you want `CASF`.** `bash train.sh CASF` validates on CASF-2016 and sets `--best-checkpoint-metric valid_bedroc --maximize-best-checkpoint-metric`, so the repository's own rule is best-by-`valid_bedroc`; score that and say so. `bash train.sh FEP` passes `--disable-validation` and sets no best-checkpoint metric, so it produces no best checkpoint at all — it is the affinity-ranking configuration, not the screening one.
+**Both checkpoints exist, but not where the paper tells you to look.** The README names `checkpoint_avg_41-50_vs.pt` for DUD-E and LIT-PCBA and `checkpoint_avg_41-50_rk.pt` for FEP and links neither; the repository has no releases; and `huggingface.co/THU-ATOM/HypSeek-AIRDD` holds only the ranking one. The author posted a Google Drive folder with **both** in a comment on upstream issue 3 (`github.com/jianhuiwemi/HypSeek/issues/3`, 2026-07-23). Use those, and record the SHA256 of each file you downloaded. Note in `REPORT.md` that the artifact is reachable only from an issue thread and not from the paper, the README or any release — that is a finding about the release and it is worth one sentence.
+
+What you must still not do is **substitute**: not the ranking checkpoint for screening, and not the `fengb/LigUnity_VS` weights, which are a different architecture behind a near-identical filename.
+
+**The affinity-ranking side is still blocked, for a separate reason.** `test_fep_target` reads `bench/fep/<target>/result_dG.csv` and `bench/jacs_set/<target>_edges.csv` (or `bench/merck/...`) before it computes anything, and neither HypSeek nor LigUnity publishes those files. The LMDBs and `FEP/fep_labels.json` are published and do match each other; the CSVs the evaluator needs are not. **Do not rebuild them** from Uni-FEP-Benchmarks or the Schrodinger set: the ligand SMILES do not correspond one-to-one, and a correlation computed on a rebuilt benchmark is not a reproduction of the published one.
+
+So **A2 is an ordinary reproduction on the screening side.** Score `checkpoint_avg_41-50_vs.pt` with the unmodified evaluator on DUD-E, DEKOIS and LIT-PCBA — all three read only published LMDBs plus the index JSONs — and gate on a DUD-E metric with a real `relative_gap_pct`. DUD-E has 102 targets and is what the paper leads with; its reported early enrichment is 51.44. Use the screening checkpoint for all three: DEKOIS 2.0 is a screening benchmark like DUD-E, and the README omits it only because it does not mention DEKOIS at all.
+
+The ranking checkpoint is for FEP and nothing else, and **FEP stays blocked** for the separate reason below — so if you report a FEP entry, that entry carries `blocked` and is not the gated one. Do not score DUD-E with the ranking checkpoint: that was a workaround for a missing artifact, and the artifact is not missing.
+
+If one stage ends up scored with two different checkpoints, put each SHA256 in `results[].checkpoint_sha256` instead of forcing both into `run.checkpoint_sha256`.
+
+Checkpoints B and C are unaffected, and this is why they matter more here than elsewhere: they train from scratch, they never needed a released checkpoint, and the comparison between them is internal to your own runs.
+
+One thing to watch in that evaluator: `test_dude` wraps each target in `except ValueError` and **skips it with only a warning** when a pocket comes back empty. A macro mean over 99 targets looks exactly like one over 102. Count the targets that actually scored, put that number in `n_targets`, and grep your log for `Skipping`.
+
+**The checkpoint rule is an average of the last ten epochs, not the best one.** The released files are named `checkpoint_avg_41-50`, `train.sh` runs `--max-epoch 50` and keeps `--keep-last-epochs 10`, and those two facts are one fact: the retention policy exists so that epochs 41-50 can be averaged. So B and C must average their own epochs 41-50, and `checkpoint_best.pt` — which CASF mode does produce — is not what the paper scored. **Uni-Core ships no averaging utility**, so you will write that step yourself: keep it byte-identical between B and C, put it in `run.sh`, and say in `REPORT.md` that the averaging is your implementation of what the filename describes. At A2 your `checkpoint_rule` describes the released artifact rather than a choice of yours, and CI no longer requires it to match the rule you use for training.
+
+**`train.sh` takes a mode, and you want `CASF`.** That is the mode the screening model is trained in: it validates on CASF-2016 and sets `--best-checkpoint-metric valid_bedroc`, which is what produces `checkpoint_best.pt` — useful to have, but not the artifact to score, per the paragraph above. `bash train.sh FEP` passes `--disable-validation` and sets no best-checkpoint metric at all; it is the affinity-ranking configuration, not the screening one.
+
+**A session that dies does not cost you the run.** Uni-Core restores from `checkpoint_last.pt` in `--save-dir` on its own: `restore_file` defaults to that name, and because none of the `--reset-*` flags are set it brings back the optimizer, the LR scheduler and the dataloader position, not just the weights. So B and C can be run in chunks — as long as **`--save-dir` lives on storage that survives the session**, and you never delete `checkpoint_last.pt`. Say in your report how many times each arm was resumed. If you are on one GPU instead of four, that is what makes the long wall clock survivable.
 
 **Two placeholders will stop you before anything runs**: `save_root="/save_root"` in `train.sh` is an absolute path at the filesystem root, which `mkdir -p` cannot create without root, and `DATA_ROOT=/path/test_datasets` in `test.sh` is not a real path. Set both to directories you own.
 
@@ -64,8 +84,13 @@ The global batch is 96: four GPUs × `batch_size=24` × `update_freq=1`. If you 
 
 # Checkpoint A — environment, reproduction, smoke train
 
-**One pull request containing all three parts.** Total cost: under one GPU-hour. Nothing expensive
-happens until this is merged.
+**One pull request containing all three parts.** Nothing expensive happens until this is merged.
+
+The cost here is A2, and it scales with how many benchmark sets your model reports — a model with
+six of them has cost 2.7 GPU-hours, so treat **a few GPU-hours** as normal and report what you
+actually used. What checkpoint A must not do is approach the cost of a retrain. If your scoring
+looks like it will run past roughly five GPU-hours, say so in the pull request before you spend it,
+rather than after.
 
 ## A1 — environment  → `A1_env/`
 
@@ -85,6 +110,47 @@ benchmarks. For this repository that means `unimol/tasks/test_task.py`, the metr
 path moved under your feet between checkpoints. If your repository prints only macro means and you
 need the per-target dump that contract rule 3 allows, **apply it before you generate this file** —
 otherwise the checksum describes code that never scored anything.
+
+### What scoring these benchmarks actually costs
+
+Measured, so you can tell a slow setup from an expensive job. The libraries are:
+
+| benchmark | targets | molecules scored |
+|---|---:|---:|
+| DUD-E | 102 | 1,433,536 |
+| DEKOIS 2.0 | 81 | 100,342 |
+| LIT-PCBA | 15 | 2,808,770 raw / 2,807,612 processed |
+
+**LIT-PCBA's own split overlaps.** 120 lines in the `inactives.smi` files carry a SMILES that also
+appears in an `actives.smi` — ALDH1 alone goes from 7,168 active lines to 7,199 molecules an
+evaluator that labels by SMILES membership will call active. Whether your evaluator resolves those
+as active, inactive or duplicate depends on how it builds its label, so **put the count your own
+evaluator used in `n_actives`**, not the line count of the file, and say in `REPORT.md` which rule
+it applied. Do not deduplicate the benchmark.
+
+The two LIT-PCBA figures are not a typo: the released SMILES files hold 10,033 actives and
+2,798,737 inactives, and one of the processed LMDB releases built from them holds 1,158 fewer
+molecules. Report which form you scored.
+
+**The upstream LIT-PCBA download is dead.** `drugdesign.unistra.fr/LIT-PCBA/Files/full_data.tgz`
+redirects to `lab.drugdesign.unistra.fr` and returns 404, as does the `LIT-PCBA_full.tar.gz` link on
+the group's current page — checked 2026-10-27. Scripts that fetch it without checking, which
+includes at least one upstream `download_pcba.sh`, print success and leave you an empty directory.
+We hold the original archive (`full_data.tgz`, 53,808,890 bytes, sha256
+`93467a5b2a51d303ae7a5e84aa66aae7f371e0502adb006d24aa68905b2b9a7d`, md5
+`46d7573a9cdbb0e62140433c565cee55`), fetched before the link broke; ask in your issue rather than
+looking for a re-host. Note that the processed LMDB copies circulating with the DrugCLIP-family
+releases are **not** interchangeable with it: a model that reads `actives.smi` cannot use them.
+
+One Uni-Mol-based evaluator in this study scored all of DUD-E in **0.53 GPU-hours on an RTX 3060**,
+which is **1.3 ms per molecule**. If your own rate is an order of magnitude worse than that, the
+problem is your setup and not the benchmark: profile one target before you spend a quota on all of
+them. The usual suspects are a `num_workers` that does not match the machine (eight workers on two
+vCPUs is slower than none), fp16 not actually being active, and a dataloader rebuilt per target.
+
+`num_workers` and batch size are execution knobs, not metrics; set them to suit your machine and
+record what you used. Anything that changes **what** is computed has to be proved harmless: re-score
+one target you have already done and show the per-target numbers unchanged.
 
 ### Verify your download now
 
@@ -128,6 +194,22 @@ is gated — so scoring more than you were asked to can never block you.
 
 **The gate is 10 % relative on that metric.** Outside it: open an issue with your evidence and stop.
 Do not go on to A3. A documented non-reproduction is a real result and is not your fault.
+
+**If no published number is reachable from published artifacts at all** — the checkpoint the paper
+scored was never released, or the benchmark files its evaluator reads were never released — then say
+so in `published_reference.blocked` on the gated entry, with which artifact is missing and where you
+looked. That entry then passes on the explanation instead of on a gap. Do not reconstruct the
+missing artifact from a third-party source and compare that to the paper: a number from a rebuilt
+benchmark is not a reproduction, and presenting it as one would be worse than reporting nothing.
+Open an issue first either way.
+
+**If the paper reports nothing for a benchmark you scored** — which happens, since we ask for
+benchmarks a paper does not always cover — say so in `published_reference.unpublished`, naming the
+tables you checked. That entry keeps its metrics and its `per_target.csv` and needs no gap. Never
+attribute another method's number to this one, and do not gate on it.
+
+**`results` is for benchmarks you scored.** A benchmark you could not run at all does not belong
+there as an empty entry; it belongs in `REPORT.md`, said plainly, with what was missing.
 
 Deliver `summary.json`, `per_target.csv` and `log.txt`.
 
