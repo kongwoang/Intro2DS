@@ -119,9 +119,26 @@ fixed epoch count (`--epochs 15`); there is no early stopping in the ship-model 
 
 ## Changes to upstream code
 
-One hunk, no code: `pyproject.toml` gains `"lmdb==1.8.1",`. py-lmdb ≥ 2.0.0 raises on the second
-open of `smiles.lmdb` that `train.py`'s own double `datamodule.setup()` causes (A1 section); 1.8.1 is
-the last release before that guard.
+Two files, three hunks.
+
+- `pyproject.toml`, one hunk: add `"lmdb==1.8.1",`. py-lmdb ≥ 2.0.0 raises on the second open of
+  `smiles.lmdb` that `train.py`'s own double `datamodule.setup()` causes (A1 section); 1.8.1 is the
+  last release before that guard. No code change.
+- `ultrafast/featurizers.py`, two hunks of one fix: `write_to_disk` passes `seq_func` to
+  `process_lmdb` (line 207), and `process_lmdb` applies it to the sequence list before hashing and
+  featurising (after line 292). Without it the `.lmdb` cache is keyed and featurised by the raw
+  sequence but looked up by `prepare_string(seq)` (`EmbedInMemoryDataset.__getitem__`,
+  `datamodules.py:299`, then `featurizers.py:74`), so every sequence `prepare_string` changes raises
+  `KeyError` (Problems). The `.h5` branch of the same function already applies `seq_func`
+  (`featurizers.py:182`); the patch makes the `.lmdb` branch agree with the authors' own `.h5` path
+  rather than inventing a convention. It is on the evaluation path and `featurizers.py` is in
+  `code/frozen.sha256`; the listing is **left as generated at A1**, so that one file no longer matches
+  it, and the notebook checks that it is the only one and that the checkout differs from upstream by
+  exactly this diff. Equivalence: for the 123 of 129 LIT-PCBA sequences `prepare_string` leaves
+  unchanged, the patched SaProt cache must be byte-identical to the unpatched one
+  (`compare_saprot.py`, `out/a2/saprot_patch_equivalence.json`), and the four targets the unpatched
+  code scored (TP53, ADRB2, KAT2A, OPRK1) must give the same numbers. The same patched code runs at
+  A2, B and C.
 
 ## Problems
 
@@ -146,12 +163,27 @@ the last release before that guard.
   `lmdb.Error: The environment 'data/MERGED/huge_data/smiles.lmdb' is already open in this process.`
   LMDB itself documents opening one environment twice in a process as unsupported; the old py-lmdb
   let it through. Worked around by pinning `lmdb==1.8.1`, not by changing the code.
-- **Cache size on the lead's machine does not match the Colab measurement for Morgan.** The lead
-  measured `smiles.lmdb` at 4.3 GB against my 43.5 GB projection, while SaProt came out at 27 GB
-  against 25.3 GB. Each record holds a 2048-float32 vector, 0/1-valued, so I expect the difference to
-  be filesystem compression of a highly compressible file (allocated size) rather than a smaller
-  record; the notebook's cache `check` now records apparent and allocated size and the filesystem
-  type to settle it.
+- **The released LIT-PCBA evaluation cannot score MTORC1 or PKM2 through the `.lmdb` cache.**
+  `eval_pcba` hard-codes `ext="lmdb"` (`callbacks.py:96-100`). `process_lmdb` writes the cache keyed by
+  `md5(raw sequence)` and featurises the raw sequence (`featurizers.py:303`, `:314`), because
+  `write_to_disk` drops `seq_func` on the `.lmdb` branch (`:207`); the lookup hashes
+  `prepare_string(seq)` (`datamodules.py:299` → `featurizers.py:74`). `SaProtFeaturizer.prepare_string`
+  truncates sequences longer than 1022 residues to 2046 characters (`featurizers.py:745-750`), which
+  changes 6 of the 129 LIT-PCBA target sequences, in MTORC1 and PKM2. On the lead's machine the A2 run
+  scored TP53, ADRB2, KAT2A and OPRK1 and then failed on MTORC1:
+  `KeyError: '67442efb7717bf47842bb15e30ae84d2'` at `featurizers.py:74` (MTORC1[1], 2,116 characters,
+  truncated to 2,046). The published Table 2 figure is a mean over all 15 targets, so without a fix
+  it cannot be compared. Fixed in `code/changes.diff` (above).
+- **A second silent filter on the same path.** `process_lmdb` drops every target sequence containing a
+  digit before it builds the index (`featurizers.py:294-300`), which would produce the same `KeyError`
+  with no message. It does not fire on LIT-PCBA; not changed.
+- **Cache sizes: allocated vs apparent.** The cache `check` on the lead's machine gives `smiles.lmdb`
+  43,475,419,136 B apparent / 4,593,524,736 B allocated and `SaProt_targets.lmdb` 25,248,763,904 B
+  apparent / 28,921,012,224 B allocated, with 3,529,822 drug records (record 0: float32, 2048) and 9,394
+  target records (record 0: float32, (377, 1280)). So the Colab projection (43.5 GB and 25.3 GB) is
+  the true size; the 4.3 GB the lead first read is the compressed allocation of a 0/1-valued Morgan
+  cache on a compressing filesystem. On an ext4 disk such as Colab's the caches need ~69 GB plus
+  2.6 GB of weights, so Colab still does not fit.
 - **LIT-PCBA is gone from both documented locations** and `download_pcba.sh` reports success anyway
   (above). Checked 2026-10-27.
 - **`pytorch_lightning` is unpinned** while `lightning` is pinned; the code runs on
