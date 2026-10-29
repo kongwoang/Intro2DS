@@ -9,6 +9,7 @@ the marker is what later steps check.
 
     python build_cache.py build     # featurise; skipped if the marker exists
     python build_cache.py verify    # count records in a fresh process, write the marker
+    python build_cache.py check     # every run: open both caches, read a record, report sizes
 
 Run with cwd = the upstream checkout (the cache paths are relative, as in upstream).
 """
@@ -91,5 +92,30 @@ def verify():
     print(json.dumps(out, indent=2))
 
 
+def check():
+    """Every run: open both caches with the installed lmdb, read one record, report its layout and
+    both the allocated and the apparent size (they differ on a compressing filesystem)."""
+    import pyxis as px
+    out = {}
+    for name, p in (("drug", DRUG_LMDB), ("target", TARGET_LMDB)):
+        r = px.Reader(dirpath=str(p), lock=False)
+        try:
+            n = len(r)
+        except TypeError:
+            n = int(r.nb_samples)
+        rec = r[0]
+        r.close()
+        out[name] = {"records": n,
+                     "record_0": {k: {"dtype": str(getattr(v, "dtype", type(v).__name__)),
+                                      "shape": list(getattr(v, "shape", [])),
+                                      "nbytes": int(getattr(v, "nbytes", 0))} for k, v in rec.items()},
+                     "allocated_bytes": du_bytes(p),
+                     "apparent_bytes": int(subprocess.run(["du", "-sb", "-L", str(p)], capture_output=True,
+                                                          text=True).stdout.split()[0])}
+    out["filesystem"] = subprocess.run(["df", "-T", str(CACHE)], capture_output=True, text=True).stdout
+    (CACHE / "merged_cache_check.json").write_text(json.dumps(out, indent=2))
+    print(json.dumps(out, indent=2))
+
+
 if __name__ == "__main__":
-    {"build": build, "verify": verify}[sys.argv[1]]()
+    {"build": build, "verify": verify, "check": check}[sys.argv[1]]()

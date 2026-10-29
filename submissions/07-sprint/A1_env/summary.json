@@ -8,7 +8,7 @@
     "cuda": "12.1 (torch build); driver 580.82.07 reports CUDA 13.0",
     "gpu": "Tesla T4, 15360 MiB",
     "lockfile": "A1_env/requirements.txt",
-    "notes": "Google Colab, Google AI Pro plan: only T4 selectable (A100/L4/H100 need the Ultra plan), 12 GiB RAM, no High-RAM option, 71 GB free disk, Ubuntu 24.04.4. Lockfile is pip freeze of a dedicated venv, not of the Colab image. pytorch-lightning 2.6.6 is resolved although upstream pins lightning==2.4.0, because the code imports pytorch_lightning, which upstream does not pin. MMseqs2 release 18-8cc5c (commit 8cc5ce367b5638c4306c2d7cfc652dd099a4643f). MERGED corpus fetched with data/MERGED/huge_data/download.sh in 23 s, 1.4 GB unpacked.",
+    "notes": "Google Colab, Google AI Pro plan: only T4 selectable (A100/L4/H100 need the Ultra plan), 12 GiB RAM, no High-RAM option, 71 GB free disk, Ubuntu 24.04.4. Lockfile is pip freeze of a dedicated venv, not of the Colab image. pytorch-lightning 2.6.6 is resolved although upstream pins lightning==2.4.0, because the code imports pytorch_lightning, which upstream does not pin. MMseqs2 release 18-8cc5c (commit 8cc5ce367b5638c4306c2d7cfc652dd099a4643f). MERGED corpus fetched with data/MERGED/huge_data/download.sh in 23 s, 1.4 GB unpacked. The lockfile was edited once after A1: lmdb 3.0.0 (resolved 2026-10-24, unpinned upstream, pulled in by ml-pyxis) -> 1.8.1, the last release before py-lmdb 2.0.0 made opening one environment twice in a process an error, which breaks train.py's double datamodule.setup(); the same pin is the one hunk of code/changes.diff (pyproject.toml).",
     "source_digest_ok": {
       "intro2ds_commit": "dce0521f46f2d70b9bb2aeaee4c075fa4d0e0967",
       "merged_pos_uniq_train_rand.tsv": {
@@ -31,7 +31,7 @@
   "code": {
     "upstream_url": "https://github.com/abhinadduri/panspecies-dti",
     "upstream_commit": "ce5bc698fcedba5b37cbaf60f876a88ea4cdb051",
-    "changes_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "changes_diff_sha256": "b2b3dcca35f2a0d20eb3ec34207e0af02b4618cbc30d8d6ccf0e622e4c1788ef",
     "changes_justified": true,
     "frozen_sha256_file": "25d399df81c367e28e28b7145b74fe39b6a89c252e3fdb42ef55017ed10fab14"
   },
@@ -43,6 +43,7 @@
   "results": [],
   "problems": [
     "upstream pins lightning==2.4.0 but every module imports pytorch_lightning, which is unpinned and resolves to 2.6.6",
-    "apply_variant.py --check-source on merged_neg_uniq_train_rand.tsv (64,361,902 rows) is OOM-killed (exit 137) on a 12 GiB Colab runtime; the source digest was verified instead with tools/verify_spec.py --stream-tsv (SOURCE/COUNT/OUTPUT all PASS). The same OOM will hit apply_variant.py when building the C variants on this machine."
+    "apply_variant.py --check-source on merged_neg_uniq_train_rand.tsv (64,361,902 rows) is OOM-killed (exit 137) on a 12 GiB Colab runtime; the source digest was verified instead with tools/verify_spec.py --stream-tsv (SOURCE/COUNT/OUTPUT all PASS). The same OOM will hit apply_variant.py when building the C variants on this machine.",
+    "lmdb is unpinned upstream; py-lmdb >= 2.0.0 refuses a second open of smiles.lmdb, which train.py causes by calling datamodule.setup() (train.py:254) before trainer.fit calls it again (datamodules.py:1371). Pinned to lmdb==1.8.1 in the lockfile and in code/changes.diff."
   ]
 }

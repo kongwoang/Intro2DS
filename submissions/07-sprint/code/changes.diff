@@ -1,0 +1,10 @@
+diff --git a/pyproject.toml b/pyproject.toml
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -25,5 +25,6 @@ dependencies = [
+     "transformers==4.43.4",
+     "chromadb==0.5.5",
+     "gdown==5.2.0",
++    "lmdb==1.8.1",
+     "ml-pyxis @ git+https://github.com/vicolab/ml-pyxis.git@master",
+ ]

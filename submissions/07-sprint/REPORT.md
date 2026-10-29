@@ -26,6 +26,17 @@ everywhere, but `pyproject.toml` pins only `lightning==2.4.0`, so `pytorch_light
 resolves to **2.6.6**. That is the Lightning the code actually runs on. MMseqs2 is the static release
 `18-8cc5c` (commit `8cc5ce36…`), on PATH for `--similarity-threshold 0.9`.
 
+**One pin changed after A1: `lmdb` 3.0.0 → 1.8.1.** `lmdb` is not pinned upstream either; it comes in
+through `ml-pyxis`, and on 2026-10-24 it resolved to 3.0.0 (released 2026-10-02). The first A2 run, on
+the lead's machine, failed 70 s in with `lmdb.Error: The environment
+'data/MERGED/huge_data/smiles.lmdb' is already open in this process.` at `datamodules.py:1371`.
+`train.py` calls `datamodule.setup()` itself (line 254), which opens `px.Reader` on both caches, and
+`trainer.fit` then calls `setup()` again; py-lmdb 2.0.0 (2026-03-17) turned that second open from a
+silent success into an error ("Duplicate environment path rejection"). 1.8.1 is the last release
+before that change, so the code behaves as it did when it was written. The pin is the one hunk in
+`code/changes.diff` (`pyproject.toml`) and the one line edited in `A1_env/requirements.txt`; no file
+in `code/frozen.sha256` changes, and B and C use the same lockfile.
+
 `code/frozen.sha256` lists 14 files: the whole `ultrafast/` evaluation path (`callbacks.py` with
 `eval_pcba`, `utils.py` with `CalcAUC`/`CalcBEDROC`/`CalcEnrichment`, the featurizers, `datamodules.py`,
 `model.py`, `modules.py`, `contrastive_loss.py`, `tdc_utils.py`, `saprot_utils.py`, `__init__.py`),
@@ -108,7 +119,9 @@ fixed epoch count (`--epochs 15`); there is no early stopping in the ship-model 
 
 ## Changes to upstream code
 
-None. `code/changes.diff` is empty.
+One hunk, no code: `pyproject.toml` gains `"lmdb==1.8.1",`. py-lmdb ≥ 2.0.0 raises on the second
+open of `smiles.lmdb` that `train.py`'s own double `datamodule.setup()` causes (A1 section); 1.8.1 is
+the last release before that guard.
 
 ## Problems
 
@@ -126,6 +139,19 @@ None. `code/changes.diff` is empty.
   target after scoring would cap them at the largest target (≤ 4.5 GB) — but that cannot help while
   the MERGED caches alone do not fit. The earlier 79.8 GB estimate assumed 8 KB per molecule and was
   low. Raised in issue #7.
+- **The released training pipeline opens its own feature cache twice in one process.** `train.py:254`
+  calls `datamodule.setup()`, and `trainer.fit` calls it again, so `MergedDataModule.setup()` opens a
+  second `px.Reader` on `data/MERGED/huge_data/smiles.lmdb` (`datamodules.py:1371`) while the first is
+  still open (`teardown` is never reached in between). With today's py-lmdb that is
+  `lmdb.Error: The environment 'data/MERGED/huge_data/smiles.lmdb' is already open in this process.`
+  LMDB itself documents opening one environment twice in a process as unsupported; the old py-lmdb
+  let it through. Worked around by pinning `lmdb==1.8.1`, not by changing the code.
+- **Cache size on the lead's machine does not match the Colab measurement for Morgan.** The lead
+  measured `smiles.lmdb` at 4.3 GB against my 43.5 GB projection, while SaProt came out at 27 GB
+  against 25.3 GB. Each record holds a 2048-float32 vector, 0/1-valued, so I expect the difference to
+  be filesystem compression of a highly compressible file (allocated size) rather than a smaller
+  record; the notebook's cache `check` now records apparent and allocated size and the filesystem
+  type to settle it.
 - **LIT-PCBA is gone from both documented locations** and `download_pcba.sh` reports success anyway
   (above). Checked 2026-10-27.
 - **`pytorch_lightning` is unpinned** while `lightning` is pinned; the code runs on
