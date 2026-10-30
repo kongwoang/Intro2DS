@@ -1,0 +1,37 @@
+{
+  "task": "A2_reproduce",
+  "dataset": "DUD-E",
+  "model": "DrugCLIP",
+  "metrics": {
+    "auroc": {
+      "reported": 0.807,
+      "reproduced": 0.80688,
+      "relative_gap_pct": 0.015
+    },
+    "bedroc": {
+      "reported": 0.500,
+      "reproduced": 0.50022,
+      "relative_gap_pct": 0.044
+    },
+    "ef_0.005": {
+      "reported": 38.95,
+      "reproduced": 38.947,
+      "relative_gap_pct": 0.008
+    },
+    "ef_0.01": {
+      "reported": 31.97,
+      "reproduced": 31.974,
+      "relative_gap_pct": 0.012
+    },
+    "ef_0.02": {
+      "reported": 21.69,
+      "reproduced": 21.687,
+      "relative_gap_pct": 0.014
+    },
+    "ef_0.05": {
+      "reported": 10.66,
+      "reproduced": 10.657,
+      "relative_gap_pct": 0.028
+    }
+  }
+}
