@@ -5,13 +5,17 @@ is scored by starting a run with --checkpoint and reading the first PCBA block, 
 sanity-check validation prints before any optimizer step. Once that block is complete there is
 nothing left to learn from the run, so it is stopped instead of training a full epoch.
 
-    python run_and_stop.py --log LOG --until REGEX [--grace SECONDS] -- command args...
+    python run_and_stop.py --log LOG --step NAME [--until REGEX] [--grace SECONDS] -- command args...
 
 Without --until the command simply runs to completion. The child's exit code (or the signal that
-stopped it) and the wall clock are appended to the log. Exit status: 0 if the command finished on
-its own with 0, or was stopped after REGEX appeared; 1 otherwise.
+stopped it) and the wall clock are appended to the log, and one record per step (step, start and end
+in UTC, wall clock, GPU index, exit, how it ended) is written to $OUT/timings.json, replacing an
+earlier record of the same step, so the numbers can be read back later against a shared GPU.
+Exit status: 0 if the command finished on its own with 0, or was stopped after REGEX appeared;
+1 otherwise.
 """
 import argparse
+import json
 import os
 import re
 import signal
@@ -21,7 +25,10 @@ import time
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--log", required=True)
-ap.add_argument("--until", default=None, help="stop the command once a log line matches this")
+ap.add_argument("--step", required=True, help="name of this step in $OUT/timings.json")
+ap.add_argument("--until", default=None, help="stop the command once log lines match this")
+ap.add_argument("--until-count", type=int, default=1,
+                help="how many matching lines to wait for (A2 over all 15 targets: 15, one per target)")
 ap.add_argument("--grace", type=int, default=120,
                 help="seconds to keep it running after the match, so the log shows what came next")
 ap.add_argument("cmd", nargs=argparse.REMAINDER)
@@ -31,6 +38,7 @@ cmd = a.cmd[1:] if a.cmd and a.cmd[0] == "--" else a.cmd
 os.makedirs(os.path.dirname(os.path.abspath(a.log)), exist_ok=True)
 env = dict(os.environ, PYTHONUNBUFFERED="1")
 t0 = time.time()
+started = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t0))
 with open(a.log, "w") as log:
     log.write(f"$ {' '.join(cmd)}\n# started {time.strftime('%Y-%m-%d %H:%M:%S %Z')}\n")
     log.flush()
@@ -42,10 +50,10 @@ while p.poll() is None:
     time.sleep(10)
     if pat and matched_at is None:
         with open(a.log, errors="replace") as f:
-            if pat.search(f.read()):
+            if len(pat.findall(f.read())) >= a.until_count:
                 matched_at = time.time()
-                print(f"matched {a.until!r} after {matched_at - t0:.0f} s; stopping in {a.grace} s",
-                      flush=True)
+                print(f"matched {a.until!r} x{a.until_count} after {matched_at - t0:.0f} s; "
+                      f"stopping in {a.grace} s", flush=True)
     if matched_at is not None and time.time() - matched_at >= a.grace:
         os.killpg(p.pid, signal.SIGTERM)
         try:
@@ -62,4 +70,19 @@ with open(a.log, "a") as log:
     log.write(f"\n# {how}; exit {rc}; wall clock {secs:.0f} s ({secs / 3600:.3f} h)\n")
 print(f"{'stopped after match' if matched_at is not None else 'finished'}: exit {rc}, "
       f"{secs / 3600:.3f} h, log {a.log}")
+
+tpath = os.path.join(os.environ.get("OUT", os.path.dirname(os.path.abspath(a.log))), "timings.json")
+try:
+    records = json.load(open(tpath))
+except (OSError, ValueError):
+    records = []
+records = [r for r in records if r.get("step") != a.step]
+records.append({"step": a.step, "started_utc": started,
+                "ended_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                "wall_clock_s": round(secs, 1), "wall_clock_h": round(secs / 3600, 4),
+                "gpu_index": os.environ.get("CUDA_VISIBLE_DEVICES"), "exit": rc,
+                "ended_by": "stopped after match" if matched_at is not None else "finished",
+                "log": a.log})
+with open(tpath, "w") as f:
+    json.dump(records, f, indent=2)
 sys.exit(0 if (matched_at is not None or rc == 0) else 1)

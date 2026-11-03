@@ -134,9 +134,11 @@ Two files, three hunks.
   rather than inventing a convention. It is on the evaluation path and `featurizers.py` is in
   `code/frozen.sha256`; the listing is **left as generated at A1**, so that one file no longer matches
   it, and the notebook checks that it is the only one and that the checkout differs from upstream by
-  exactly this diff. Equivalence: for the 123 of 129 LIT-PCBA sequences `prepare_string` leaves
-  unchanged, the patched SaProt cache must be byte-identical to the unpatched one
-  (`compare_saprot.py`, `out/a2/saprot_patch_equivalence.json`), and the four targets the unpatched
+  exactly this diff. Equivalence: for every LIT-PCBA sequence `prepare_string` leaves unchanged (all
+  but those longer than 2,046 characters), the patched SaProt cache must be byte-identical to the
+  unpatched one, and the number of sequences the patch rekeys is the sum of `only_new` over targets
+  in `out/a2/saprot_patch_equivalence.json` (`compare_saprot.py`), expected to be confined to MTORC1
+  and PKM2 and at least 2 — a measured count, reported once the run is in. And the four targets the unpatched
   code scored (TP53, ADRB2, KAT2A, OPRK1) must give the same numbers. The same patched code runs at
   A2, B and C.
 
@@ -168,12 +170,22 @@ Two files, three hunks.
   `md5(raw sequence)` and featurises the raw sequence (`featurizers.py:303`, `:314`), because
   `write_to_disk` drops `seq_func` on the `.lmdb` branch (`:207`); the lookup hashes
   `prepare_string(seq)` (`datamodules.py:299` → `featurizers.py:74`). `SaProtFeaturizer.prepare_string`
-  truncates sequences longer than 1022 residues to 2046 characters (`featurizers.py:745-750`), which
-  changes 6 of the 129 LIT-PCBA target sequences, in MTORC1 and PKM2. On the lead's machine the A2 run
+  slices to 2,046 characters (`featurizers.py:745-750`), so it changes only sequences **longer than
+  2,046 characters** — at least MTORC1[1] (2,116) and PKM2[1] (2,058); the exact count comes from
+  `compare_saprot.py` and is reported with the A2 result, not estimated. On the lead's machine the A2 run
   scored TP53, ADRB2, KAT2A and OPRK1 and then failed on MTORC1:
   `KeyError: '67442efb7717bf47842bb15e30ae84d2'` at `featurizers.py:74` (MTORC1[1], 2,116 characters,
   truncated to 2,046). The published Table 2 figure is a mean over all 15 targets, so without a fix
   it cannot be compared. Fixed in `code/changes.diff` (above).
+- **`SaProtFeaturizer.prepare_string`'s guard and its slice use different units.** The guard
+  `len(seq) > max_len - 2` fires above 1,022 characters, but the slice `seq[: max_len * 2 - 2]` keeps
+  2,046 characters (`featurizers.py:748-749`). The structure-aware string holds one residue and one 3Di
+  token per pair, so 1,024 tokens is 2,048 characters: the guard is in token units, the slice in
+  characters. Between 1,023 and 2,046 characters nothing is truncated, and the effective limit is 1,023
+  residue+3Di pairs. Not patched — it is off the gate and not what A2 measures — but it predicts which
+  LIT-PCBA targets the `.lmdb` lookup bug above hits (those with a sequence over 2,046 characters),
+  rather than leaving it as an observation. With the two BEDROC alphas, that is a third kind of
+  inconsistency across the five models of this family.
 - **A second silent filter on the same path.** `process_lmdb` drops every target sequence containing a
   digit before it builds the index (`featurizers.py:294-300`), which would produce the same `KeyError`
   with no message. It does not fire on LIT-PCBA; not changed.
