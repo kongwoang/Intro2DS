@@ -45,3 +45,6 @@ if epochs:
 print(json.dumps(out, indent=2))
 if len(sys.argv) > 2:
     open(sys.argv[2], "w").write(json.dumps(out, indent=2))
+# fail loudly, with the text that could not be parsed (RUNPACK rule 6)
+assert epochs, ("no Lightning 'Epoch N: ...| step/steps [elapsed<left, rate]' progress line found; "
+                "last 40 log lines:\n" + "\n".join(parts[-40:]))
