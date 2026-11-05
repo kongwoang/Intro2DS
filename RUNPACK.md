@@ -61,9 +61,14 @@ A package stopped here because this driver no longer prints `CUDA Version:` — 
 cosmetic parse killed a run it had no business blocking, and an `AttributeError: 'NoneType'` does not
 say so.
 
-**7. A stop condition must match the single-item case as well as the all-item case.**
-`--until 'Average EF_0\.05:'` never fires when one target is scored, so the process ran past its
-evaluation into a full training epoch. Thirty-nine minutes. `--until 'EF_0\.05:'` matches both.
+**7. A stop condition needs to say how many times, not only what.**
+`--until 'Average EF_0\.05:'` never fires when a single item is processed, so a run went past its
+evaluation into a full training epoch. Thirty-nine minutes. But loosening it to
+`--until 'EF_0\.05:'` is not the fix either, and this document said it was: that pattern matches the
+**first** item's own block, so a run over all fifteen stops after one of them. The pattern has to
+carry an expected count — match it *n* times, with *n* of 1 for a single item and the full number for
+an all-items run. 07-sprint implemented that as `--until REGEX --until-count N` after the loosened
+pattern proposed here turned out to be wrong.
 
 **8. Record what each step cost, with the GPU it ran on.** `out/timings.json`: step name, wall clock,
 GPU index, and `nvidia-smi` at the time. **This box is shared.** Another user's job has twice been
@@ -99,13 +104,18 @@ you hear about it.
 - [ ] `--check-source` runs before anything expensive
 - [ ] each expensive step has a marker and skips when it is set
 - [ ] every parse asserted, with the unparsed text in the message
-- [ ] stop patterns match both one item and all items
+- [ ] stop patterns carry an expected count, so they fire on one item and on all of them
 - [ ] `out/timings.json` records step, wall clock and GPU
 - [ ] `README_RUN.md` lists the requirements and every stop point
 - [ ] you have run it end to end somewhere, even on a subset
 
 Last one matters most. A package nobody has executed is a guess, and it is cheaper to find that out
 on your own machine with a ten-record subset than on the queue.
+
+Where a step genuinely cannot run anywhere you have access to — a cache that does not fit on your
+disk, a GPU you do not have — say so in `README_RUN.md` and **name the steps that have never
+executed**. An unexercised step that is declared is a risk the operator can plan around. An
+unexercised step presented as tested is the one that wastes a slot.
 
 [#4]: https://github.com/kongwoang/Intro2DS/issues/4
 [#7]: https://github.com/kongwoang/Intro2DS/issues/7
