@@ -1,0 +1,92 @@
+{
+  "benchmarks-drive": [
+    {
+      "id": "1G5ONwNFVGHt88pdTAyFrv3cOBjORC3M0",
+      "name": "retrieval",
+      "mime": "application/vnd.google-apps.folder",
+      "bytes": null
+    },
+    {
+      "id": "1i87thnbNk8qeLF_tLx_BzelTukWbHaTR",
+      "name": "checkpoint_best.pt",
+      "mime": "application/x-zip",
+      "bytes": 1183713459
+    },
+    {
+      "id": "1ftr3UjpjhN6ISLsFJb7-RSPOxAWbmpV2",
+      "name": "dude.zip",
+      "mime": "application/zip",
+      "bytes": 4919063276
+    },
+    {
+      "id": "1ApPfAx8-terj8nxrx63egiGuY8p6j_cu",
+      "name": "pcba.zip",
+      "mime": "application/zip",
+      "bytes": 2063806610
+    },
+    {
+      "id": "1rX52i_Wewv3tUr9nVGT5ZLj5-OZsBGzX",
+      "name": "pdbbind_2020_combineset.zip",
+      "mime": "application/zip",
+      "bytes": 2729520086
+    },
+    {
+      "id": "1w-pvctzgUHC942ZKdm5sdzS4kQiHaLnC",
+      "name": "pdbbind_only.zip",
+      "mime": "application/zip",
+      "bytes": 148536348
+    },
+    {
+      "id": "19OZAzYOFjqKy9Vi8uTV0mL69wSfls3go",
+      "name": "train_no_test_af.zip",
+      "mime": "application/zip",
+      "bytes": 312775397
+    }
+  ],
+  "checkpoints-drive": [
+    {
+      "id": "1O6FvnzDJpTC1jpdmGr64krw2it6qjOtc",
+      "name": "BindCLIP_hardneg.7z",
+      "mime": "application/x-compressed",
+      "bytes": 901112316
+    },
+    {
+      "id": "13KW3DURALSMRE4FN43LyTm3uMoHthO01",
+      "name": "BindCLIP_randneg.7z",
+      "mime": "application/x-compressed",
+      "bytes": 901335060
+    }
+  ],
+  "training-drive": [
+    {
+      "id": "1t5UVfaxBU9b4lPcckmcrJwOUBth0-pIN",
+      "name": "train_with_hardneg_by_random.7z",
+      "mime": "application/x-compressed",
+      "bytes": 443988615
+    },
+    {
+      "id": "1PUdD7GnN0aFX8TGetwR2bbWAfGvr7pno",
+      "name": "train_with_hardneg_by_unimol.7z",
+      "mime": "application/x-compressed",
+      "bytes": 465857563
+    },
+    {
+      "id": "1y9k-h7P80qm4Zv6f_e_EYwGFaoIyTtLy",
+      "name": "valid_with_hardneg_by_random.7z",
+      "mime": "application/x-compressed",
+      "bytes": 6222796
+    },
+    {
+      "id": "1jlN4LWtOIIrMqqo2aJPJz0knsdWF3nmq",
+      "name": "valid_with_hardneg_by_unimol.7z",
+      "mime": "application/x-compressed",
+      "bytes": 3079342
+    },
+    {
+      "id": "1Ys7ioELShx5wUpom6BWdoJaIiO5cPQfW",
+      "name": "zinc_1M.7z",
+      "mime": "application/x-compressed",
+      "bytes": 9151983
+    }
+  ]
+}

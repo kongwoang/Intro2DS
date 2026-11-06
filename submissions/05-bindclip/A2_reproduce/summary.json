@@ -1,0 +1,76 @@
+{
+  "assignee_id": "05-bindclip",
+  "code": {
+    "changes_diff_sha256": "17641e5251cde22f2434fc060d2e3dc6ede51a4670eed9db2114952a30da10b6",
+    "changes_justified": true,
+    "frozen_sha256_file": "211c433454d11571dd0b313517c08b010f417dbe3f4cd44c0d6edce4f311c8c5",
+    "upstream_commit": "356ea5cedd41e04c28703a1a6ca30b3733d3af1d",
+    "upstream_url": "https://github.com/anjie-qiao/BindCLIP"
+  },
+  "environment": {
+    "cuda": "11.8",
+    "gpu": "NVIDIA A100-SXM4-80GB; 79.27 GiB",
+    "lockfile": "A1_env/requirements.txt",
+    "notes": "Uni-Core ace6fae1c8479a9751f2bb1e1d6e4047427bc134; CUDA extensions OFF. Linux explicit conda lock also captured.",
+    "pyg": "2.3.1",
+    "python": "3.10.22",
+    "rdkit": "2022.09.5",
+    "torch": "2.0.1"
+  },
+  "model": "BindCLIP",
+  "problems": [],
+  "results": [
+    {
+      "bedroc_alpha": 80.5,
+      "benchmark": "DUD-E",
+      "metrics": {
+        "auroc": 0.7850443928246671,
+        "bedroc": 0.4338662982909513,
+        "ef_0.005": 35.075108270740266,
+        "ef_0.01": 27.630678568211977,
+        "ef_0.02": 18.53600148459321,
+        "ef_0.05": 9.329337035512827
+      },
+      "n_targets": 102,
+      "per_target_csv": "full-DUDE/per_target.csv",
+      "published_reference": {
+        "gate": true,
+        "metric": "auroc",
+        "relative_gap_pct": -2.0408793580400433,
+        "source": "arXiv:2602.15236v1 (2026-02-16), Table 2; AUROC is first metric. BEDROC not gated: paper 85 vs code 80.5. ACM text inaccessible.",
+        "value": 0.8014
+      }
+    },
+    {
+      "bedroc_alpha": 80.5,
+      "benchmark": "LIT-PCBA",
+      "metrics": {
+        "auroc": 0.5775937133854484,
+        "bedroc": 0.0769704121639821,
+        "ef_0.005": 10.587827476816134,
+        "ef_0.01": 6.216199424241316,
+        "ef_0.02": 4.201968123080713,
+        "ef_0.05": 2.696690999541064
+      },
+      "n_targets": 15,
+      "per_target_csv": "full-PCBA/per_target.csv",
+      "published_reference": {
+        "gate": false,
+        "metric": "auroc",
+        "relative_gap_pct": -2.351020560363757,
+        "source": "arXiv:2602.15236v1 (2026-02-16), Table 1; AUROC is first metric. BEDROC not gated: paper 85 vs code 80.5. ACM text inaccessible.",
+        "value": 0.5915
+      }
+    }
+  ],
+  "run": {
+    "checkpoint_rule": "best",
+    "checkpoint_rule_source": "bindclip.sh --best-checkpoint-metric valid_bedroc --maximize-best-checkpoint-metric",
+    "checkpoint_sha256": "6a03b657d39dba9e2149769c2702aea9a5c37834ceb4309f90ee3e29d2d3b9c1",
+    "command_file": "code/run.sh",
+    "gpu_hours": 0.7840509433244491,
+    "seed": 42,
+    "wall_clock_hours": 0.7925905192730595
+  },
+  "stage": "A2_reproduce"
+}

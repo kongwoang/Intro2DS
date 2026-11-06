@@ -1,0 +1,9 @@
+fused_multi_tensor is not installed corrected
+fused_rounding is not installed corrected
+fused_layer_norm is not installed corrected
+fused_rms_norm is not installed corrected
+fused_softmax is not installed corrected
+2.0.1
+11.8
+True
+{"python": "3.10.22", "torch": "2.0.1", "cuda": "11.8", "gpu": "NVIDIA A100-SXM4-80GB; 79.27 GiB", "memory_gib": 79.2724609375, "rdkit": "2022.09.5", "pyg": "2.3.1"}

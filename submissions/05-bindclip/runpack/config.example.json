@@ -1,0 +1,30 @@
+{
+  "work_root": "/workspace/bindclip-study",
+  "gpu_index": 0,
+  "paths": {
+    "upstream": "sources/BindCLIP",
+    "unicore": "sources/Uni-Core",
+    "environment": "env",
+    "downloads": "downloads",
+    "extracted": "extracted",
+    "training": "data/training",
+    "benchmarks": "data/benchmarks",
+    "pretrained": "data/pretrained",
+    "checkpoints": "checkpoints",
+    "output": "out",
+    "submission": "out/submissions/05-bindclip"
+  },
+  "smoke_groups": 512,
+  "evaluation_batch_argument": 8,
+  "evaluation_workers_argument": 0,
+  "num_workers_train": 0,
+  "max_a2_gpu_hours": 5.0,
+  "minimum_free_disk_gb": 100,
+  "minimum_gpu_memory_gib": 70,
+  "unicore_cuda_extensions": false,
+  "seed": 42,
+  "batch_size": 48,
+  "update_freq": 4,
+  "epochs": 200,
+  "patience": 2000
+}
