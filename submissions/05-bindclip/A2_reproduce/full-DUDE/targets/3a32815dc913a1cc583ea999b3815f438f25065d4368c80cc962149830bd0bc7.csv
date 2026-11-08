@@ -1,0 +1,2 @@
+target_id,n_actives,n_total,auroc,bedroc,ef_0.005,ef_0.01,ef_0.02,ef_0.05
+DUD-E/pyrd,111,6560,0.679284028950644,9.21592402250801e-05,0.0,0.0,0.0,0.0

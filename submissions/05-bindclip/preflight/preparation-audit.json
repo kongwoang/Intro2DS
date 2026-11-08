@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-06",
+  "gpu_or_model_runs": 0,
+  "checks": [
+    {
+      "name": "python-compilation",
+      "exit_code": 0
+    },
+    {
+      "name": "cpu-fixtures",
+      "exit_code": 0
+    },
+    {
+      "name": "bash-syntax",
+      "exit_code": 0
+    },
+    {
+      "name": "upstream-patch-check",
+      "exit_code": 0
+    },
+    {
+      "name": "bundle-integrity",
+      "exit_code": 0
+    },
+    {
+      "name": "plan-cli",
+      "exit_code": 0
+    },
+    {
+      "name": "zip-crc",
+      "passed": true
+    }
+  ],
+  "environment_status": "cross-platform solve only; runtime install untested",
+  "cpu_fixtures": "synthetic only; never submission metrics"
+}

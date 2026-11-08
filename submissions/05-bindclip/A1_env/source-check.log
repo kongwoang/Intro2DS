@@ -1,0 +1,4 @@
+variant bindclip_unimol_ligandish  format lmdb
+source verified: 66,164 records, digest a6241dbbed25dacdc8952b4aa4d2b221f996420f4a218a1d29b90b50a0c09d08
+
+--check-source only: your released file matches the input this variant was built from. Nothing was written. Record this digest in your checkpoint-A report.

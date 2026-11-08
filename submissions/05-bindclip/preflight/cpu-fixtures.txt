@@ -1,0 +1,22 @@
+START failure
+FAILED failure: 0.0000 h
+START fixture
+COMPLETE fixture: 0.0000 h
+SKIP verified completed step: fixture
+source verified: 8 records, digest 6dc9c7d9a229c84391bf805353c18ed664f5958a0012a304ef91e668bc9bfb56
+wrote C:\Users\Tommy\AppData\Local\Temp\tmpsd71b6kl\filtered.lmdb  3 records  digest 7a3bd5207d58bcc846d4d2d417914674f796dd06d5f811d33ad15a0fff39cc0c  VERIFIED
+test_aggregate_requires_exact_targets (__main__.PreparationTests.test_aggregate_requires_exact_targets) ... ok
+test_commands_preserve_released_recipe (__main__.PreparationTests.test_commands_preserve_released_recipe) ... ok
+test_config_cannot_escape_work_root (__main__.PreparationTests.test_config_cannot_escape_work_root) ... ok
+test_failed_step_has_no_success_marker (__main__.PreparationTests.test_failed_step_has_no_success_marker) ... ok
+test_legacy_torch_mkl_compatibility_pin (__main__.PreparationTests.test_legacy_torch_mkl_compatibility_pin) ... ok
+test_marker_skips_only_verified_outputs (__main__.PreparationTests.test_marker_skips_only_verified_outputs) ... ok
+test_native_dependency_drift_is_rejected (__main__.PreparationTests.test_native_dependency_drift_is_rejected) ... ok
+test_print_only_patch_ast_and_dump (__main__.PreparationTests.test_print_only_patch_ast_and_dump) ... ok
+test_real_variant_applier_preserves_payload_and_rejects_bad_source (__main__.PreparationTests.test_real_variant_applier_preserves_payload_and_rejects_bad_source) ... ok
+test_triton_pip_tools_are_exact_and_hashed (__main__.PreparationTests.test_triton_pip_tools_are_exact_and_hashed) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 2.722s
+
+OK

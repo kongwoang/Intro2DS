@@ -1,0 +1,18 @@
+[
+  {
+    "benchmark": "DUD-E",
+    "measured_hours": 0.00821321587833356,
+    "n_benchmark": 1433536,
+    "n_profile": 32010,
+    "projected_hours_including_scaled_startup": 0.36782070094854036,
+    "target": "DUD-E/aa2ar"
+  },
+  {
+    "benchmark": "LIT-PCBA",
+    "measured_hours": 0.05423064950527785,
+    "n_benchmark": 2807612,
+    "n_profile": 312418,
+    "projected_hours_including_scaled_startup": 0.48735547349644437,
+    "target": "LIT-PCBA/ADRB2"
+  }
+]

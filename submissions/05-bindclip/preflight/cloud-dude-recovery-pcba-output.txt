@@ -1,0 +1,73 @@
+/workspace/bindclip-study/env-depsfix/bin/python \
+  /workspace/recover_a2_results.py &&
+cd /workspace/bindclip-runpack &&
+bash launch.sh config.local.json a2
+Bundle manifest verified: 35 files
+{
+  "recovery_type": "post-processing only; preserve existing full-run numbers",
+  "target_id": "DUD-E/aa2ar",
+  "geometry": {
+    "molecule_coordinate_forms": {
+      "one_conformer": 32010
+    },
+    "pocket_non_hydrogen_atom_counts": [
+      216
+    ],
+    "none_epoch_seed_cannot_change_conformer_or_crop_for_this_target": true
+  },
+  "comparison": {
+    "max_abs_score_delta": 0.00048828125,
+    "unit_scale_fp16_epsilon": 0.0009765625,
+    "mean_abs_score_delta": 6.393700121194636e-05,
+    "top_1pct_size": 321,
+    "all_four_efs_identical": true,
+    "labels_identical": true,
+    "metric_deltas": {
+      "auroc": 1.23712729557246e-05,
+      "bedroc": 5.741542412940337e-05
+    }
+  },
+  "interpretation": "FP16-level cross-process variation with invariant sampled geometry; internal numerical cause not established",
+  "official_metrics_modified": false,
+  "evaluation_code_modified": false,
+  "macro_metrics": {
+    "auroc": 0.7850443928246671,
+    "bedroc": 0.4338662982909513,
+    "ef_0.005": 35.075108270740266,
+    "ef_0.01": 27.630678568211977,
+    "ef_0.02": 18.53600148459321,
+    "ef_0.05": 9.329337035512827
+  },
+  "original_failed_step": {
+    "error": "Re-scored profile target changed; inspect before accepting results",
+    "gpu_hours": 0.2517186674775035,
+    "gpu_index": 0,
+    "gpu_work": true,
+    "nvidia_smi_after": "Fri Nov  6 10:36:58 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 610.57.04              KMD Version: 610.57.04     CUDA UMD Version: 13.3     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA A100-SXM4-80GB          On  |   00000000:0E:00.0 Off |                    0 |\n| N/A   41C    P0             89W /  400W |       0MiB /  81920MiB |      0%      Default |\n|                                         |                        |             Disabled |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|  No running processes found                                                             |\n+-----------------------------------------------------------------------------------------+\n",
+    "nvidia_smi_before": "Fri Nov  6 10:21:52 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 610.57.04              KMD Version: 610.57.04     CUDA UMD Version: 13.3     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA A100-SXM4-80GB          On  |   00000000:0E:00.0 Off |                    0 |\n| N/A   39C    P0             66W /  400W |       0MiB /  81920MiB |      0%      Default |\n|                                         |                        |             Disabled |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|  No running processes found                                                             |\n+-----------------------------------------------------------------------------------------+\n",
+    "started_utc": "2026-11-06T10:21:52.143394+00:00",
+    "status": "failed",
+    "step": "a2-full-DUDE",
+    "wall_clock_hours": 0.2517186674775035
+  },
+  "recovery_script_sha256": "bf05e5566727e1a2696961e122544f72035bab9d4b5acc192768d4c5b1e19d0b",
+  "checkpoint_sha256": "6a03b657d39dba9e2149769c2702aea9a5c37834ceb4309f90ee3e29d2d3b9c1",
+  "evaluated_targets": 102,
+  "profile_scores_sha256": "95b85da3bd433c77230b66468202d8249734e38a4bafd4986a342cfaf2cb91f5",
+  "full_target_scores_sha256": "42aca1db719a694360285ed2ffa1c4d18a8d938de88db4501bbb120f758c405e"
+}
+Recovered and verified existing full-run output; no GPU inference rerun. Receipt: /workspace/bindclip-study/out/submissions/05-bindclip/A2_reproduce/full-DUDE/profile-consistency-recovery.json
+/workspace/bindclip-study/tools/micromamba: OK
+Bundle manifest verified: 35 files
+Existing evidence: ['A1_env/summary.json']
+SKIP verified completed step: a2-full-DUDE
+START a2-full-PCBA
+FAILED a2-full-PCBA: 0.4699 h
+Traceback (most recent call last):
+  File "/workspace/bindclip-runpack/run.py", line 423, in <module>
+    main()
+  File "/workspace/bindclip-runpack/run.py", line 406, in main
+    score(ctx, "A2_reproduce", ctx.paths["pretrained"] / "BindCLIP_hardneg.pt", profile=stage == "profile")
+  File "/workspace/bindclip-runpack/run.py", line 114, in score
+    raise RuntimeError("Re-scored profile target changed; inspect before accepting results")
+RuntimeError: Re-scored profile target changed; inspect before accepting results

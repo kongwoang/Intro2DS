@@ -1,0 +1,32 @@
+{
+  "assignee_id": "05-bindclip",
+  "code": {
+    "changes_diff_sha256": "17641e5251cde22f2434fc060d2e3dc6ede51a4670eed9db2114952a30da10b6",
+    "changes_justified": true,
+    "frozen_sha256_file": "211c433454d11571dd0b313517c08b010f417dbe3f4cd44c0d6edce4f311c8c5",
+    "upstream_commit": "356ea5cedd41e04c28703a1a6ca30b3733d3af1d",
+    "upstream_url": "https://github.com/anjie-qiao/BindCLIP"
+  },
+  "environment": {
+    "cuda": "11.8",
+    "gpu": "NVIDIA A100-SXM4-80GB; 79.27 GiB",
+    "lockfile": "A1_env/requirements.txt",
+    "notes": "Uni-Core ace6fae1c8479a9751f2bb1e1d6e4047427bc134; CUDA extensions OFF. Linux explicit conda lock also captured.",
+    "pyg": "2.3.1",
+    "python": "3.10.22",
+    "rdkit": "2022.09.5",
+    "source_digest_ok": "a6241dbbed25dacdc8952b4aa4d2b221f996420f4a218a1d29b90b50a0c09d08",
+    "torch": "2.0.1"
+  },
+  "model": "BindCLIP",
+  "problems": [],
+  "run": {
+    "checkpoint_rule": "best",
+    "checkpoint_rule_source": "bindclip.sh --best-checkpoint-metric valid_bedroc --maximize-best-checkpoint-metric",
+    "command_file": "code/run.sh",
+    "gpu_hours": 0.009403849990000405,
+    "seed": 42,
+    "wall_clock_hours": 0.18049775761473533
+  },
+  "stage": "A1_env"
+}

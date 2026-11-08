@@ -1,0 +1,73 @@
+/workspace/bindclip-study/env-depsfix/bin/python \
+  /workspace/recover_a2_results.py --task PCBA &&
+cd /workspace/bindclip-runpack &&
+bash launch.sh config.local.json a2
+Bundle manifest verified: 35 files
+{
+  "recovery_type": "post-processing only; preserve existing full-run numbers",
+  "target_id": "LIT-PCBA/ADRB2",
+  "geometry": {
+    "molecule_coordinate_forms": {
+      "one_conformer": 312418
+    },
+    "pocket_non_hydrogen_atom_counts": [
+      333,
+      373,
+      320,
+      348,
+      294,
+      249,
+      381,
+      418
+    ],
+    "none_epoch_seed_cannot_change_conformer_or_crop_for_this_target": true
+  },
+  "comparison": {
+    "max_abs_score_delta": 0.000732421875,
+    "unit_scale_fp16_epsilon": 0.0009765625,
+    "mean_abs_score_delta": 1.6230455160496613e-08,
+    "top_1pct_size": 3125,
+    "all_four_efs_identical": true,
+    "labels_identical": true,
+    "metric_deltas": {
+      "auroc": 1.713484008269983e-05,
+      "bedroc": 0.0
+    }
+  },
+  "interpretation": "FP16-level cross-process variation with invariant sampled geometry; internal numerical cause not established",
+  "official_metrics_modified": false,
+  "evaluation_code_modified": false,
+  "macro_metrics": {
+    "auroc": 0.5775937133854484,
+    "bedroc": 0.0769704121639821,
+    "ef_0.005": 10.587827476816134,
+    "ef_0.01": 6.216199424241316,
+    "ef_0.02": 4.201968123080713,
+    "ef_0.05": 2.696690999541064
+  },
+  "original_failed_step": {
+    "error": "Re-scored profile target changed; inspect before accepting results",
+    "gpu_hours": 0.4698884104633342,
+    "gpu_index": 0,
+    "gpu_work": true,
+    "nvidia_smi_after": "Fri Nov  6 11:18:10 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 610.57.04              KMD Version: 610.57.04     CUDA UMD Version: 13.3     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA A100-SXM4-80GB          On  |   00000000:0E:00.0 Off |                    0 |\n| N/A   32C    P0             85W /  400W |       0MiB /  81920MiB |      0%      Default |\n|                                         |                        |             Disabled |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|  No running processes found                                                             |\n+-----------------------------------------------------------------------------------------+\n",
+    "nvidia_smi_before": "Fri Nov  6 10:49:59 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 610.57.04              KMD Version: 610.57.04     CUDA UMD Version: 13.3     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA A100-SXM4-80GB          On  |   00000000:0E:00.0 Off |                    0 |\n| N/A   38C    P0             66W /  400W |       0MiB /  81920MiB |      0%      Default |\n|                                         |                        |             Disabled |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|  No running processes found                                                             |\n+-----------------------------------------------------------------------------------------+\n",
+    "started_utc": "2026-11-06T10:49:59.156595+00:00",
+    "status": "failed",
+    "step": "a2-full-PCBA",
+    "wall_clock_hours": 0.4698884104633342
+  },
+  "recovery_script_sha256": "bf05e5566727e1a2696961e122544f72035bab9d4b5acc192768d4c5b1e19d0b",
+  "checkpoint_sha256": "6a03b657d39dba9e2149769c2702aea9a5c37834ceb4309f90ee3e29d2d3b9c1",
+  "evaluated_targets": 15,
+  "profile_scores_sha256": "75a79053a44d7de6c7819288189d88a9e9c65c8b6c5611b6287175b65660d2c6",
+  "full_target_scores_sha256": "92b3332cd5bd264570096f12e0da77c692864eeac88fb510e29bf98949f1f427"
+}
+Recovered and verified existing full-run output; no GPU inference rerun. Receipt: /workspace/bindclip-study/out/submissions/05-bindclip/A2_reproduce/full-PCBA/profile-consistency-recovery.json
+/workspace/bindclip-study/tools/micromamba: OK
+Bundle manifest verified: 35 files
+Existing evidence: ['A1_env/summary.json']
+SKIP verified completed step: a2-full-DUDE
+SKIP verified completed step: a2-full-PCBA
+Stage complete. Checkpoint A stops here; no B/C training starts automatically.
+(main) root@C.59392230:/workspace/bindclip-runpack$ 
