@@ -15,6 +15,7 @@ jobs:
         run: |
           python scripts/test_applier.py
           python scripts/test_validator.py
+          python scripts/test_compare.py
       - name: the handoff must be self-consistent
         run: python scripts/check_handoff.py
       - name: validate every submission
