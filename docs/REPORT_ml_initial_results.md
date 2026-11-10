@@ -190,7 +190,7 @@ are measured figures from our own runs, not estimates:
 | | |
 |---|---|
 | one of our retrained arms (LigUnity, 98 M parameters, 50 epochs) | 7 h – 11 h 37 m on one RTX A5000 |
-| arms trained so far | 18 (9 channel/control pairs across 3 seeds) |
+| arms trained so far | 18 — eight channel/control pairs plus two baselines, over two seeds; a third seed is in flight |
 | scoring one arm on DUD-E / DEKOIS | 11–15 min / 1.5–2 min |
 | one epoch of SPRINT on its full corpus (80.7 M negative rows, 52,765 steps) | **11 h 22 m** |
 | → its full retrain at the released recipe of 15 epochs | ≈ 170 GPU-hours per arm, ≈ 510 for three |
