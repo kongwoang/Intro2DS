@@ -1,0 +1,99 @@
+{
+  "status": "incomplete; no model evaluation or training performed",
+  "python": "3.14.2 (tags/v3.14.2:df79316, Dec  5 2025, 17:18:21) [MSC v.1944 64 bit (AMD64)]",
+  "upstream": {
+    "command": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit_code": 0,
+    "stdout": "356ea5cedd41e04c28703a1a6ca30b3733d3af1d\n",
+    "stderr": ""
+  },
+  "gpu": {
+    "command": [
+      "nvidia-smi"
+    ],
+    "exit_code": 0,
+    "stdout": "Thu Oct 29 15:04:08 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 610.60                 KMD Version: 610.60        CUDA UMD Version: 13.3     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                  Driver-Model | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA GeForce RTX 4060 ...  WDDM  |   00000000:01:00.0 Off |                  N/A |\n| N/A   42C    P3             15W /   70W |       0MiB /   8188MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|  No running processes found                                                             |\n+-----------------------------------------------------------------------------------------+\n",
+    "stderr": ""
+  },
+  "gpu_name": {
+    "command": [
+      "nvidia-smi",
+      "--query-gpu=name,memory.total",
+      "--format=csv"
+    ],
+    "exit_code": 0,
+    "stdout": "name, memory.total [MiB]\nNVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB\n",
+    "stderr": ""
+  },
+  "model_import": {
+    "command": [
+      "C:\\Users\\Tommy\\.pyenv\\pyenv-win\\versions\\3.14.2\\python.exe",
+      "-c",
+      "import unimol; import torch; print(torch.__version__); print(torch.version.cuda); print(torch.cuda.is_available())"
+    ],
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import unimol; import torch; print(torch.__version__); print(torch.version.cuda); print(torch.cuda.is_available())\n    ^^^^^^^^^^^^^\n  File \"D:\\LEARN\\bindclip-upstream\\unimol\\__init__.py\", line 2, in <module>\n    import unimol.tasks\n  File \"D:\\LEARN\\bindclip-upstream\\unimol\\tasks\\__init__.py\", line 7, in <module>\n    importlib.import_module(\"unimol.tasks.\" + file.name[:-3])\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Tommy\\.pyenv\\pyenv-win\\versions\\3.14.2\\Lib\\importlib\\__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\LEARN\\bindclip-upstream\\unimol\\tasks\\drugclip.py\", line 14, in <module>\n    from unicore import checkpoint_utils\nModuleNotFoundError: No module named 'unicore'\n"
+  },
+  "host_torch": {
+    "command": [
+      "C:\\Users\\Tommy\\.pyenv\\pyenv-win\\versions\\3.14.2\\python.exe",
+      "-c",
+      "import torch; print(torch.__version__); print(torch.version.cuda); print(torch.cuda.is_available())"
+    ],
+    "exit_code": 0,
+    "stdout": "2.14.0+cpu\nNone\nFalse\n",
+    "stderr": ""
+  },
+  "bedroc_calls": [
+    {
+      "file": "unimol/tasks/drugclip.py",
+      "line": 123,
+      "call": "CalcBEDROC(scores, 1, 80.5)"
+    }
+  ],
+  "test_dispatch": [
+    {
+      "line": 61,
+      "text": "    if args.test_task==\"DUDE\":"
+    },
+    {
+      "line": 64,
+      "text": "    elif args.test_task==\"PCBA\":"
+    },
+    {
+      "line": 74,
+      "text": "    parser.add_argument(\"--test-task\", type=str, default=\"DUDE\", help=\"test task\", choices=[\"DUDE\", \"PCBA\"])"
+    }
+  ],
+  "training_configuration": [
+    {
+      "line": 17,
+      "text": "batch_size=48"
+    },
+    {
+      "line": 19,
+      "text": "epoch=200"
+    },
+    {
+      "line": 22,
+      "text": "update_freq=4"
+    },
+    {
+      "line": 35,
+      "text": "       --fp16 --fp16-init-scale 4 --fp16-scale-window 256 --update-freq $update_freq --seed 42 \\"
+    },
+    {
+      "line": 39,
+      "text": "       --best-checkpoint-metric valid_bedroc --patience 2000 --all-gather-list-size 2048000 \\"
+    },
+    {
+      "line": 42,
+      "text": "       --maximize-best-checkpoint-metric \\"
+    }
+  ]
+}

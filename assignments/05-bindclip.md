@@ -70,6 +70,10 @@ So although four variants are listed below, **you run only the two matching your
 
 **This model's checkpoints load in its predecessor's inference code without complaint**, which the README presents as a feature. It also means a wrong `--path` yields numbers instead of an error, so the checkpoint SHA256 that A2 asks for is doing real work here. The evaluation inherits `test_dude`, which prints only the macro means, so `per_target.csv` needs the print-only patch described under A2.
 
+**The pocket crop is random per process, and that lands directly on your B-versus-C comparison.** In this lineage `CroppingPocketDataset` crops any pocket with more than `--max-pocket-atoms` non-hydrogen atoms (**default 256**) with a weighted `np.random.choice(..., replace=False, p=weight)` inside `numpy_seed(self.seed, epoch, index)`, and `numpy_seed` derives its seed as `int(hash((seed, *addl_seeds)) % 1e6)`. At inference `epoch` is `None` -- the dataset sets it in `__init__` and nothing updates it -- and `hash(None)` comes from the address of the `None` singleton before CPython 3.12, so `PYTHONHASHSEED` cannot pin it. Two processes scoring the same checkpoint therefore crop the same large pocket differently, and the difference is not caused by anything you trained.
+
+Verified in BindCLIP at `356ea5ce` (`tasks/drugclip.py:173`, `data/cropping_dataset.py:68-82`, `data/data_utils.py:17`) and reported by 05-bindclip. The rest of this family shares the lineage, so **grep your own copy** -- do not assume either way. If it is there: **pin it** by setting the epoch explicitly, identically in B and in C, or score both arms in one process, and say in `REPORT.md` which you did. Also report how many of your benchmark's pockets exceed the limit, because that is the size of the exposure.
+
 ---
 
 # Checkpoint A — environment, reproduction, smoke train

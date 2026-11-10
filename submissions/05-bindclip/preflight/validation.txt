@@ -1,0 +1,7 @@
+
+✗ 05-bindclip — 2 problem(s)
+    code: code/frozen.sha256 is missing; generate it at checkpoint A from the list in your assignment and never regenerate it
+    05-bindclip: no checkpoint has any content yet
+
+
+Exit code: 1

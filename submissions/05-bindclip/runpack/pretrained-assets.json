@@ -1,0 +1,16 @@
+[
+  {
+    "name": "mol_pre_no_h_220816.pt",
+    "bytes": 190540187,
+    "sha256": "da27196af09a8c6d089e10b7764b6a716bcc33da227fc118f5b45b0e484585e9",
+    "url": "https://huggingface.co/dptech/Uni-Mol-Models/resolve/9f19c45c718192888a1c8a1c905f69f0755ea502/mol_pre_no_h_220816.pt",
+    "source": "Official DP Technology Uni-Mol pretrained initialization weights"
+  },
+  {
+    "name": "pocket_pre_220816.pt",
+    "bytes": 190447195,
+    "sha256": "8d1bb06516d931d816f19e9c2f2bd5fcc2577d8875b714e15503f2ca9a0d2fce",
+    "url": "https://huggingface.co/dptech/Uni-Mol-Models/resolve/9f19c45c718192888a1c8a1c905f69f0755ea502/pocket_pre_220816.pt",
+    "source": "Official DP Technology Uni-Mol pretrained initialization weights"
+  }
+]

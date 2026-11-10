@@ -1,0 +1,3 @@
+repository: https://github.com/anjie-qiao/BindCLIP
+commit: 356ea5cedd41e04c28703a1a6ca30b3733d3af1d
+checkout: D:/LEARN/bindclip-upstream

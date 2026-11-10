@@ -839,6 +839,27 @@ Not a flattering number.
 # could be a difference between two Uni-Cores. 03-causalbind's A1 recorded the first one used, so
 # that is the pin. 05-bindclip already carries the same text in its own notes.
 UNICORE_FAMILY = ("01-drugclip", "02-hypseek", "03-causalbind", "05-bindclip", "06-drughash")
+# The pocket crop is seeded per process, so the same pocket is cropped differently in two runs.
+# 05-bindclip hit it as an unexplained score difference between two runs of one checkpoint; it was
+# traced at BindCLIP's pinned commit, and the other four share the lineage, so each has to check its
+# own copy rather than assume. It matters because B and C are compared to each other.
+CROP_NOTE = (
+    "**The pocket crop is random per process, and that lands directly on your B-versus-C "
+    "comparison.** In this lineage `CroppingPocketDataset` crops any pocket with more than "
+    "`--max-pocket-atoms` non-hydrogen atoms (**default 256**) with a weighted "
+    "`np.random.choice(..., replace=False, p=weight)` inside `numpy_seed(self.seed, epoch, index)`, "
+    "and `numpy_seed` derives its seed as `int(hash((seed, *addl_seeds)) % 1e6)`. At inference "
+    "`epoch` is `None` -- the dataset sets it in `__init__` and nothing updates it -- and "
+    "`hash(None)` comes from the address of the `None` singleton before CPython 3.12, so "
+    "`PYTHONHASHSEED` cannot pin it. Two processes scoring the same checkpoint therefore crop the "
+    "same large pocket differently, and the difference is not caused by anything you trained.\n\n"
+    "Verified in BindCLIP at `356ea5ce` (`tasks/drugclip.py:173`, "
+    "`data/cropping_dataset.py:68-82`, `data/data_utils.py:17`) and reported by 05-bindclip. The "
+    "rest of this family shares the lineage, so **grep your own copy** -- do not assume either way. "
+    "If it is there: **pin it** by setting the epoch explicitly, identically in B and in C, or "
+    "score both arms in one process, and say in `REPORT.md` which you did. Also report how many of "
+    "your benchmark's pockets exceed the limit, because that is the size of the exposure.")
+
 UNICORE_NOTE = (
     "**Uni-Core is unpinned by the README. Use "
     "`ace6fae1c8479a9751f2bb1e1d6e4047427bc134`**, the revision 03-causalbind recorded in its A1, "
@@ -852,6 +873,8 @@ out.mkdir(exist_ok=True)
 for m in M:
     if m["id"] in UNICORE_FAMILY and "ace6fae1" not in m["notes"]:
         m["notes"] += "\n\n" + UNICORE_NOTE
+    if m["id"] in UNICORE_FAMILY and "max-pocket-atoms" not in m["notes"]:
+        m["notes"] += "\n\n" + CROP_NOTE
     vl = "\n".join(f"- `{v}`" for v in m["variants"])
     (out / f"{m['id']}.md").write_text(TPL.format(
         variantlist=vl, variantcmds=variant_commands(m["id"], m["variants"]), **m))

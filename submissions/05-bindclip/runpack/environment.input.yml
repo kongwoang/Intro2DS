@@ -1,0 +1,43 @@
+name: bindclip
+channels:
+  - pytorch
+  - nvidia
+  - pyg
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pytorch=2.0.1
+  - pytorch-cuda=11.8
+  # PyTorch 2.0.1 requires the legacy iJIT_NotifyEvent symbol removed in MKL 2024.1+.
+  - mkl=2024.0.0
+  - pyg=2.3.1
+  - pytorch-scatter
+  - pytorch-sparse
+  - pytorch-cluster
+  - rdkit=2022.09.5
+  - numpy=1.24.4
+  - scipy=1.10.1
+  - pandas=1.5.3
+  - scikit-learn=1.2.2
+  - pyarrow=11.0.0
+  - openbabel
+  - tensorboard
+  - pyyaml
+  - easydict
+  - python-lmdb
+  - tokenizers=0.13.3
+  - ml-collections
+  - tensorboardx
+  - wandb
+  - ipython
+  - biopandas
+  - looseversion=1.1.2
+  - biopython
+  - networkx
+  - selfies
+  - tqdm
+  - pip
+  - setuptools=69.5.1
+  - wheel
+  - gdown=5.2.0
+  - p7zip

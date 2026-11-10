@@ -1,0 +1,118 @@
+cd /workspace
+unzip -o bindclip-vast-runpack-mklfix.zip
+cd bindclip-runpack
+python3 repair_mkl_setup.py config.local.json
+bash launch.sh config.local.json setup && bash launch.sh config.local.json gpu-check
+Archive:  bindclip-vast-runpack-mklfix.zip
+  inflating: bindclip-runpack/analyze_scores.py  
+  inflating: bindclip-runpack/bootstrap-tool.json  
+  inflating: bindclip-runpack/changes.diff  
+  inflating: bindclip-runpack/common.py  
+  inflating: bindclip-runpack/conda-linux-64.lock  
+  inflating: bindclip-runpack/config.example.json  
+  inflating: bindclip-runpack/environment-resolution.json  
+  inflating: bindclip-runpack/environment.input.yml  
+  inflating: bindclip-runpack/evaluation.sha256  
+  inflating: bindclip-runpack/gpu_probe.py  
+  inflating: bindclip-runpack/launch.sh  
+  inflating: bindclip-runpack/operations.py  
+  inflating: bindclip-runpack/PLAN.md  
+  inflating: bindclip-runpack/pretrained-assets.json  
+  inflating: bindclip-runpack/README_RUN.md  
+  inflating: bindclip-runpack/release-inventory.json  
+  inflating: bindclip-runpack/reload_checkpoint.py  
+  inflating: bindclip-runpack/repair_mkl_setup.py  
+  inflating: bindclip-runpack/REPORT.preparation.md  
+  inflating: bindclip-runpack/run.py  
+  inflating: bindclip-runpack/self_test.py  
+  inflating: bindclip-runpack/study/assignments/05-bindclip.md  
+  inflating: bindclip-runpack/study/CONTRACT.md  
+  inflating: bindclip-runpack/study/report_schema.json  
+  inflating: bindclip-runpack/study/RUNPACK.md  
+  inflating: bindclip-runpack/study/scripts/validate_submission.py  
+  inflating: bindclip-runpack/study/SOURCE.json  
+  inflating: bindclip-runpack/study/splits/MANIFEST.json  
+  inflating: bindclip-runpack/study/splits/specs/bindclip_unimol_ligandish/bindclip_unimol_ligandish.json.gz  
+  inflating: bindclip-runpack/study/splits/specs/bindclip_unimol_ligandish_matched/bindclip_unimol_ligandish_matched.json.gz  
+  inflating: bindclip-runpack/study/tools/apply_variant.py  
+  inflating: bindclip-runpack/TEST_STATUS.md  
+  inflating: bindclip-runpack/verify_bundle.py  
+  inflating: bindclip-runpack/MANIFEST.sha256.json  
+Using corrected prefix: /workspace/bindclip-study/env-mkl2024
+Previous environment, caches and failed-attempt logs are preserved.
+/workspace/bindclip-study/tools/micromamba: OK
+Bundle manifest verified: 33 files
+Existing evidence: []
+START setup
+triton 2.0.0 requires cmake, which is not installed.
+triton 2.0.0 requires lit, which is not installed.
+biopandas 0.5.2 has requirement looseversion==1.1.2, but you have looseversion 1.3.0.
+
+FAILED setup: 0.0081 h
+Traceback (most recent call last):
+  File "/workspace/bindclip-runpack/run.py", line 422, in <module>
+    main()
+  File "/workspace/bindclip-runpack/run.py", line 388, in main
+    setup(ctx, options.manager)
+  File "/workspace/bindclip-runpack/operations.py", line 59, in setup
+    ctx.run([ctx.python, "-m", "pip", "check"], log=ctx.out / "pip-check.log")
+  File "/workspace/bindclip-runpack/common.py", line 83, in run
+    raise RuntimeError(f"Command exited {result.returncode}; full log: {log}\n{shlex.join(command)}")
+RuntimeError: Command exited 1; full log: /workspace/bindclip-study/out/pip-check.log
+/workspace/bindclip-study/env-mkl2024/bin/python -m pip check
+(main) root@C.59392230:/workspace/bindclip-runpack$ cd /workspace
+unzip -o bindclip-vast-runpack-depsfix.zip
+cd bindclip-runpack
+python3 repair_mkl_setup.py config.local.json --prefix env-depsfix
+bash launch.sh config.local.json setup && bash launch.sh config.local.json gpu-check
+Archive:  bindclip-vast-runpack-depsfix.zip
+  inflating: bindclip-runpack/analyze_scores.py  
+  inflating: bindclip-runpack/bootstrap-tool.json  
+  inflating: bindclip-runpack/changes.diff  
+  inflating: bindclip-runpack/common.py  
+  inflating: bindclip-runpack/conda-linux-64.lock  
+  inflating: bindclip-runpack/config.example.json  
+  inflating: bindclip-runpack/environment-resolution.json  
+  inflating: bindclip-runpack/environment.input.yml  
+  inflating: bindclip-runpack/evaluation.sha256  
+  inflating: bindclip-runpack/gpu_probe.py  
+  inflating: bindclip-runpack/launch.sh  
+  inflating: bindclip-runpack/operations.py  
+  inflating: bindclip-runpack/pip-tools.json  
+  inflating: bindclip-runpack/pip-tools.lock  
+  inflating: bindclip-runpack/PLAN.md  
+  inflating: bindclip-runpack/pretrained-assets.json  
+  inflating: bindclip-runpack/README_RUN.md  
+  inflating: bindclip-runpack/release-inventory.json  
+  inflating: bindclip-runpack/reload_checkpoint.py  
+  inflating: bindclip-runpack/repair_mkl_setup.py  
+  inflating: bindclip-runpack/REPORT.preparation.md  
+  inflating: bindclip-runpack/run.py  
+  inflating: bindclip-runpack/self_test.py  
+  inflating: bindclip-runpack/study/assignments/05-bindclip.md  
+  inflating: bindclip-runpack/study/CONTRACT.md  
+  inflating: bindclip-runpack/study/report_schema.json  
+  inflating: bindclip-runpack/study/RUNPACK.md  
+  inflating: bindclip-runpack/study/scripts/validate_submission.py  
+  inflating: bindclip-runpack/study/SOURCE.json  
+  inflating: bindclip-runpack/study/splits/MANIFEST.json  
+  inflating: bindclip-runpack/study/splits/specs/bindclip_unimol_ligandish/bindclip_unimol_ligandish.json.gz  
+  inflating: bindclip-runpack/study/splits/specs/bindclip_unimol_ligandish_matched/bindclip_unimol_ligandish_matched.json.gz  
+  inflating: bindclip-runpack/study/tools/apply_variant.py  
+  inflating: bindclip-runpack/TEST_STATUS.md  
+  inflating: bindclip-runpack/verify_bundle.py  
+  inflating: bindclip-runpack/MANIFEST.sha256.json  
+Using corrected prefix: /workspace/bindclip-study/env-depsfix
+Previous environment, caches and failed-attempt logs are preserved.
+/workspace/bindclip-study/tools/micromamba: OK
+Bundle manifest verified: 35 files
+Existing evidence: []
+START setup
+COMPLETE setup: 0.0092 h
+Stage complete. Checkpoint A stops here; no B/C training starts automatically.
+/workspace/bindclip-study/tools/micromamba: OK
+Bundle manifest verified: 35 files
+Existing evidence: []
+START setup-gpu-check
+COMPLETE setup-gpu-check: 0.0021 h
+Stage complete. Checkpoint A stops here; no B/C training starts automatically.

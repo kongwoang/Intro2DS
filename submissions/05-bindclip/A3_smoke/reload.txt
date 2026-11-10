@@ -1,0 +1,8 @@
+fused_multi_tensor is not installed corrected
+fused_rounding is not installed corrected
+fused_layer_norm is not installed corrected
+fused_rms_norm is not installed corrected
+fused_softmax is not installed corrected
+23567 0.1
+23567 0.1
+{"checkpoint_reloaded": true, "parameters": 102713404, "epoch": 2}
