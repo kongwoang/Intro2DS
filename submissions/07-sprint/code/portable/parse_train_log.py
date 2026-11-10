@@ -2,7 +2,8 @@
 
 Lightning's progress bar ends each training epoch with a line such as
     Epoch 0: 100%|...| 43211/43211 [41:07<00:00, 17.51it/s, ...]
-The last such line per epoch gives steps, elapsed time and rate. The log footer written by
+The last such line per epoch gives steps, elapsed time and rate. Without a TTY there is no bar, and
+the step count and wall clock are read from the checkpoint name and the time footers instead. The log footer written by
 run_and_stop.py gives the whole command's wall clock, which also covers setup (reading the TSVs,
 the MMseqs2 filter, loading SaProt).
 
@@ -34,6 +35,20 @@ out = {"epochs": epochs}
 m = re.search(r"wall clock (\d+) s", text)
 if m:
     out["command_wall_clock_s"] = int(m.group(1))
+# headless run: stdout is not a TTY, so Lightning prints no progress bar. The step count is then in
+# the checkpoint name (epoch=0-step=52765.ckpt) and the elapsed time in the footer above or in
+# `/usr/bin/time -v` ("Elapsed (wall clock) time (h:mm:ss or m:ss): 11:22:14").
+steps = [int(x) for x in re.findall(r"step=(\d+)\.ckpt", text)]
+if steps:
+    out["optimizer_steps"] = max(steps)
+m = re.search(r"Elapsed \(wall clock\) time[^:]*:\s*([\d:.]+)", text)
+if m:
+    out["time_v_wall_clock_s"] = round(secs(m.group(1).split(".")[0]))
+wall = out.get("time_v_wall_clock_s") or out.get("command_wall_clock_s")
+if steps and wall:
+    # includes setup (TSVs, MMseqs2, SaProt load), so steps/s is a lower bound
+    out["steps_per_s_lower_bound"] = round(max(steps) / wall, 3)
+    out["epoch_wall_clock_h"] = round(wall / 3600, 2)
 for k, pat in (("rows_after_mmseqs", r"Hard-removed excluded proteins for ship-mode: pos (\d+)->(\d+), neg (\d+)->(\d+)"),
                ("mmseqs_excluded", r"Found (\d+) similar sequences to exclude")):
     m = re.search(pat, text)
@@ -46,5 +61,5 @@ print(json.dumps(out, indent=2))
 if len(sys.argv) > 2:
     open(sys.argv[2], "w").write(json.dumps(out, indent=2))
 # fail loudly, with the text that could not be parsed (RUNPACK rule 6)
-assert epochs, ("no Lightning 'Epoch N: ...| step/steps [elapsed<left, rate]' progress line found; "
-                "last 40 log lines:\n" + "\n".join(parts[-40:]))
+assert epochs or steps, ("no Lightning 'Epoch N: ...| step/steps [elapsed<left, rate]' progress line and no "
+                         "'step=N.ckpt' checkpoint name found; last 40 log lines:\n" + "\n".join(parts[-40:]))

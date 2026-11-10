@@ -85,9 +85,33 @@ evaluator sees **10,153** actives, not 10,033 (for example ALDH1 7,168 → 7,199
 `per_target.csv` is the count the evaluator used, produced by `count_pcba.py`, which reads the files
 exactly as `eval_pcba` does.
 
-**Status: not scored yet.** The run cannot fit on the Colab disk (see Problems). The lead will run
+**Result.** The run cannot fit on the Colab disk (see Problems), so the lead ran
 `code/portable/sprint_portable.ipynb` on an institutional machine (RTX A5000 24 GB, 147 GB RAM,
-1.9 TB free); its step 8 scores the checkpoint and `parse_pcba_log.py` writes `per_target.csv`.
+1.9 TB free): all 15 targets scored in 804 s with the released checkpoint, before any optimizer step.
+Mean over the 15 targets, from `pcba_summary.json`:
+
+| | ours | paper | gap |
+|---|---|---|---|
+| **AUROC (gate)** | 72.515 | 73.4 | **−1.21 %** |
+| BEDROC (alpha 85) | 11.057 | 12.3 | −10.1 % |
+| EF 0.5 % | 13.709 | 15.90 | −13.78 % |
+| EF 1 % | 9.541 | 10.78 | −11.5 % |
+| EF 5 % | 5.129 | 5.29 | −3.04 % |
+
+The gate passes (within 10 % relative). Three of the five metrics are outside 10 %, all in the same
+direction: the **early-recognition metrics (BEDROC, EF 0.5 %, EF 1 %) are 10–14 % low while AUROC is
+within 1.2 %**. The ranking quality overall matches the paper; its head does not. That is a different
+statement from "reproduced" and is reported as a finding, not folded into the gate. A likely cause, not
+tested: per-process nondeterminism in the evaluation path (conformer or pocket sampling seeded from
+`hash(None)`), which changes which molecules land in the top 0.5 % and barely moves AUROC. An
+experiment that would separate it: score one target twice in two processes and diff the per-target EF.
+
+The patched SaProt featurizer was checked against every per-target cache built before the patch
+(`saprot_patch_equivalence.json`): for every target the old and new key sets are equal and identical,
+`max_abs_diff_nonidentical` is 0.0, and `only_old` / `only_new` are empty, so the patch changes nothing
+for the sequences that already worked and adds only the sequences `prepare_string` truncates.
+`means_agree_to_4dp` is true, and `training_step_before_first_pcba_block` is false: the numbers are the
+released checkpoint's, before any training.
 
 ## A3 — smoke train, and what the real runs will cost
 
@@ -105,13 +129,44 @@ cost, and it cannot be a source of difference between B and C. The portable note
 its own step (`build_cache.py`, with a record count check before it is marked complete) and skips it
 afterwards.
 
-**What will be measured.** On the lead's machine the notebook runs (a) the smoke train: 1 epoch of
+**What is measured.** On the lead's machine the notebook runs (a) the smoke train: 1 epoch of
 `--task merged --model-size large --ship-model --similarity-threshold 0.9 --replicate 0 --no-wandb`,
-without `--eval-pcba`, on 36 of the 312 targets that carry positives (seed 0, every row of theirs in
-all six TSVs), followed by a reload of `ship_model.ckpt` through upstream's own `--epochs 0
---checkpoint` path; and (b) one real epoch of the same command on the full corpus, which gives steps
-per second and the epoch wall clock that B (15 epochs) and C are budgeted from. What stops a run is a
-fixed epoch count (`--epochs 15`); there is no early stopping in the ship-model path.
+without `--eval-pcba`, on a subset, followed by a reload of `ship_model.ckpt` through upstream's own
+`--epochs 0 --checkpoint` path; and (b) one real epoch of the same command on the full corpus, which gives
+the epoch wall clock that B (15 epochs) and C are budgeted from. What stops a run is a fixed epoch count
+(`--epochs 15`); there is no early stopping in the ship-model path.
+
+**The first subset could not work.** The MERGED splits are protein-disjoint, so the 36 training
+targets have no row in the val or test files: filtering all six TSVs on them left val and test empty
+and torch's sampler raised `num_samples=0` 90 s in (the subset manifest showed 0 rows in all four val
+and test files). `make_subset.py` now draws its targets per split: 36 from the training file and 8
+each from the val and test files (same seed, every row of a drawn target kept, no target shared
+between splits, and it refuses to write an empty file). `subset.json` records all three draws. This
+is the lead's option (1); the script is ours, not upstream's, so `changes.diff` is unchanged.
+
+**A3b, measured.** One real epoch on the full corpus: **11 h 22 m (11.37 h), 52,765 optimizer steps**,
+one RTX A5000, exit 0; the checkpoint was written and reloaded through upstream's own path. After the
+MMseqs2 0.9 filter the run trained on **854,117 positives and 80,681,824 negatives, 42 proteins
+excluded**. Setup (MMseqs2, cache load) is minutes (A2's whole run was 804 s), so the epoch time
+dominates and the bound is tight.
+
+| | |
+|---|---|
+| one epoch, measured | 11.37 h |
+| × 15 epochs (B, per arm) | ≈ 170 GPU-hours |
+| B + two C arms | ≈ 510 GPU-hours ≈ 21 days of one A5000 |
+
+**Caveats on this number.** (1) The card was shared: four other training runs were on the machine
+for most of those 11 hours and other users hold 11–14 GB on every card, so 11.37 h is an **upper
+bound**; the lead will re-time one epoch on a quiet card if 510 h is near a decision line.
+(2) **All 15 epochs see the same negatives.** `MergedDataset.update_epoch_data()` is meant to redraw
+the 3:1 negatives each epoch through `on_epoch_end`, but Lightning never calls a Dataset's
+`on_epoch_end`, so the negatives are drawn once. 15 epochs are therefore 15 passes over one sample
+of the negatives, which bears on whether 170 GPU-hours buys what the recipe intends and on what the
+B and C arms actually compare. (3) The run had no progress bar (stdout is not a TTY when the cells
+run as shell scripts), so `parse_train_log.py` originally wrote `"epochs": {}`; it now reads the step
+count from the checkpoint name and the wall clock from the time footers, and reports steps/s as a
+lower bound because the wall clock includes setup.
 
 ## B — retrain on the released training data
 

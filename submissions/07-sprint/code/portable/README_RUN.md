@@ -41,8 +41,8 @@ stops at the first failing command with a `STOP:` line saying why.
 | 7 | MERGED feature caches, once | 2 h 2 min | `merged_cache_complete.json` | an interrupted cache exists without the marker; record count wrong; `check` cannot read a record |
 | 7b | move unpatched per-target SaProt caches aside | seconds | `.saprot_rebuilt_patched` | `featurizers.py` is not patched |
 | 8 | **A2**: released checkpoint on LIT-PCBA | ~10 min | — | the run exits non-zero before 15 targets are scored; fewer than 15 target blocks parsed |
-| 9 | **A3a**: 1 epoch on 36 targets, then reload | small | — | training or reload exits non-zero; no progress line to parse |
-| 10 | **A3b**: 1 epoch on the full corpus (B recipe) | to be measured | — | training exits non-zero; no progress line to parse |
+| 9 | **A3a**: 1 epoch on a subset (36 train + 8 val + 8 test targets, drawn per split because the splits are protein-disjoint), then reload | small | — | training or reload exits non-zero; no step count or progress line to parse |
+| 10 | **A3b**: 1 epoch on the full corpus (B recipe) | 11 h 22 m on a shared A5000 (2026-11) | — | training exits non-zero; no step count or progress line to parse |
 | 11 | frozen-file and diff check, pack `out/` | seconds | — | a frozen file other than the patched `featurizers.py` differs; checkout differs from upstream by more than `changes.diff` |
 
 A2 is stopped on purpose: `run_and_stop.py` stops the run 120 s after it has seen `EF_0\.05:` once
@@ -64,8 +64,7 @@ markers, so after a fix the sequence 3 → 7 → 7b → 8 → 9 → 10 costs min
 
 ## Executed end to end?
 
-Not as a whole. Cells 2–7 have run on the target machine (2026-10-29, both times), and cell 8 has run
-up to the two upstream bugs this package now works around (`lmdb` double open, `.lmdb` key mismatch).
-The fixes are checked inside the run itself: cell 8 compares the patched caches byte for byte with
-the unpatched ones and the four targets scored before the patch with their earlier numbers. Cells 9
-and 10 have not run anywhere: the Colab T4 available to me cannot hold the 72 GB MERGED caches.
+Almost. On the target machine cells 2–8 ran to completion (A2: 15/15 targets, 804 s) and cell 10 ran
+(A3b: one full epoch, 11 h 22 m, exit 0). Cell 9 failed on its first version because the MERGED
+splits are protein-disjoint and the subset had empty val and test files; `make_subset.py` now draws
+targets per split and has not been run since that change.
