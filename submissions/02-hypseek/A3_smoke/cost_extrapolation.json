@@ -1,0 +1,54 @@
+{
+  "classification": "CONDITIONAL_SCENARIO_NOT_APPROVED_BUDGET",
+  "subset": {
+    "groups": 408,
+    "blend_groups": 213,
+    "pdbbind_groups": 195,
+    "microbatches": 244,
+    "optimizer_updates": 122,
+    "ligand_instances": 4070,
+    "k2_20_notebook_cell_wall_seconds": 112.456244,
+    "one_t4_proxy_gpu_hours": 0.031237845555555557,
+    "one_t4_proxy_is_not_direct_gpu_metering": true
+  },
+  "reference_label_only_eligibility_counts": {
+    "blend_eligible": 18316,
+    "pdbbind_record_groups": 16744,
+    "sum": 35060,
+    "limitation": "The label audit count is not a verified number of native training batches after the full trainer filters; PDBBind group semantics differ."
+  },
+  "recipe": {
+    "B_max_epochs": 50,
+    "stopping": "upstream train.sh --max-epoch 50; no early-stop trigger established from the examined evidence",
+    "averaging": "released screening checkpoint avg epochs 41-50; not performed in smoke"
+  },
+  "B_single_T4_hypothetical": {
+    "estimated_hours": 134.21554720315905,
+    "formula": "(cell_wall_seconds/3600) * (35060/408) * 50",
+    "limitations": "One-T4 group-linear extrapolation from a different microbatch/optimizer recipe; may over/under-estimate multi-GPU B; not for purchasing or scheduling."
+  },
+  "C_variants": {
+    "pocketaffdb_ligandish": {
+      "estimated_hours": 105.93,
+      "formula": "112.456244 / 3600 * 50 / 408 * (20136 * 18316 / 26748 + 13882)",
+      "status": "CONDITIONAL_ONE_T4_SCENARIO",
+      "assumption": "Use the original Blend eligibility fraction and count each PDBBind record once. Actual post-filter counts and throughput are unknown. Source: splits/MANIFEST.json."
+    },
+    "pocketaffdb_ligandish_matched": {
+      "estimated_hours": 105.93,
+      "formula": "112.456244 / 3600 * 50 / 408 * (20136 * 18316 / 26748 + 13882)",
+      "status": "CONDITIONAL_ONE_T4_SCENARIO",
+      "assumption": "Use the original Blend eligibility fraction and count each PDBBind record once. Actual post-filter counts and throughput are unknown. Source: splits/MANIFEST.json."
+    }
+  },
+  "references": {
+    "source_notebook_filename": "notebook08cae084c1 (2).ipynb",
+    "executed_cell_index_zero_based": 102,
+    "executed_cell_count_1_based": 103,
+    "execution_started_utc": "2026-11-18T07:26:19.946332+00:00",
+    "execution_ended_utc": "2026-11-18T07:28:12.402576+00:00",
+    "source_notebook_sha256": "91cdd0ed7fd2282e7417c30071af50efc57c892ceca886794e0b5ba191b6bf2c",
+    "checkpoint_metadata_sha256": "58c1e15849864535466093676425edbb453fe497ea469841c8ed783df23dae3f",
+    "checkpoint_log_sha256": "96261cfac8bffeedbdba6c34d43222e50ab0a6427a54843abdc39936c0b109d6"
+  }
+}

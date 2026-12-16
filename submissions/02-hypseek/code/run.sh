@@ -4,6 +4,15 @@
 # The original 37 cell sources are preserved in notebook_source_restored.ipynb.
 # Source commits/versions/data sources match the measured Kaggle A1/A2.35 path.
 # Modes: help (default), a1, a2-inha. No A2 full, A3, B, or C implemented yet.
+# 2026-12-11 command provenance clarification (comments only; no execution changes):
+# - `a1` and `a2-inha` are RECONSTRUCTED Kaggle replay modes, not the exact
+#   historical notebook command transcript; they do not cover the 198-target A2.
+# - A2_reproduce/log.txt contains archived metric excerpts, NOT complete commands.
+# - An executed A3 Kaggle notebook cell is archived separately at
+#   code/a3_k2_20_r_notebook_cell.py with A3_smoke evidence; no A3 mode exists here.
+# - Historical A2 full-campaign command order is NOT established. See REPORT.md
+#   section on command coverage and code/command_record.md. This script does not satisfy verbatim-command
+#   provenance for the whole A2 campaign by itself.
 # Never alter upstream source, regenerate code/frozen.sha256, or push/commit automatically.
 set -Eeuo pipefail
 

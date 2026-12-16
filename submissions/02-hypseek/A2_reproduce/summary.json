@@ -1,0 +1,105 @@
+{
+  "model": "HypSeek",
+  "assignee_id": "02-hypseek",
+  "stage": "A2_reproduce",
+  "environment": {
+    "python": "3.11.8",
+    "torch": "2.7.0+cu118",
+    "cuda": "11.8",
+    "gpu": "2 x NVIDIA Tesla T4, 15360 MiB each",
+    "lockfile": "A1_env/requirements.txt",
+    "notes": "Kaggle GPU environment. NVIDIA driver 580.178.04 reports CUDA 13.0; PyTorch uses CUDA runtime 11.8. Model imports passed. No inference or training was performed in the A1 evidence export. A1-only validated environment baseline; device, driver and Python runtime cannot be proven for all A2 archived scoring sessions."
+  },
+  "code": {
+    "upstream_url": "https://github.com/jianhuiwemi/HypSeek",
+    "upstream_commit": "65520f347ac98a2cf2d6f80c64873763211248cc",
+    "changes_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "changes_justified": true,
+    "frozen_sha256_file": "32225f5fcc427ef46881ba516ed956ae6485fb8cdf0a63a1d506fdf9859d2f4f"
+  },
+  "run": {
+    "seed": 1,
+    "checkpoint_rule": "avg_last10",
+    "checkpoint_sha256": "d66859cd964e370df01d77697d517b7a5e52dbf821236a25622f326417c419d4",
+    "command_file": "code/run.sh",
+    "wall_clock_hours": 2.507369144838335,
+    "gpu_hours": 2.507369144838335,
+    "checkpoint_rule_source": "Author-released checkpoint filename checkpoint_avg_41-50_vs.pt and assignment; this does not describe independent averaging performed during A2.",
+    "cost_scope": "PARTIAL coverage (190/198 targets). Sum of documented elapsed intervals. GPU-hours use one worker GPU per recorded interval as a proxy. Total campaign wall time and platform GPU allocation are unknown.",
+    "cost_evidence": "A2_reproduce/recorded_intervals.csv",
+    "full_campaign_wall_clock_hours": null,
+    "full_campaign_gpu_hours": null
+  },
+  "results": [
+    {
+      "benchmark": "DUD-E",
+      "n_targets": 102,
+      "per_target_csv": "per_target_DUDE.csv",
+      "metrics": {
+        "auroc": 0.9435105263210014,
+        "bedroc": 0.7892362986665223,
+        "ef_0.005": 55.18948423826608,
+        "ef_0.01": 51.41637076748761,
+        "ef_0.02": 36.42369486751586,
+        "ef_0.05": 16.302694925170556
+      },
+      "bedroc_alpha": 80.5,
+      "published_reference": {
+        "metric": "ef_0.01",
+        "value": 51.44,
+        "source": "Assignment/user-provided comparison: Wang et al., Table 1, Section 5.2; not newly verified by this audit.",
+        "relative_gap_pct": 0.04593552199142932,
+        "gate": true
+      }
+    },
+    {
+      "benchmark": "DEKOIS 2.0",
+      "n_targets": 81,
+      "per_target_csv": "per_target_DEKOIS.csv",
+      "metrics": {
+        "auroc": 0.9254777626677325,
+        "bedroc": 0.7717723492019612,
+        "ef_0.005": 26.236339330783778,
+        "ef_0.01": 25.518576795072523,
+        "ef_0.02": 23.75275865609199,
+        "ef_0.05": 14.962949722650645
+      },
+      "bedroc_alpha": 80.5,
+      "published_reference": {
+        "source": "Assignment/user-provided comparison: Wang et al., Table 1, Section 5.2; not newly verified by this audit.",
+        "unpublished": "No HypSeek-specific DEKOIS value in Table 1; assignment confirms no published reference."
+      }
+    },
+    {
+      "benchmark": "LIT-PCBA",
+      "n_targets": 15,
+      "per_target_csv": "per_target_PCBA.csv",
+      "metrics": {
+        "auroc": 0.6225633763129725,
+        "bedroc": 0.081709223730152,
+        "ef_0.005": 9.37488177332012,
+        "ef_0.01": 6.814775029799912,
+        "ef_0.02": 4.677542819251703,
+        "ef_0.05": 3.3896914311200472
+      },
+      "bedroc_alpha": 80.5,
+      "published_reference": {
+        "metric": "bedroc",
+        "value": 0.1196,
+        "source": "Assignment/user-provided comparison: Wang et al., Table 1, Section 5.2; not newly verified by this audit.",
+        "relative_gap_pct": 31.68125106174581,
+        "gate": false
+      }
+    }
+  ],
+  "problems": [
+    "PARTIAL coverage (190/198 targets). Sum of documented elapsed intervals. GPU-hours use one worker GPU per recorded interval as a proxy. Total campaign wall time and platform GPU allocation are unknown.",
+    "Observed outer hashes and embedded checksums establish internal consistency, not independent authenticity.",
+    "Archived log coverage is partial; only allowlisted numeric metric lines are exported.",
+    "Checkpoint/seed fields in archived_reports are source-reported, not globally reconciled runtime metadata.",
+    "A2 environment is carried from verified A1 baseline as reference only; actual runtime/device across all historical A2 runs not independently reconstructed.",
+    "A2 run.seed=1 is source-reported for 81 archived DEKOIS reports; it was not independently observed in every other target.",
+    "A2 run.command_file points to the existing reconstructed code/run.sh, which supports a2-inha but not the entire 198-target archived campaign. Full chronological commands remain unavailable.",
+    "A2 checkpoint SHA256 is source-reported in 123 archived target reports. Current local review does not rehash the upstream checkpoint binary."
+  ]
+}

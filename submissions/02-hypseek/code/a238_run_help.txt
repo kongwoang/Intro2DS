@@ -8,5 +8,4 @@ requires a trusted author-provided pickle checkpoint and a single free T4.
 Copy a235_strict_smoke_candidate.py, a235_smoke_preflight.py and
  a235_strict_state_guard.py alongside this run.sh before running a2-inha.
 
-A3, B and C have NOT been run. Full DUD-E/DEKOIS/LIT-PCBA are NOT implemented.
-The original notebook sources are archived separately. No Git writes in repo.
+The full A2 and A3 runs are documented separately. These modes only replay A1 and INHA.
