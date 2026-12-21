@@ -8,7 +8,7 @@
     "cuda": "11.8",
     "gpu": "2 x NVIDIA Tesla T4, 15360 MiB each",
     "lockfile": "A1_env/requirements.txt",
-    "notes": "Kaggle GPU environment. NVIDIA driver 580.178.04 reports CUDA 13.0; PyTorch uses CUDA runtime 11.8. Model imports passed. No inference or training was performed in the A1 evidence export. A1-only validated environment baseline; device, driver and Python runtime cannot be proven for all A2 archived scoring sessions."
+    "notes": "Kaggle GPU environment. NVIDIA driver 580.178.04 reports CUDA 13.0; PyTorch uses CUDA runtime 11.8. Model imports passed. No inference or training was performed in the A1 evidence export. A1-only validated environment baseline; device, driver and Python runtime cannot be proven for all A2 archived scoring sessions. Final selected sessions: DUD-E uses pinned Python 3.11.8 / torch 2.7.0+cu118 / transformers 4.51.3. DEKOIS and PCBA use their separately logged Kaggle native environments (see final_runs archives)."
   },
   "code": {
     "upstream_url": "https://github.com/jianhuiwemi/HypSeek",
@@ -22,13 +22,25 @@
     "checkpoint_rule": "avg_last10",
     "checkpoint_sha256": "d66859cd964e370df01d77697d517b7a5e52dbf821236a25622f326417c419d4",
     "command_file": "code/run.sh",
-    "wall_clock_hours": 2.507369144838335,
-    "gpu_hours": 2.507369144838335,
+    "wall_clock_hours": 2.417253934424167,
+    "gpu_hours": 4.834507868848334,
     "checkpoint_rule_source": "Author-released checkpoint filename checkpoint_avg_41-50_vs.pt and assignment; this does not describe independent averaging performed during A2.",
-    "cost_scope": "PARTIAL coverage (190/198 targets). Sum of documented elapsed intervals. GPU-hours use one worker GPU per recorded interval as a proxy. Total campaign wall time and platform GPU allocation are unknown.",
-    "cost_evidence": "A2_reproduce/recorded_intervals.csv",
+    "cost_scope": "Selected successful reproduction of all 198 targets across F83, F85, F861 and F87. Sum of wrapper wall intervals multiplied by the two attached T4 devices; allocation-time proxy, not measured GPU utilization or total platform billing. Preliminary runs, superseded measurements, failed attempts and idle outside these intervals are excluded.",
+    "cost_evidence": "A2_reproduce/final_run_summary.json",
     "full_campaign_wall_clock_hours": null,
-    "full_campaign_gpu_hours": null
+    "full_campaign_gpu_hours": null,
+    "independent_check": {
+      "scope_file": "A2_reproduce/final_run_summary.json",
+      "targets": 198,
+      "included_in_reported_cost": true,
+      "max_abs_metric_delta": 1.4210854715202004e-14
+    },
+    "historical_partial_cost": {
+      "wall_clock_hours": 2.507369144838335,
+      "gpu_hours": 2.507369144838335,
+      "cost_scope": "PARTIAL coverage (190/198 targets). Sum of documented elapsed intervals. GPU-hours use one worker GPU per recorded interval as a proxy. Total campaign wall time and platform GPU allocation are unknown.",
+      "cost_evidence": "A2_reproduce/recorded_intervals.csv"
+    }
   },
   "results": [
     {
@@ -47,7 +59,7 @@
       "published_reference": {
         "metric": "ef_0.01",
         "value": 51.44,
-        "source": "Assignment/user-provided comparison: Wang et al., Table 1, Section 5.2; not newly verified by this audit.",
+        "source": "Wang et al. (AAAI 2026), Learning Protein–Ligand Binding in Hyperbolic Space, Table 1, https://ojs.aaai.org/index.php/AAAI/article/download/37086/41048",
         "relative_gap_pct": 0.04593552199142932,
         "gate": true
       }
@@ -66,7 +78,7 @@
       },
       "bedroc_alpha": 80.5,
       "published_reference": {
-        "source": "Assignment/user-provided comparison: Wang et al., Table 1, Section 5.2; not newly verified by this audit.",
+        "source": "Wang et al. (AAAI 2026), Learning Protein–Ligand Binding in Hyperbolic Space, Table 1, https://ojs.aaai.org/index.php/AAAI/article/download/37086/41048",
         "unpublished": "No HypSeek-specific DEKOIS value in Table 1; assignment confirms no published reference."
       }
     },
@@ -86,20 +98,17 @@
       "published_reference": {
         "metric": "bedroc",
         "value": 0.1196,
-        "source": "Assignment/user-provided comparison: Wang et al., Table 1, Section 5.2; not newly verified by this audit.",
+        "source": "Wang et al. (AAAI 2026), Learning Protein–Ligand Binding in Hyperbolic Space, Table 1, https://ojs.aaai.org/index.php/AAAI/article/download/37086/41048",
         "relative_gap_pct": 31.68125106174581,
         "gate": false
       }
     }
   ],
   "problems": [
-    "PARTIAL coverage (190/198 targets). Sum of documented elapsed intervals. GPU-hours use one worker GPU per recorded interval as a proxy. Total campaign wall time and platform GPU allocation are unknown.",
-    "Observed outer hashes and embedded checksums establish internal consistency, not independent authenticity.",
-    "Archived log coverage is partial; only allowlisted numeric metric lines are exported.",
-    "Checkpoint/seed fields in archived_reports are source-reported, not globally reconciled runtime metadata.",
-    "A2 environment is carried from verified A1 baseline as reference only; actual runtime/device across all historical A2 runs not independently reconstructed.",
-    "A2 run.seed=1 is source-reported for 81 archived DEKOIS reports; it was not independently observed in every other target.",
-    "A2 run.command_file points to the existing reconstructed code/run.sh, which supports a2-inha but not the entire 198-target archived campaign. Full chronological commands remain unavailable.",
-    "A2 checkpoint SHA256 is source-reported in 123 archived target reports. Current local review does not rehash the upstream checkpoint binary."
+    "Final selected successful run covers 198/198 targets; GPU-hours are attached-device allocation-time proxies. Lifetime campaign time and billing are unknown.",
+    "Historical timing and command records remain incomplete; final-run evidence is separately archived.",
+    "Frozen DUD-E test_dude path uses 8 loader workers and batch size 64 internally. DEKOIS native-API external runner uses 0 workers, batch 64; PCBA compact external runner uses 0 workers, batch 64. The latter two are disclosed deviations from the original upstream entrypoint; frozen model/data/metric functions are retained.",
+    "Outer hashes and embedded checksums establish internal consistency; large output arrays are not included in the final-run ZIPs.",
+    "LIT-PCBA BEDROC differs by 31.68% from the cited reference. Ordering tied scores cannot explain the difference on the saved arrays. See PCBA_BEDROC_bounds.csv."
   ]
 }

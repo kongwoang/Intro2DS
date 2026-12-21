@@ -660,3 +660,10 @@ Missing logs, commands and time intervals are not reconstructed.
 
 
 === PCBA archived log 082 (archived excerpt) ===
+
+=== FINAL SUCCESSFUL A2 REPRODUCTION ===
+F83 target_count=32 wall_clock_hours=0.491880672 attached_gpu_hours_proxy=0.983761344 evidence=F83_DUDE.zip
+F85 target_count=81 wall_clock_hours=0.074202988 attached_gpu_hours_proxy=0.148405975 evidence=F85_DEKOIS.zip
+F861 target_count=15 wall_clock_hours=1.180701476 attached_gpu_hours_proxy=2.361402953 evidence=F861_PCBA.zip
+F87 target_count=70 wall_clock_hours=0.670468798 attached_gpu_hours_proxy=1.340937597 evidence=F87_DUDE.zip
+FINAL_TARGETS=198; METRIC_COMPARISONS=1188; MAX_ABS_DELTA=1.4210854715202004e-14; WALL_CLOCK_HOURS=2.417253934; GPU_HOURS_PROXY=4.834507869

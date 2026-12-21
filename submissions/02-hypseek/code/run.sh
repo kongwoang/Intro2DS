@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # HypSeek Intro2DS — reconstructed Kaggle command entrypoint from 2026-10-24 notebook.
 # This is a REPLAY SCRIPT, not a byte-for-byte transcription of Jupyter cell commands.
-# The original 37 cell sources are preserved in notebook_source_restored.ipynb.
+# Historical notebook-source record: notebook_source_restored.ipynb (not included here).
 # Source commits/versions/data sources match the measured Kaggle A1/A2.35 path.
-# Modes: help (default), a1, a2-inha. No A2 full, A3, B, or C implemented yet.
+# Modes: help, a1, a2-inha, and one final A2 session per fresh Kaggle runtime.
 # 2026-12-11 command provenance clarification (comments only; no execution changes):
 # - `a1` and `a2-inha` are RECONSTRUCTED Kaggle replay modes, not the exact
 #   historical notebook command transcript; they do not cover the 198-target A2.
@@ -155,6 +155,31 @@ a2_inha() {
 
 case "$MODE" in
   help|--help|-h) usage ;;
+  a2-record)
+    # Display the preserved calls with their evidence status. Never evaluate notebook text.
+    cat "$CODE_DIR/command_record.md" "$CODE_DIR/additional_provenance.md"
+    ;;
+  f4-commands) cat "$CODE_DIR/F4_session1_commands.txt" ;;
+  a2-final-record) cat "$CODE_DIR/final_commands.txt" ;;
+  a2-f83|a2-f87)
+    need_kaggle
+    if [[ "$MODE" == a2-f83 ]]; then SESSION=F83; else SESSION=F87; fi
+    /usr/bin/python3 -B "$CODE_DIR/stage_final_run.py" "$SESSION"
+    cd /kaggle/working
+    /usr/bin/python3 -u -B /kaggle/working/measure.py
+    ;;
+  a2-f85)
+    need_kaggle
+    /usr/bin/python3 -B "$CODE_DIR/stage_final_run.py" F85
+    cd /kaggle/working
+    /usr/bin/python3 -u /kaggle/working/F85/measure85.py
+    ;;
+  a2-f861)
+    need_kaggle
+    /usr/bin/python3 -B "$CODE_DIR/stage_final_run.py" F861
+    cd /kaggle/working
+    /usr/bin/python3 -u -B /kaggle/working/F86/measure86.py
+    ;;
   a1) a1 ;;
   a2-inha) a2_inha ;;
   *) echo "Unknown mode: $MODE" >&2; usage; exit 2 ;;

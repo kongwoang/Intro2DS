@@ -1,6 +1,19 @@
 # HypSeek · 02-hypseek · Checkpoint A
 
-16 December 2026. The DUD-E gate passes. A2 costs cover **190 of 198 targets**. The submitted 2.507369 hours represent recorded intervals only. The single-worker proxy is 2.507369 GPU-hours. Actual session totals are unknown. Command records are incomplete.
+21 December 2026. The DUD-E reproduction gate passes. The final successful A2 reproduction covers **198/198 targets (4,341,490 ligand records)**, with 1,188 metric comparisons matching the historical results within 1.5e-14. Measured wrapper wall time is 2.417254 hours and the attached-device allocation-time proxy is 4.834508 GPU-hours.
+
+## Submission guide
+
+Start with the three stage summaries. Final A2 results and resource measurements are distinguished from historical provenance; neither the historical partial intervals nor the superseded F4 measurement is added to the final A2 cost.
+
+| Purpose | Files |
+|---|---|
+| A1 environment | [summary](A1_env/summary.json), [requirements](A1_env/requirements.txt) |
+| A2 benchmark results | [summary](A2_reproduce/summary.json), [DUD-E](A2_reproduce/per_target_DUDE.csv), [DEKOIS](A2_reproduce/per_target_DEKOIS.csv), [LIT-PCBA](A2_reproduce/per_target_PCBA.csv) |
+| Final A2 run evidence | [run summary](A2_reproduce/final_run_summary.json), [metric comparison](A2_reproduce/final_run_comparison.csv), [original archives](A2_reproduce/final_runs/) |
+| Historical A2 provenance | [reconciliation](A2_reproduce/A2_PROVENANCE_RECONCILIATION.json), [intervals](A2_reproduce/recorded_intervals.csv), [F4 summary](A2_reproduce/F4_session1.json) |
+| A3 smoke | [summary](A3_smoke/summary.json), [checkpoint hash](A3_smoke/checkpoint_sha256.txt), [cost scenario](A3_smoke/cost_extrapolation.json) |
+| Execution and verification | [runner](code/run.sh), [final commands](code/final_commands.txt), [evidence audit](code/check_evidence.py), [final run audit](code/check_final_runs.py), [frozen source list](code/frozen.sha256) |
 
 ## A1 — environment
 
@@ -13,7 +26,7 @@ At checkpoint A, I froze 52 evaluation/model/data-loader source files in `code/f
 
 The assignment notes that upstream test.sh uninstalls unimol to prioritize the checkout. This can change later import checks. GPU sharing beyond the visible devices was not documented.
 
-The archived local preflight (a3_smoke_candidate/LOCAL_PREFLIGHT.md) records source content digests consistent with splits/MANIFEST.json. The original label files were outside this review package, so these digests were not remeasured here.
+A historical local preflight note, kept outside this submission, records source content digests consistent with the repository splits/MANIFEST.json. The original label files were outside this review package, so these digests were not remeasured here.
 
 | Source | Groups | Content digest |
 |---|---:|---|
@@ -24,7 +37,7 @@ The archived local preflight (a3_smoke_candidate/LOCAL_PREFLIGHT.md) records sou
 
 The assignment identifies [upstream issue 3](https://github.com/jianhuiwemi/HypSeek/issues/3) as the route to the author's screening weights. The paper, README and releases did not provide the download link. The reported VS artifact is checkpoint_avg_41-50_vs.pt, SHA256 `d66859cd964e370df01d77697d517b7a5e52dbf821236a25622f326417c419d4`. The filename describes averaging epochs 41–50. FEP remains blocked by missing official result_dG.csv and edge files and is excluded.
 
-Reference values follow the assignment and archived summary attribution to Wang et al., Table 1, §5.2. Macro means give each target equal weight. BEDROC uses alpha 80.5.
+[Wang et al., AAAI 2026, Table 1](https://ojs.aaai.org/index.php/AAAI/article/download/37086/41048) reports DUD-E EF at 1% of 51.44 and LIT-PCBA BEDROC of 0.1196. The table omits DEKOIS. Macro means give each target equal weight. BEDROC uses alpha 80.5.
 
 | Benchmark | Targets | Ligands | Active labels | Metric | Observed | Reference | Relative gap |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -60,20 +73,44 @@ Equal file counts explain the equal estimates. Actual filtering and ligand distr
 
 The submitted changes.diff is empty. The frozen listing remains unchanged. The provenance review explains two archived PCBA file hash differences by line endings only. This finding covers test_task.py and three_hybrid_model.py only.
 
-## Problems
+## Final A2 reproduction and resource measurement
 
-### Compute records
+The target scores were reproduced in four successful Kaggle sessions. The same released checkpoint and per-target processed input counts were used. All 396 LMDB hashes matched the CPU fingerprint for the selected reruns (the DUD-E preflight reads both files for all 102 targets in each session). F87 supplies the first 70 DUD-E targets and F83 the other 32; their IDs are disjoint. F87 replaces the earlier slow 70-target measurement for the final budget. All 198 per-target results agree with the archived values (maximum absolute metric difference 1.42e-14).
 
-| Dataset | Targets covered | Recorded seconds | Timing boundary |
-|---|---:|---:|---|
-| DUD-E | 102/102 | 4032.639 | 89 R9 launches, four batch-2 target timers, one MK01 launch, five timed cells for the other eight targets |
-| DEKOIS | 77/81 | 2762.698 | A242 cell 12, including launch and checks |
-| LIT-PCBA | 11/15 | 2231.192 | Elapsed times from inference reports |
+| Session | Targets | Wrapper wall hours | Attached GPU-hours proxy |
+|---|---:|---:|---:|
+| F83 DUD-E | 32 | 0.491881 | 0.983761 |
+| F85 DEKOIS | 81 | 0.074203 | 0.148406 |
+| F861 LIT-PCBA | 15 | 1.180701 | 2.361403 |
+| F87 DUD-E | 70 | 0.670469 | 1.340938 |
+| Total | 198 | 2.417254 | 4.834508 |
 
-Each target belongs to at most one recorded interval. A235 cell 164 identifies the INHA, UROK and FNTA archives by digest. Cells 135, 140 and 163 produced those archives. Cells 166 and 168 cover AMPC and the next four targets. Cell 199 has no end event, so only the individual R9 launcher durations are used. No nested inference durations or separate pilot runs were added. See A2_reproduce/recorded_intervals.csv and A2_reproduce/A2_PROVENANCE_RECONCILIATION.json for sources and exclusions.
+The reported GPU-hours cover the selected final successful reproduction of all 198 targets. They are computed as measured wrapper wall time multiplied by two attached Tesla T4 devices, including setup and verification within each wrapper. Preliminary and superseded runs, failed attempts, final ZIP creation, and notebook idle outside the measured intervals are excluded. Actual GPU utilization, platform billing, and total historical project time were not measured. Child command intervals are nested in wall time and are not added again.
 
-DEKOIS excludes 11betahsd1, 17betahsd1, a2a, cdk2. PCBA excludes ESR1_ago, ESR1_ant, PPARG, TP53. Missing intervals were left out without imputation. Wall time sums observed job intervals with different boundaries. GPU-hours multiply each interval by one assumed worker device. This convention includes setup within timed cells and excludes unrecorded setup, gaps and retries. Actual GPU utilization, attached-device billing and whole-session time cannot be recovered. Do not use this subtotal as a full-run budget. A1 records zero for verification with no separate setup timer.
+F87 repeated the 70 F4 targets in 40.23 minutes versus 119.57 minutes in F4. The earlier evaluator time was 5,022.734 seconds versus 552.003 seconds in F87. This is an observed runtime difference; its exact cause cannot be determined without equivalent F4 telemetry. F87 includes 150 resource samples. Both original and new results are retained. The separate historical ledger covers 190 targets with partial elapsed intervals totaling 2.507369 hours; these figures are not used for the final budget.
 
-### Command coverage
+### Evaluation implementation and command coverage
 
-The executable replay in code/run.sh covers A1 and INHA. The command extracts in code/command_record.md preserve additional historical calls. A2 log.txt contains excerpts. CONTRACT rule 2 still requires actual commands in order. A3's executed cell is archived separately. The A2 environment uses the A1 baseline, seed 1 is documented in 81 DEKOIS records and the checkpoint hash appears in 123 reports. Full campaign coverage has not been established. Historical batch and worker settings require review. Pocket crop exposure above 256 atoms was not quantified in this package.
+DUD-E uses the pinned native evaluator, FP16, seed 1 and the frozen internal batch size of 64 with eight loader workers (the parser batch-size argument is 256). For DEKOIS the existing native-API external runner loads the frozen model once, uses FP16, batch size 64 and zero loader workers. LIT-PCBA uses the memory-safe external runner with four original workers reduced to zero, FP16 and batch size 64. Compact protein embeddings avoid quadratic materialization, and local hash-verified LMDB copies keep the input unchanged. These external orchestration and loader choices are deviations from the upstream entrypoint. The model and metric/data-loader source files are not edited. The checkpoint selection and historical metric values are unchanged. The pinned A1 environment is the DUD-E runtime baseline; the native Kaggle DEKOIS and LIT-PCBA environments are recorded separately in their import and readiness logs.
+
+The final successful A2 executions are reproduced separately using the following modes in fresh Kaggle GPU sessions. The archived Python scripts and control files are staged from the verified evidence ZIPs, and the wrapper launch commands match the recorded notebook calls. DUD-E uses the screening-full and VS checkpoint datasets. DEKOIS uses a242-dekois-official-lmdb-verified, the VS checkpoint and a242-esm2-uniprot-pinned-assets. LIT-PCBA uses screening-full, the VS checkpoint and a242-esm2-uniprot-pinned-assets. All datasets are under namchuc. Internet is used for setup. Each mode spends GPU quota.
+
+| Mode | Scope |
+|---|---|
+| bash code/run.sh a2-f83 | DUD-E 32 |
+| bash code/run.sh a2-f85 | DEKOIS 81 |
+| bash code/run.sh a2-f861 | LIT-PCBA 15 |
+| bash code/run.sh a2-f87 | DUD-E 70 |
+
+The modes are listed in original UTC session order. Use bash code/run.sh a2-final-record to view observed wrapper commands, recorded subprocess launches and chronological command intervals without launching GPU work. The four original archives also retain the underlying scripts and logs, including full DUD-E launcher shell transcripts. Historical A1 and earlier A2 command records remain partial and are preserved separately in code/command_record.md and code/additional_provenance.md. The executed A3 cell is archived in code/a3_k2_20_r_notebook_cell.py. A1 and A3 historical replay coverage is unchanged.
+
+## Remaining limitations
+
+- LIT-PCBA BEDROC differs by 31.68125% from the paper (this benchmark is not the gated result). Tie-order sensitivity on the archived arrays gives macro BEDROC between 0.0817092124 and 0.0817092318, so tie ordering alone cannot explain the discrepancy. See A2_reproduce/PCBA_BEDROC_bounds.csv.
+- The separate historical cost and command ledger remains incomplete. The final rerun supplies independent coverage; missing historical events remain unresolved. Per-target scores have not been altered.
+- Archive checks establish internal integrity and consistency. The final-run archives contain compact logs and reports, including artifact hashes from the on-session checks; the large embedding arrays are retained outside Git. Actual total platform GPU allocation cannot be inferred from a wrapper interval. No B or C training was started.
+- A3 scale-up remains an illustrative scenario, and native training parity and variant-specific costs remain uncertain.
+
+## Offline verification
+
+From the submission directory, run python3 code/check_evidence.py and python3 code/check_final_runs.py. Both use the standard library. The final audit verifies all four original archives, 198 unique benchmark-target pairs, input hash evidence, per-target counts, 1,188 metric comparisons, command intervals and resource accounting. An optional original F4 ZIP argument to check_evidence.py verifies the earlier measurement separately. These checks do not reload the model.

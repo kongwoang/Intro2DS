@@ -1,0 +1,155 @@
+#!/usr/bin/env bash
+set -euo pipefail
+# Actual launcher commands. Requires the four companion files staged in /kaggle/working in a fresh session.
+cd /kaggle/working
+env -u PYTHONOPTIMIZE nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
+cd /kaggle/working
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 -B /kaggle/working/bootstrap.py
+cd /kaggle/working
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 -B /kaggle/working/HypSeek_P3_3_Restore_A241.py --phase assets
+cd /kaggle/working
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 -B /kaggle/working/HypSeek_P3_3_Restore_A241.py --phase runtime
+cd /kaggle/working
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 -B /kaggle/working/HypSeek_P3_3_Restore_A241.py --phase esm
+cd /kaggle/working
+env -u PYTHONOPTIMIZE /usr/bin/python3 -B /kaggle/working/HypSeek_P3_3_A241_INHA_Pilot.py
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target inha
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target pur2
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target fabp4
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target ampc
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target kith
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target cxcr4
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target sahh
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target glcm
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target comt
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target pygm
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target mk01
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target hxk4
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target hs90a
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target mcr
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target pa2ga
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target xiap
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target fak1
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target ada
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target def
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target fkb1a
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target mapk2
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target wee1
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target nram
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target fa7
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target rock1
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target pyrd
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target jak2
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target grik1
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target mk10
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target hivint
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target tysy
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target plk1
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target kif11
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target aofb
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target akt2
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target pnph
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target reni
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target rxra
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target ptn1
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target thb
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target cp2c9
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target tryb1
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target nos1
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target mp2k1
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target tgfr1
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target ital
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target kpcb
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target fgfr1
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target hmdh
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target fpps
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target aldr
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target igf1r
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target lkha4
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target urok
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target braf
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target hdac2
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target kit
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target hdac8
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target casp3
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target abl1
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target pgh1
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target met
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target cp3a4
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target gria2
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target csf1r
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target ppard
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target andr
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target adrb2
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target gcr
+cd /kaggle/working/a234_runtime
+env -u PYTHONOPTIMIZE CUDA_VISIBLE_DEVICES=0 PYTHONDONTWRITEBYTECODE=1 HF_HOME=/kaggle/working/a234_runtime/hf-cache HF_HUB_CACHE=/kaggle/working/a234_runtime/hf-cache/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /kaggle/working/a234_runtime/venv/bin/python -u -B /kaggle/working/a241_dude_production/a241_dude_production_runner.py --run-target prgr

@@ -8,4 +8,15 @@ requires a trusted author-provided pickle checkpoint and a single free T4.
 Copy a235_strict_smoke_candidate.py, a235_smoke_preflight.py and
  a235_strict_state_guard.py alongside this run.sh before running a2-inha.
 
-The full A2 and A3 runs are documented separately. These modes only replay A1 and INHA.
+The four final A2 sessions have additional explicit replay modes below. A3 is archived separately.
+
+  bash run.sh a2-record     Print A2 notebook calls and evidence notes without running them.
+  bash run.sh f4-commands   Print the recorded launcher commands for the 70-target F4 check. No execution.
+
+  bash run.sh a2-final-record  Print final-session observed command records in chronological order (no GPU).
+  bash run.sh a2-f83          DUD-E 32 targets
+  bash run.sh a2-f85          DEKOIS 81 targets
+  bash run.sh a2-f861         LIT-PCBA 15 targets
+  bash run.sh a2-f87          DUD-E 70 targets
+
+Each A2 execution mode requires a separate fresh Kaggle GPU session, trusted inputs and internet for setup. See REPORT.md and final_commands.txt. These modes spend GPU quota.
