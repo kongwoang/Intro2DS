@@ -9,7 +9,7 @@
 #   historical notebook command transcript; they do not cover the 198-target A2.
 # - A2_reproduce/log.txt contains archived metric excerpts, NOT complete commands.
 # - An executed A3 Kaggle notebook cell is archived separately at
-#   code/a3_k2_20_r_notebook_cell.py with A3_smoke evidence; no A3 mode exists here.
+#   code/a3_training_notebook_cell.py with A3_smoke evidence; no A3 mode exists here.
 # - Historical A2 full-campaign command order is NOT established. See REPORT.md
 #   section on command coverage and code/command_record.md. This script does not satisfy verbatim-command
 #   provenance for the whole A2 campaign by itself.
@@ -17,6 +17,14 @@
 set -Eeuo pipefail
 
 MODE="${1:-help}"
+# Descriptive public aliases preserve the original replay dispatch.
+case "$MODE" in
+  a2-dude-remaining) MODE=a2-f83 ;;
+  a2-dekois) MODE=a2-f85 ;;
+  a2-lit-pcba) MODE=a2-f861 ;;
+  a2-dude-remeasurement) MODE=a2-f87 ;;
+  historical-dude-commands) MODE=f4-commands ;;
+esac
 WORK=/kaggle/working
 RUNTIME="$WORK/a234_runtime"
 HYPSEEK="$WORK/HypSeek"
@@ -33,7 +41,7 @@ CODE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 export PYTHONDONTWRITEBYTECODE=1
 
 usage() {
-  cat "$CODE_DIR/a238_run_help.txt"
+  cat "$CODE_DIR/run_help.txt"
 }
 
 need_kaggle() {
@@ -76,7 +84,7 @@ ensure_uv() {
 }
 
 a1() {
-  for f in a238_a1_import_check.py a238_a1_evidence_export.py; do
+  for f in a1_import_check.py a1_evidence_export.py; do
     [[ -f "$CODE_DIR/$f" ]] || { echo "Missing helper: $CODE_DIR/$f" >&2; exit 2; }
   done
   need_kaggle
@@ -101,14 +109,14 @@ a1() {
   export PYTHONPATH="$HYPSEEK:$UNICORE"
   (
     cd "$RUNTIME"
-    "$PY" -B "$CODE_DIR/a238_a1_import_check.py"
+    "$PY" -B "$CODE_DIR/a1_import_check.py"
   ) > "$out/import_test.txt" 2>&1
   cat "$out/import_test.txt"
   [[ "$(git -C "$HYPSEEK" rev-parse HEAD)" == "$SOURCE_HYPSEEK_SHA" ]]
   [[ "$(git -C "$UNICORE" rev-parse HEAD)" == "$SOURCE_UNICORE_SHA" ]]
   [[ -z "$(git -C "$HYPSEEK" status --porcelain)" ]]
   [[ -z "$(git -C "$UNICORE" status --porcelain)" ]]
-  "$PY" -B "$CODE_DIR/a238_a1_evidence_export.py"
+  "$PY" -B "$CODE_DIR/a1_evidence_export.py"
   sha256sum "$WORK/a238_hypseek_a1_evidence.zip"
   echo 'SAVE THIS ZIP OUTSIDE KAGGLE BEFORE RESET; no benchmark was run.'
 }
@@ -116,8 +124,8 @@ a1() {
 a2_inha() {
   need_kaggle
   [[ -x "$PY" ]] || { echo 'Run bash run.sh a1 first' >&2; exit 2; }
-  for f in a235_strict_smoke_candidate.py a235_smoke_preflight.py \
-    a235_strict_state_guard.py a235_inha_prepare.py a235_inha_verify.py; do
+  for f in inha_smoke_runner.py inha_smoke_preflight.py \
+    inha_strict_state_guard.py inha_prepare.py inha_verify.py; do
     [[ -f "$CODE_DIR/$f" ]] || { echo "Missing companion runner $CODE_DIR/$f" >&2; exit 2; }
   done
   ensure_pinned_repos
@@ -134,7 +142,7 @@ a2_inha() {
   export PYTHONPATH="$CODE_DIR:$HYPSEEK:$UNICORE"
   export DATA RUNTIME ESM_REV
 
-  "$PY" -B "$CODE_DIR/a235_inha_prepare.py"
+  "$PY" -B "$CODE_DIR/inha_prepare.py"
 
   export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
   export PYTHONDONTWRITEBYTECODE=1
@@ -145,11 +153,11 @@ a2_inha() {
   echo "GPU inference will run ONLY one target: DUD-E/inha, run_id=$run_id"
   (
     cd "$RUNTIME"
-    "$PY" -B "$CODE_DIR/a235_strict_smoke_candidate.py" --execute --run-id "$run_id"
+    "$PY" -B "$CODE_DIR/inha_smoke_runner.py" --execute --run-id "$run_id"
   ) 2>&1 | tee "$log_dir/$run_id.log"
   [[ -f "$results_dir/a235_smoke_report.json" ]]
   export RUN_ID="$run_id"
-  "$PY" -B "$CODE_DIR/a235_inha_verify.py"
+  "$PY" -B "$CODE_DIR/inha_verify.py"
   echo 'SAVE EVIDENCE OUTSIDE KAGGLE BEFORE RESET. A2 102-target benchmark NOT RUN.'
 }
 
@@ -159,7 +167,7 @@ case "$MODE" in
     # Display the preserved calls with their evidence status. Never evaluate notebook text.
     cat "$CODE_DIR/command_record.md" "$CODE_DIR/additional_provenance.md"
     ;;
-  f4-commands) cat "$CODE_DIR/F4_session1_commands.txt" ;;
+  f4-commands) cat "$CODE_DIR/historical_dude_70_commands.txt" ;;
   a2-final-record) cat "$CODE_DIR/final_commands.txt" ;;
   a2-f83|a2-f87)
     need_kaggle

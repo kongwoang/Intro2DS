@@ -1,22 +1,24 @@
-HypSeek pinned reproducibility record (A1 + single-target A2.35 only)
+HypSeek pinned reproducibility record (Checkpoint A)
   bash run.sh help          Print this help; NO execution (default)
   bash run.sh a1            Reconstruct Kaggle A1 environment and export evidence
   bash run.sh a2-inha       Explicit real GPU inference for DUD-E/inha (not full A2)
 
 Run on a Kaggle GPU Notebook shell with Kaggle inputs mounted. The A2 runner
 requires a trusted author-provided pickle checkpoint and a single free T4.
-Copy a235_strict_smoke_candidate.py, a235_smoke_preflight.py and
- a235_strict_state_guard.py alongside this run.sh before running a2-inha.
+Copy inha_smoke_runner.py, inha_smoke_preflight.py and
+ inha_strict_state_guard.py alongside this run.sh before running a2-inha.
 
 The four final A2 sessions have additional explicit replay modes below. A3 is archived separately.
 
   bash run.sh a2-record     Print A2 notebook calls and evidence notes without running them.
-  bash run.sh f4-commands   Print the recorded launcher commands for the 70-target F4 check. No execution.
+  bash run.sh historical-dude-commands   Print the recorded launcher commands for the 70-target F4 check. No execution.
 
   bash run.sh a2-final-record  Print final-session observed command records in chronological order (no GPU).
-  bash run.sh a2-f83          DUD-E 32 targets
-  bash run.sh a2-f85          DEKOIS 81 targets
-  bash run.sh a2-f861         LIT-PCBA 15 targets
-  bash run.sh a2-f87          DUD-E 70 targets
+  bash run.sh a2-dude-remaining          DUD-E 32 targets
+  bash run.sh a2-dekois          DEKOIS 81 targets
+  bash run.sh a2-lit-pcba         LIT-PCBA 15 targets
+  bash run.sh a2-dude-remeasurement          DUD-E 70 targets
 
 Each A2 execution mode requires a separate fresh Kaggle GPU session, trusted inputs and internet for setup. See REPORT.md and final_commands.txt. These modes spend GPU quota.
+
+Original session-code replay aliases remain supported for historical records.

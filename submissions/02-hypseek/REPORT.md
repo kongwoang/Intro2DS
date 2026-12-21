@@ -11,9 +11,20 @@ Start with the three stage summaries. Final A2 results and resource measurements
 | A1 environment | [summary](A1_env/summary.json), [requirements](A1_env/requirements.txt) |
 | A2 benchmark results | [summary](A2_reproduce/summary.json), [DUD-E](A2_reproduce/per_target_DUDE.csv), [DEKOIS](A2_reproduce/per_target_DEKOIS.csv), [LIT-PCBA](A2_reproduce/per_target_PCBA.csv) |
 | Final A2 run evidence | [run summary](A2_reproduce/final_run_summary.json), [metric comparison](A2_reproduce/final_run_comparison.csv), [original archives](A2_reproduce/final_runs/) |
-| Historical A2 provenance | [reconciliation](A2_reproduce/A2_PROVENANCE_RECONCILIATION.json), [intervals](A2_reproduce/recorded_intervals.csv), [F4 summary](A2_reproduce/F4_session1.json) |
+| Historical A2 provenance | [reconciliation](A2_reproduce/A2_PROVENANCE_RECONCILIATION.json), [intervals](A2_reproduce/recorded_intervals.csv), [historical DUD-E summary](A2_reproduce/historical_dude_70_summary.json) |
 | A3 smoke | [summary](A3_smoke/summary.json), [checkpoint hash](A3_smoke/checkpoint_sha256.txt), [cost scenario](A3_smoke/cost_extrapolation.json) |
 | Execution and verification | [runner](code/run.sh), [final commands](code/final_commands.txt), [evidence audit](code/check_evidence.py), [final run audit](code/check_final_runs.py), [frozen source list](code/frozen.sha256) |
+
+The submission uses descriptive filenames. The original session IDs are retained in raw records, internal ZIP members and audit data to preserve provenance. The following outer archive names refer to the original, byte-identical evidence:
+
+| Session ID | Archive |
+|---|---|
+| F83 | [DUD-E remaining 32](A2_reproduce/final_runs/dude_remaining_32_targets.zip) |
+| F87 | [DUD-E remeasurement 70](A2_reproduce/final_runs/dude_remeasurement_70_targets.zip) |
+| F85 | [DEKOIS 81](A2_reproduce/final_runs/dekois_81_targets.zip) |
+| F861 | [LIT-PCBA 15](A2_reproduce/final_runs/lit_pcba_15_targets.zip) |
+
+Historical command records and log excerpts may therefore show the old output filenames. The descriptive replay modes are aliases of the original session-code modes; their command dispatch and the archived runtime scripts are unchanged.
 
 ## A1 — environment
 
@@ -51,7 +62,7 @@ The separate December INHA pilot reported 2,343 ligands, EF@1% 36.325581 and 27.
 
 ## A3 — one-epoch smoke and cost scenarios
 
-The source of the actual computation is the executed **Kaggle notebook K2.20-R cell 102 (zero-based; 103rd cell)**, archived without modification at `code/a3_k2_20_r_notebook_cell.py`. K2.20-R used seed 1, one NVIDIA Tesla T4 (15,360 MiB), one epoch, a deterministic subset of 408 assay groups (213 Blend, 195 PDBBind), 244 microbatches, 122 Adam optimizer steps and 4,070 processed ligand instances; observed aggregate training loss per ligand = 0.8601456220378454, peak PyTorch allocated memory ≈ 6.2028 GiB. Model-state checkpoint SHA256 = `1a83283136a4ff764c3e9a729f79c9a496edd5e9abed7cd3bbec8d00ed47dd75`, 619 tensors and 518,505,996 bytes, was persisted on private Kaggle storage. The K2.21-A-R1 check reloads it strictly (619 tensor shapes/dtypes/values) and gives finite forward embeddings; see `A3_smoke/strict_reload_notebook_output.txt`.
+The source of the actual computation is the executed **Kaggle notebook K2.20-R cell 102 (zero-based; 103rd cell)**, archived without modification at `code/a3_training_notebook_cell.py`. K2.20-R used seed 1, one NVIDIA Tesla T4 (15,360 MiB), one epoch, a deterministic subset of 408 assay groups (213 Blend, 195 PDBBind), 244 microbatches, 122 Adam optimizer steps and 4,070 processed ligand instances; observed aggregate training loss per ligand = 0.8601456220378454, peak PyTorch allocated memory ≈ 6.2028 GiB. Model-state checkpoint SHA256 = `1a83283136a4ff764c3e9a729f79c9a496edd5e9abed7cd3bbec8d00ed47dd75`, 619 tensors and 518,505,996 bytes, was persisted on private Kaggle storage. The K2.21-A-R1 check reloads it strictly (619 tensor shapes/dtypes/values) and gives finite forward embeddings; see `A3_smoke/strict_reload_notebook_output.txt`.
 
 **Cost measurement scope:** the saved notebook metadata records cell execution from 2026-11-18T07:26:19.946332+00:00 to 2026-11-18T07:28:12.402576+00:00, 112.456244 seconds = 0.031237846 hours. This includes setup/preflight, one training epoch and checkpoint capture. For the schema's `gpu_hours` number, the *one-T4 × entire cell duration* value of 0.031237846 GPU-hours is recorded **only as a conservative allocation-time proxy, not as directly metered GPU utilization time**. The training-only wall time and GPU-hours were **not** independently measured. The hardware baseline and executed cell should be consulted rather than treating this proxy as an observed run-cost meter.
 
@@ -79,10 +90,10 @@ The target scores were reproduced in four successful Kaggle sessions. The same r
 
 | Session | Targets | Wrapper wall hours | Attached GPU-hours proxy |
 |---|---:|---:|---:|
-| F83 DUD-E | 32 | 0.491881 | 0.983761 |
-| F85 DEKOIS | 81 | 0.074203 | 0.148406 |
-| F861 LIT-PCBA | 15 | 1.180701 | 2.361403 |
-| F87 DUD-E | 70 | 0.670469 | 1.340938 |
+| DUD-E remaining (F83) | 32 | 0.491881 | 0.983761 |
+| DEKOIS (F85) | 81 | 0.074203 | 0.148406 |
+| LIT-PCBA (F861) | 15 | 1.180701 | 2.361403 |
+| DUD-E remeasurement (F87) | 70 | 0.670469 | 1.340938 |
 | Total | 198 | 2.417254 | 4.834508 |
 
 The reported GPU-hours cover the selected final successful reproduction of all 198 targets. They are computed as measured wrapper wall time multiplied by two attached Tesla T4 devices, including setup and verification within each wrapper. Preliminary and superseded runs, failed attempts, final ZIP creation, and notebook idle outside the measured intervals are excluded. Actual GPU utilization, platform billing, and total historical project time were not measured. Child command intervals are nested in wall time and are not added again.
@@ -97,12 +108,12 @@ The final successful A2 executions are reproduced separately using the following
 
 | Mode | Scope |
 |---|---|
-| bash code/run.sh a2-f83 | DUD-E 32 |
-| bash code/run.sh a2-f85 | DEKOIS 81 |
-| bash code/run.sh a2-f861 | LIT-PCBA 15 |
-| bash code/run.sh a2-f87 | DUD-E 70 |
+| bash code/run.sh a2-dude-remaining | DUD-E 32 |
+| bash code/run.sh a2-dekois | DEKOIS 81 |
+| bash code/run.sh a2-lit-pcba | LIT-PCBA 15 |
+| bash code/run.sh a2-dude-remeasurement | DUD-E 70 |
 
-The modes are listed in original UTC session order. Use bash code/run.sh a2-final-record to view observed wrapper commands, recorded subprocess launches and chronological command intervals without launching GPU work. The four original archives also retain the underlying scripts and logs, including full DUD-E launcher shell transcripts. Historical A1 and earlier A2 command records remain partial and are preserved separately in code/command_record.md and code/additional_provenance.md. The executed A3 cell is archived in code/a3_k2_20_r_notebook_cell.py. A1 and A3 historical replay coverage is unchanged.
+The modes are listed in original UTC session order. Use bash code/run.sh a2-final-record to view observed wrapper commands, recorded subprocess launches and chronological command intervals without launching GPU work. The four original archives also retain the underlying scripts and logs, including full DUD-E launcher shell transcripts. Historical A1 and earlier A2 command records remain partial and are preserved separately in code/command_record.md and code/additional_provenance.md. The executed A3 cell is archived in code/a3_training_notebook_cell.py. A1 and A3 historical replay coverage is unchanged.
 
 ## Remaining limitations
 

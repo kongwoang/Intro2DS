@@ -25,7 +25,7 @@
     "epochs": 1,
     "batch_size": 2,
     "update_freq": 2,
-    "command_file": "code/a3_k2_20_r_notebook_cell.py",
+    "command_file": "code/a3_training_notebook_cell.py",
     "wall_clock_hours": 0.031237845555555557,
     "gpu_hours": 0.031237845555555557
   },
@@ -36,7 +36,7 @@
     "Checkpoint is model_state_only: 619 tensors; optimizer/RNG state was not saved; exact resume is not supported.",
     "Sequence quality review required; native FP16 optimizer and LR scheduler parity not established.",
     "The checkpoint binary is not in the submission ZIP. Its SHA256 is consistently asserted by source log/metadata and the Kaggle backup, but not independently rehashed here.",
-    "Historical source cell is archived in code/a3_k2_20_r_notebook_cell.py. Existing code/run.sh has no A3 replay mode; this historical code is not a fresh end-to-end replay. Maintainer review may require a runnable entry point.",
+    "Historical source cell is archived in code/a3_training_notebook_cell.py. Existing code/run.sh has no A3 replay mode; this historical code is not a fresh end-to-end replay. Maintainer review may require a runnable entry point.",
     "Full-size B/C training-cost extrapolation uses a naive per-assay linear scaling scenario; actual full-data group counts after native filtering, distributed training behavior, and variant size remain unverified."
   ]
 }

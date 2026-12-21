@@ -66,8 +66,8 @@ check(len(covered) == len(set(covered)) == 190 and set(covered) <= all_ids, 'cov
 hours = sum(float(r['seconds']) for r in intervals) / 3600
 check(abs(hours - summary['run']['historical_partial_cost']['wall_clock_hours']) < 1e-9, 'partial hours')
 print('PARTIAL hours', hours, 'missing', sorted(all_ids - set(covered)))
-events = rows('F4_session1.csv')
-session = read(a / 'F4_session1.json')
+events = rows('historical_dude_70_targets.csv')
+session = read(a / 'historical_dude_70_summary.json')
 done = {r['stage'] for r in events[6:]}
 dude = data['DUDE']
 check(len(events) == 76 and len(done) == 70 and done <= dude.keys(), 'F4 IDs')

@@ -17,10 +17,10 @@ D = A / 'final_runs'
 CK = 'd66859cd964e370df01d77697d517b7a5e52dbf821236a25622f326417c419d4'
 METRICS = 'auroc bedroc ef_0.005 ef_0.01 ef_0.02 ef_0.05'.split()
 SPECS = [
-    ('F87', 'F87_DUDE.zip', 'DUDE', 70, ''),
-    ('F83', 'F83_DUDE.zip', 'DUDE', 32, ''),
-    ('F85', 'F85_DEKOIS.zip', 'DEKOIS', 81, 'F85/'),
-    ('F861', 'F861_PCBA.zip', 'PCBA', 15, 'F86/'),
+    ('F87', 'dude_remeasurement_70_targets.zip', 'DUDE', 70, ''),
+    ('F83', 'dude_remaining_32_targets.zip', 'DUDE', 32, ''),
+    ('F85', 'dekois_81_targets.zip', 'DEKOIS', 81, 'F85/'),
+    ('F861', 'lit_pcba_15_targets.zip', 'PCBA', 15, 'F86/'),
 ]
 
 def check(ok, label):
@@ -34,7 +34,7 @@ def rows(raw):
     return list(csv.DictReader(io.StringIO(raw.decode('utf-8-sig'))))
 
 def audit():
-    cpu_raw = (D/'F8_inputs.json').read_bytes()
+    cpu_raw = (D/'input_fingerprints.json').read_bytes()
     cpu = json.loads(cpu_raw)
     check(cpu['preflight_pass'] and cpu['checkpoint']=='MATCH', 'CPU preflight')
     ref = {key: {r['target_id']: r for r in rows((A/f'per_target_{key}.csv').read_bytes())}

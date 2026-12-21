@@ -16,8 +16,8 @@ import sys
 import time
 from pathlib import Path
 
-from a235_smoke_preflight import CKPT, RUNTIME, inspect
-from a235_strict_smoke_candidate import build_cli, validate_args
+from inha_smoke_preflight import CKPT, RUNTIME, inspect
+from inha_smoke_runner import build_cli, validate_args
 
 REPORT_DIR = Path('/kaggle/working/a235_load_only_reports')
 
@@ -63,7 +63,7 @@ def load_only() -> dict:
 
     # Do not import unimol before parse: --user-dir must register it exactly once.
     from unicore import checkpoint_utils, options, tasks
-    from a235_strict_state_guard import strict_apply_to_constructed_model
+    from inha_strict_state_guard import strict_apply_to_constructed_model
 
     parser = options.get_validation_parser()
     parser.add_argument('--test-task', default='DUDE', type=str,

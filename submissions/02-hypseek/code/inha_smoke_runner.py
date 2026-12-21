@@ -18,7 +18,7 @@ import sys
 import time
 from pathlib import Path
 
-from a235_smoke_preflight import (CKPT,REPO,UNICORE,RUNTIME,STAGE,TARGET,
+from inha_smoke_preflight import (CKPT,REPO,UNICORE,RUNTIME,STAGE,TARGET,
                                    inspect)
 
 RESULTS_BASE=Path('/kaggle/working/a235_gpu_smoke_results')
@@ -100,7 +100,7 @@ def execute(*, output_dir:Path, memory_limit_fraction:float=0.85)->dict:
     torch.cuda.set_per_process_memory_fraction(memory_limit_fraction,0)
     torch.manual_seed(1)
     from unicore import options,tasks,checkpoint_utils
-    from a235_strict_state_guard import strict_apply_to_constructed_model
+    from inha_strict_state_guard import strict_apply_to_constructed_model
     # Do not import unimol BEFORE parse: --user-dir handles module registration.
     parser=options.get_validation_parser()
     parser.add_argument('--test-task',type=str,default='DUDE',
