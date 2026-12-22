@@ -1,0 +1,2979 @@
+{
+  "archives": {
+    "DUDE_metadata": {
+      "observed_sha256": "50c563d51ce3f009f852c3305f9cf80b994ea70649f55a8eadfda4af0b4d9c6a",
+      "trust": "observed_only; no independent expected outer hash"
+    },
+    "DUDE_PART_001": {
+      "observed_sha256": "a2650ef797e0a0791372158168ae8e419a325b7f79f5af50b185b920ef585103",
+      "trust": "observed_only; no independent expected outer hash"
+    },
+    "DUDE_PART_002": {
+      "observed_sha256": "24bc25555b49fd9f7b0d97c96cdad1e8bb673b97ab6b6fb7236129997b25bf99",
+      "trust": "observed_only; no independent expected outer hash"
+    },
+    "DUDE_PART_003": {
+      "observed_sha256": "a20000fb6a9183c47f0f110499d6b25c96d57371ee38054e49bb46db5bc6e5c4",
+      "trust": "observed_only; no independent expected outer hash"
+    },
+    "DUDE_PART_004": {
+      "observed_sha256": "03e63ea3d765c715ff5d158510e685390757516471297e9a17db71670ad835ca",
+      "trust": "observed_only; no independent expected outer hash"
+    },
+    "DUDE_PART_005": {
+      "observed_sha256": "ee53874c77f50f47af8ce1ba800fae2e5602a0d90ab3d8345f21641511aecf2b",
+      "trust": "observed_only; no independent expected outer hash"
+    },
+    "DUDE_PART_006": {
+      "observed_sha256": "e2d547e92095ee3dfa86e6fbd024d89c7ffe8903845047165704383f865d1d09",
+      "trust": "observed_only; no independent expected outer hash"
+    },
+    "DEKOIS": {
+      "observed_sha256": "39a2032ad9619bd7554e3d3c4d3dd5511beac5b3899db93d0e20882a7889970d",
+      "trust": "observed_only; no independent expected outer hash"
+    },
+    "PCBA_core": {
+      "observed_sha256": "350853d1984027d439018bce2278515df84de4d6125c478443f35776eb60e6f5",
+      "trust": "observed_only; no independent expected outer hash"
+    }
+  },
+  "exports": [
+    {
+      "logical_source": "DUDE CSV",
+      "original_sha256": "cb3b9bea9b7d263a663816fdb47c4a0d3a9efa0c997fc2e18dbb333ae95478f3",
+      "verification": "validated CSV; independent target set comparison below"
+    },
+    {
+      "logical_source": "DEKOIS CSV",
+      "original_sha256": "85d28deee568062733c6e8899fb912ac1c820088f24398ed16cdc8e06da5e14f",
+      "verification": "validated CSV; independent target set comparison below"
+    },
+    {
+      "logical_source": "PCBA CSV",
+      "original_sha256": "cdb3020e1ff664a9893599648f1394935a3f87f2841294b8d6c71076e8fc70c0",
+      "verification": "validated CSV; independent target set comparison below"
+    },
+    {
+      "logical_source": "DUDE launcher aa2ar",
+      "original_sha256": "1fa0d9f95134e9e3d0e9967e9a69a6c2cd1ca28bd231bba548e96653f6bbc63f",
+      "original_bytes": 740,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata aa2ar",
+      "original_sha256": "7bb34b7f2b385af94fe87fd84cad710fcffa85c24875cb261ae15b85de2e7635",
+      "original_bytes": 909
+    },
+    {
+      "logical_source": "DUDE launcher abl1",
+      "original_sha256": "3c2d6cee6d28d91e2ebcc520b94e903d515f1955e5e7875517a1678859c6e618",
+      "original_bytes": 735,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata abl1",
+      "original_sha256": "ec33908be605777bdb65e9de3a082ec9706d66df5b7d40815129096e526d5a91",
+      "original_bytes": 906
+    },
+    {
+      "logical_source": "DUDE launcher ace",
+      "original_sha256": "8c465d10f1fd56d2afb6777602595cb820f97b1fefefb1b8760dccd7f2dbe9a6",
+      "original_bytes": 727,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata ace",
+      "original_sha256": "f019b25cf41830d3751be4bdbf78c8dfb5c4a4363682a7b81e6bb341d08ec7f2",
+      "original_bytes": 903
+    },
+    {
+      "logical_source": "DUDE launcher aces",
+      "original_sha256": "7b99e9646b0f277b8f2e8ff297b069e5476938d8eb5b7eeb071fb5214665c62d",
+      "original_bytes": 736,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata aces",
+      "original_sha256": "b8967a8a6b8bde3ec06b7dda277030bf6fcef29e93698e9f96f14ecbd3f8bbaf",
+      "original_bytes": 908
+    },
+    {
+      "logical_source": "DUDE launcher ada17",
+      "original_sha256": "dbc946d883ee4d9f52c61df244664acc9a94dc505dd2a3818ea84457cec2e7a4",
+      "original_bytes": 740,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata ada17",
+      "original_sha256": "c919c1dc3adf0362c886b3cd76a4ff17b1ef04cbdf4cf6936e642c212e91d44f",
+      "original_bytes": 908
+    },
+    {
+      "logical_source": "DUDE launcher ada",
+      "original_sha256": "a124c0d2cb48bd3161f90571c555a523a796d0adcd13470b96d1502777361dd6",
+      "original_bytes": 723,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata ada",
+      "original_sha256": "a70dba2212f9175616aa2fdcf293d67357a77db40e30f7c66c272dba33292d82",
+      "original_bytes": 905
+    },
+    {
+      "logical_source": "DUDE launcher adrb1",
+      "original_sha256": "57f27eacb1fe7dd5934b155f3ca1ef2041f009da9d5fea886c99f476fbdfc666",
+      "original_bytes": 740,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata adrb1",
+      "original_sha256": "2023e2ea970ccc7a4b8103b98f105dce2be463391ea172ea8caf47d17c5d38dd",
+      "original_bytes": 906
+    },
+    {
+      "logical_source": "DUDE launcher adrb2",
+      "original_sha256": "da4f91fa72bda2420d398b83758f897447c58517730fba9d678868f776856f74",
+      "original_bytes": 740,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata adrb2",
+      "original_sha256": "a3bf3704ff65380afa0b1edd5ed29fd1847cdbd3c8938d87f8635bd2c588dc8f",
+      "original_bytes": 910
+    },
+    {
+      "logical_source": "DUDE launcher akt1",
+      "original_sha256": "92d88c4cacd0f03f4c92bd26e123445e3695884d4e342df5c769490a4220e29c",
+      "original_bytes": 732,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata akt1",
+      "original_sha256": "2504e0cc7ad76c1f6241c01b74eae09117fa0883f58f83c306b3ecab47f35cce",
+      "original_bytes": 907
+    },
+    {
+      "logical_source": "DUDE launcher akt2",
+      "original_sha256": "9137141950c0ed842ba49d367fbf6ae39d2e31692a7b662dd614cb15f1d3ec1b",
+      "original_bytes": 733,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata akt2",
+      "original_sha256": "c23927d3e6055f3ae7ac91be3cd81e0be08d8a6e3c329e6a3dd96c2962148330",
+      "original_bytes": 906
+    },
+    {
+      "logical_source": "DUDE launcher aldr",
+      "original_sha256": "2565a3c8c2bfeed7530d19ecb29f46ea0addeb554496bfe610f375d2582d0eb4",
+      "original_bytes": 732,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata aldr",
+      "original_sha256": "bfc65a0edf783965789108de13dd67752d8b7fe42b36b30691a8a488bfafe109",
+      "original_bytes": 906
+    },
+    {
+      "logical_source": "DUDE launcher andr",
+      "original_sha256": "cb75c3ca1daf1c817413a4d3e71835161aa3de774219287e01129a5b7c9e873e",
+      "original_bytes": 735,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata andr",
+      "original_sha256": "b910df9957a1d610d8f70ed6374f75816182b71b347c58c1fb79b72bb1d63607",
+      "original_bytes": 908
+    },
+    {
+      "logical_source": "DUDE launcher aofb",
+      "original_sha256": "cf3ba93c10818acc6fe0c6f6da34021f23248574f2918fb235d607a76dee378b",
+      "original_bytes": 733,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata aofb",
+      "original_sha256": "16d3a18939c372a4463de95f2cda46f4f5837c862f3182b83931a2b0b9b68e56",
+      "original_bytes": 908
+    },
+    {
+      "logical_source": "DUDE launcher bace1",
+      "original_sha256": "bcc895fe1df5ec7cb03dd25ed1ecf7f731826a3f74e13cc51908b77e188765a9",
+      "original_bytes": 738,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata bace1",
+      "original_sha256": "ade95c098b4ba1d94fb727c33218c5d7d9eb7b6cfd2a5f688d0b6ee318dfd184",
+      "original_bytes": 911
+    },
+    {
+      "logical_source": "DUDE launcher braf",
+      "original_sha256": "335cb405380f07e31c107e34287cd097258097eb8c6ec5cea4b933b2b24a7422",
+      "original_bytes": 733,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata braf",
+      "original_sha256": "2db2c971646b9d09752b3d13723950ec87fa0bacd24eeb104223e3913ebbd045",
+      "original_bytes": 907
+    },
+    {
+      "logical_source": "DUDE launcher cah2",
+      "original_sha256": "fa07f662b02ef9fcbd69f0982f65ec239eddaab782e67dde39d827c7db8b6c74",
+      "original_bytes": 733,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata cah2",
+      "original_sha256": "3125ef4323bfc25a2f8b19aa5b71a36819ff701971e88d42b549afd28fe1d696",
+      "original_bytes": 907
+    },
+    {
+      "logical_source": "DUDE launcher casp3",
+      "original_sha256": "16dbfcd4f5c35d8522bc12141f1ec9ad7aa7d46c3d8a986bbcb83ef968d0b1a9",
+      "original_bytes": 743,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata casp3",
+      "original_sha256": "bc650d67d3b22cdca80585877f8074979843652806c1b59fbe2255e0ce49d1a4",
+      "original_bytes": 910
+    },
+    {
+      "logical_source": "DUDE launcher cdk2",
+      "original_sha256": "25565f748fe09f5d6cd0997866014e03c3c48e03f695cdef19510a9321a5e5f5",
+      "original_bytes": 734,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata cdk2",
+      "original_sha256": "ab2292cac80f6d71c8f4449c4ef44b75befb5ec46d4deba6e3e827660738f2a3",
+      "original_bytes": 906
+    },
+    {
+      "logical_source": "DUDE launcher cp2c9",
+      "original_sha256": "39da345f7a833f037b575cb2cd357adf0b1e053332d52e7779f45ce1013d3e41",
+      "original_bytes": 742,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata cp2c9",
+      "original_sha256": "83ef3c7abf6d6b4c52a764e2ba39e91721f84ffcedadeaf5616a1404b40c28b5",
+      "original_bytes": 911
+    },
+    {
+      "logical_source": "DUDE launcher cp3a4",
+      "original_sha256": "f2382c6e797ee536038523f8d32176c5e33c62d79f94fd53e151d4d74e8a9ae8",
+      "original_bytes": 743,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata cp3a4",
+      "original_sha256": "f23bcce03483a444c0206ad77cc228931761f45c5efcc4e861d589cbdc98619e",
+      "original_bytes": 910
+    },
+    {
+      "logical_source": "DUDE launcher csf1r",
+      "original_sha256": "6fd7133e3fefe96b70fbe9244fd58da592c5a2b79ba6e6bd6ea14e3836db0ec5",
+      "original_bytes": 742,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata csf1r",
+      "original_sha256": "534befa3d9a485ccbb0f272dbe5d76f6e72735ec36643e67f2f298449b3c55cc",
+      "original_bytes": 910
+    },
+    {
+      "logical_source": "DUDE launcher def",
+      "original_sha256": "20c66da767e2ee28a4169151c72dda8fe19cd640dd1518ad8a9433aa2fb87018",
+      "original_bytes": 726,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata def",
+      "original_sha256": "fb51eaf4a28d2f145612a9528316ebf3fc906d8ec89c370fa41b8dea7ba13b11",
+      "original_bytes": 905
+    },
+    {
+      "logical_source": "DUDE launcher dhi1",
+      "original_sha256": "0c5e16332533c3db3ef8da796964d72423512e673f1cfcc6a9a68852dc45b92f",
+      "original_bytes": 736,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata dhi1",
+      "original_sha256": "2c519a7ca6e85fcc92b11138e888d4b5d397ee128e3b52b2e7701c2292e40cb4",
+      "original_bytes": 907
+    },
+    {
+      "logical_source": "DUDE launcher dpp4",
+      "original_sha256": "9bf90a565b00fc710dfe513aa5c563663e042b68e1a33a967a42d8d2fe0b41ee",
+      "original_bytes": 735,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata dpp4",
+      "original_sha256": "60f8dc299794eddabccd51a89ba20b82fc73b0f1611d7f8e596fa99045895863",
+      "original_bytes": 907
+    },
+    {
+      "logical_source": "DUDE launcher drd3",
+      "original_sha256": "0c8b20b2ab9a2900c0198718202a433ac78751f390e3c56af95a26d273ef4232",
+      "original_bytes": 733,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata drd3",
+      "original_sha256": "3756302425d2eae24d26afd153a74d8d01350e7ec8a0e42a3778680261d0a58c",
+      "original_bytes": 905
+    },
+    {
+      "logical_source": "DUDE launcher dyr",
+      "original_sha256": "a9e8e65181a6f70f0265f13735fe0308bc388a6e054ce12acd29488357fd2ae8",
+      "original_bytes": 725,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata dyr",
+      "original_sha256": "7ab98d50c48b5e0701f259f1671fbe603b419e76ba6782684aed2cdcbcb7dae8",
+      "original_bytes": 904
+    },
+    {
+      "logical_source": "DUDE launcher egfr",
+      "original_sha256": "5115de5b20bfaa44318de615e4896a96f93aa957f11872a3b8284a6c94d7511f",
+      "original_bytes": 734,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata egfr",
+      "original_sha256": "941d7cb3c3718905b349092bda7b21897f206b895768c19fd63fb539ac852d2f",
+      "original_bytes": 905
+    },
+    {
+      "logical_source": "DUDE launcher esr1",
+      "original_sha256": "a83b231ba0fbec5ca6024ed3abb02114787c74caa4191195a2f4bdcf01ec4aeb",
+      "original_bytes": 734,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata esr1",
+      "original_sha256": "6c8ea27c3845837c20e333b8377e929184cc8bc427c51f9ef8d49c76091d5311",
+      "original_bytes": 907
+    },
+    {
+      "logical_source": "DUDE launcher esr2",
+      "original_sha256": "2507b10464a227088d430b8267bee4b65099f9cf34c3d32bd4ab9028517aa5d9",
+      "original_bytes": 733,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata esr2",
+      "original_sha256": "152c4bbf6347cedd015d093885b411936c6dcaee435632c08c30fcbdf848a0bc",
+      "original_bytes": 906
+    },
+    {
+      "logical_source": "DUDE launcher fa10",
+      "original_sha256": "ba4e387babe1a8540e58e8330f7cb5547d36bd58fafcc3bd8678f7196dd199ed",
+      "original_bytes": 733,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata fa10",
+      "original_sha256": "d353667308232d3938625ab321a330c992d6ecda91e2962fc1650d940ca4d5e1",
+      "original_bytes": 907
+    },
+    {
+      "logical_source": "DUDE launcher fa7",
+      "original_sha256": "323086bcfc999591bf39f6fd4f53e565db02d9cc76313bf14505a7000324da24",
+      "original_bytes": 724,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata fa7",
+      "original_sha256": "e32ffe00fafe5e182e9d78d3e015a2e5eabf3c966be371fb960df3965185bcc0",
+      "original_bytes": 900
+    },
+    {
+      "logical_source": "DUDE launcher fak1",
+      "original_sha256": "8d8483e2b14e988fb734e71e2fe2a108afe005b0783af918645e2848fe5d54e9",
+      "original_bytes": 733,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata fak1",
+      "original_sha256": "8c97c970263af00a7d433a786d6c4db776a814f900742cf936065d99f0357cab",
+      "original_bytes": 904
+    },
+    {
+      "logical_source": "DUDE launcher fgfr1",
+      "original_sha256": "6eada8902367fb4c910bd7043fc7b2fa4ffaa2ae3b024f1f97e327cb1ad957d2",
+      "original_bytes": 739,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata fgfr1",
+      "original_sha256": "20be0279cec75dd843148c61b6c7ba2edfbbbd37029e34a4cd7763ff55794b18",
+      "original_bytes": 910
+    },
+    {
+      "logical_source": "DUDE launcher fkb1a",
+      "original_sha256": "8b9cd8271692382c2cd9a7e7df3a0e52bc9fd2ec1cc5ee2ea172200285fc45a1",
+      "original_bytes": 738,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata fkb1a",
+      "original_sha256": "61536d99937ea88830f6cea947953b73a94833f15b0ae5da7cd5739952f9ab0d",
+      "original_bytes": 907
+    },
+    {
+      "logical_source": "DUDE launcher fpps",
+      "original_sha256": "a29c9e020b57b0fb18e7f51e5c487c6b3c0257e110d3e26103bc540e84a12b29",
+      "original_bytes": 732,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata fpps",
+      "original_sha256": "a9fa6b9196d1cfa53a4c1eb27149230130ed8ea74243f55ad2b339c123e2bb0a",
+      "original_bytes": 907
+    },
+    {
+      "logical_source": "DUDE launcher gcr",
+      "original_sha256": "8322e46fd5fa163bb2415cc8e6aad07f752c3f23010ec47873419d915c06e799",
+      "original_bytes": 728,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata gcr",
+      "original_sha256": "52a308e3357d28ba6e6007cb2303869cb4e4a2f7acf999b345c100daece5fb9b",
+      "original_bytes": 904
+    },
+    {
+      "logical_source": "DUDE launcher gria2",
+      "original_sha256": "d299aff0ba1152328ae3080e0a9b94863caa12c0a1d8a62073cddfc3cf58d43b",
+      "original_bytes": 741,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata gria2",
+      "original_sha256": "5fc1833c6c01949adbaf22bb2a657408b5a7528fff741cb2337bb07b4c88d1f5",
+      "original_bytes": 910
+    },
+    {
+      "logical_source": "DUDE launcher grik1",
+      "original_sha256": "b4c00510472d5c7636a16e4af6b92529ca35b3af24edbbdb9a40f3a27853b35a",
+      "original_bytes": 739,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata grik1",
+      "original_sha256": "3999b6c879ed42a1958d9856d4a373fce4eae635c129f8d2552d9900c9393eff",
+      "original_bytes": 910
+    },
+    {
+      "logical_source": "DUDE launcher hdac2",
+      "original_sha256": "ddb4b1771142575604416a55944add9d9d11a1224f83de5db17a8879a4511c96",
+      "original_bytes": 738,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata hdac2",
+      "original_sha256": "e46c7aa92584b5bad6a28a508ae2d27fe06931cee6b1645d6d0c69453784b240",
+      "original_bytes": 910
+    },
+    {
+      "logical_source": "DUDE launcher hdac8",
+      "original_sha256": "441c0f88feebdddeec0e35aafe345e5d0ea82d809ee9b5a756059bb0ffa4f4c7",
+      "original_bytes": 739,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata hdac8",
+      "original_sha256": "7b4c4d37363a8f0d5c6d74524ad4b6642bbc406ff9e88f7b6d4852732e0ba4f0",
+      "original_bytes": 907
+    },
+    {
+      "logical_source": "DUDE launcher hivint",
+      "original_sha256": "f84a729f97810bc45dbbfe5b0f92b6466453a44b6c894d26d55fcc02594a6d2a",
+      "original_bytes": 706,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata hivint",
+      "original_sha256": "78801d41724d8a1037c84a87986b7bb4288fbf04acf808e8bdcd7f3635099703",
+      "original_bytes": 911
+    },
+    {
+      "logical_source": "DUDE launcher hivpr",
+      "original_sha256": "ad57586985447c06b5736edc08d4d0be1cf93c9807f444f2b14af8096747fb7f",
+      "original_bytes": 742,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata hivpr",
+      "original_sha256": "21c5dbc47e12292d946011181484725445fe6a116b9cf08bfa1a6da6e413644a",
+      "original_bytes": 909
+    },
+    {
+      "logical_source": "DUDE launcher hivrt",
+      "original_sha256": "6a5500e2fecde5361b779226aa47c8c447233ae92d1c4d52ab9d5c344883139f",
+      "original_bytes": 741,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata hivrt",
+      "original_sha256": "37127f9cc6ea2a3eb52f162bcebdd834026b049871ebf388cd3b42243bde950e",
+      "original_bytes": 909
+    },
+    {
+      "logical_source": "DUDE launcher hmdh",
+      "original_sha256": "ba44e897eb73378c7b5db678bd8b004ca4e5c8dc37e81105bb344bbd6f359b1f",
+      "original_bytes": 732,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata hmdh",
+      "original_sha256": "a6a2357bd0e9847f59eb05a1764d4bb4fd50cbaf917340016f9b110f82aedf94",
+      "original_bytes": 906
+    },
+    {
+      "logical_source": "DUDE launcher hs90a",
+      "original_sha256": "ade84c52df2637c2daf5fca0d5cb496f50207cd145f1a247b2b8712dde412aba",
+      "original_bytes": 738,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata hs90a",
+      "original_sha256": "381afb5c8033265bb7ce19866daae0bf52bc7b4b602705dee908e7410b89dea3",
+      "original_bytes": 910
+    },
+    {
+      "logical_source": "DUDE launcher hxk4",
+      "original_sha256": "354edb26ee3c078947d96073bdc41dfaa0c00852cfecd56283b16503ebe90a29",
+      "original_bytes": 733,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata hxk4",
+      "original_sha256": "cfa2ed58edf70444d75e0ac39f4a50afcf079b1033e74063a3ff2746aa08a9fa",
+      "original_bytes": 908
+    },
+    {
+      "logical_source": "DUDE launcher igf1r",
+      "original_sha256": "6d55a663ab9212fe8cda717e7155ada73f9402a73f629c2af73e1f1b83e90fc3",
+      "original_bytes": 739,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata igf1r",
+      "original_sha256": "c6f22cbfe640034175875b94ce6a2c494c0c2227e3a62f0c900cbc23f31a2d20",
+      "original_bytes": 911
+    },
+    {
+      "logical_source": "DUDE launcher ital",
+      "original_sha256": "b399d6137ec4cb8f15fd4531f47b95228d83474d1f4f1ca41042de46a714b7ee",
+      "original_bytes": 735,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata ital",
+      "original_sha256": "09608b5a7700034e1d472dd47d2e8470354eb99bb7493690e69ab5f7e1b55d00",
+      "original_bytes": 906
+    },
+    {
+      "logical_source": "DUDE launcher jak2",
+      "original_sha256": "7b8f4f7a56cbe9af6fe83910305962f7a4c25b3c40a2057cf4ec63f259c1e90d",
+      "original_bytes": 732,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata jak2",
+      "original_sha256": "eb03e7c2b8b18e104070ee72b41b42da060add4b74a5fb3d9708c65a7c1a9eeb",
+      "original_bytes": 902
+    },
+    {
+      "logical_source": "DUDE launcher kif11",
+      "original_sha256": "d1a7b851f3dee5e9d485882650d317d34ab4f3dc5142a4de6128dedb6125617c",
+      "original_bytes": 740,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata kif11",
+      "original_sha256": "70c41864c29011da1d1a12698464596b4b41915265cd646bf3a7183623fbd1ee",
+      "original_bytes": 910
+    },
+    {
+      "logical_source": "DUDE launcher kit",
+      "original_sha256": "a0d747fa5111ddeaf9d0734cd20a82a3baf83018e4442970144a598207f9a0f8",
+      "original_bytes": 727,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata kit",
+      "original_sha256": "63475a021d60db6a0f7efe29e56d3dab2e9cd252d319955f2b5fc9fbd7e638e9",
+      "original_bytes": 905
+    },
+    {
+      "logical_source": "DUDE launcher kpcb",
+      "original_sha256": "a6c564b3140c5dd949fd22a0c8536357b3358133361cf2c85a83333c8440a898",
+      "original_bytes": 734,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata kpcb",
+      "original_sha256": "5296f03ad3bfe2619726d3f83b94524a85965ed03bc2399807876034d5cbf999",
+      "original_bytes": 907
+    },
+    {
+      "logical_source": "DUDE launcher lck",
+      "original_sha256": "ad3ddf78916f03f16b6a9711f67659900354c4dd337ccac2bde14cd5e54937b2",
+      "original_bytes": 726,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata lck",
+      "original_sha256": "50459f7440dc783b7180011ea97d1d332a53dc495af73027bed7a04d46f796b6",
+      "original_bytes": 904
+    },
+    {
+      "logical_source": "DUDE launcher lkha4",
+      "original_sha256": "dc46df72c870fcf237ffcfc66b3ed282917c83403ddbda4a22e78b16fcef6789",
+      "original_bytes": 739,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata lkha4",
+      "original_sha256": "4b2dd9110bf222816451058e9b96a1b0f08cc70308f66f804c02e1057660f6eb",
+      "original_bytes": 910
+    },
+    {
+      "logical_source": "DUDE launcher mapk2",
+      "original_sha256": "3aaa45720f37e6b34685d50794f979cb66e77b2978a16612df8131fd551103a6",
+      "original_bytes": 739,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata mapk2",
+      "original_sha256": "efd2c9b53501d7be638b36d69e8af2bcdf0510a102e24e89729221acec08375c",
+      "original_bytes": 910
+    },
+    {
+      "logical_source": "DUDE launcher mcr",
+      "original_sha256": "af80ffa8cf21cb9e2e2484633c2b44caf8d01de58a7f029583f67f0c8f43db13",
+      "original_bytes": 726,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata mcr",
+      "original_sha256": "276793a0cfa9df714ae1be305846ef0d0ad21d285519eb1c06bef9dbd7884383",
+      "original_bytes": 905
+    },
+    {
+      "logical_source": "DUDE launcher met",
+      "original_sha256": "54d7f0d5026c655c1389c4ec9581069a0a8cb7ba49a731f01e7daaebca6b460d",
+      "original_bytes": 728,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata met",
+      "original_sha256": "580148863d0ea1a65a4aebc3cf869163c817e523d5caf31fb73f5b1ca974b6d3",
+      "original_bytes": 904
+    },
+    {
+      "logical_source": "DUDE launcher mk10",
+      "original_sha256": "cbb9cc950ab1676288ca5a4a914883c9a809cdf7eb69478665b4bb7fde14c612",
+      "original_bytes": 731,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata mk10",
+      "original_sha256": "13b2382fb49ccdf1dd30554941cf5bda3a96e981743eea1a6c8a835ad4dfd0b1",
+      "original_bytes": 907
+    },
+    {
+      "logical_source": "DUDE launcher mk14",
+      "original_sha256": "7c9cf969415366172bedd816e4ca041aa4a4e474970f2b9e2125ca487358f81e",
+      "original_bytes": 732,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata mk14",
+      "original_sha256": "c01d4fb26240e730eeb238146fc59b6771e39220d68cf96e927cb2cec46a8c02",
+      "original_bytes": 906
+    },
+    {
+      "logical_source": "DUDE launcher mmp13",
+      "original_sha256": "aba77a6618f348f29f1591197c3ae04ed7cbe032d657f137e08af99335f9dbaa",
+      "original_bytes": 740,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata mmp13",
+      "original_sha256": "daa2f79e5eba8e0c625f8a72fd469331d165727dbb5fd7ea726fbb5e44d2b6bf",
+      "original_bytes": 909
+    },
+    {
+      "logical_source": "DUDE launcher mp2k1",
+      "original_sha256": "0a94f10bfb31786db4ab9cb51e29e128dbf49e5a44015e064ac572de5829c1cb",
+      "original_bytes": 738,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata mp2k1",
+      "original_sha256": "40403b60531dc1d4f3a53516eca76ec5e7368f9ab0377f1781a9e25007f00cc8",
+      "original_bytes": 909
+    },
+    {
+      "logical_source": "DUDE launcher nos1",
+      "original_sha256": "41751cfa19fb634180dffb16f1f26551e6465b4b3c3475691d3f6292b29e33c2",
+      "original_bytes": 692,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata nos1",
+      "original_sha256": "fc3598079d4d1dc53d5c62bbcfd26f271d3e07c908040d876b81943234a641f3",
+      "original_bytes": 906
+    },
+    {
+      "logical_source": "DUDE launcher nram",
+      "original_sha256": "228ee178a030972afd64fed0b5e8b81d0637e7d2fa536ef6136b70427bd02b72",
+      "original_bytes": 731,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata nram",
+      "original_sha256": "d3f41992b21c6b5bdba6e53e98e01292ecfcadb779167b39b7e2cc1351570581",
+      "original_bytes": 907
+    },
+    {
+      "logical_source": "DUDE launcher pa2ga",
+      "original_sha256": "a20cb049aac8e2740a5d706758dfca3c5e91aa982d8d11cbe8a2dbfebb9448b4",
+      "original_bytes": 738,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata pa2ga",
+      "original_sha256": "dc716bee2480e1147381898b4c1b38620343b0cac85af6345e903ec5c428b944",
+      "original_bytes": 911
+    },
+    {
+      "logical_source": "DUDE launcher parp1",
+      "original_sha256": "c6450c95a22548a7df4f1349c3aaf5d39bed3a732653a3cfb4af205fb163164c",
+      "original_bytes": 742,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata parp1",
+      "original_sha256": "2bcdfb3db66d2b71dcd6d9a4b71ec2f9694d80e2cebd576b920bfb596ad26c01",
+      "original_bytes": 910
+    },
+    {
+      "logical_source": "DUDE launcher pde5a",
+      "original_sha256": "7c212b205f7f02b1e13ecec50baa0bc5413f44adc226bcc5a359744fb0efc47d",
+      "original_bytes": 740,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata pde5a",
+      "original_sha256": "1ca649b86000c641a611f43a4bc1f8f5fe00dde7c7a7770823cbb128475744cb",
+      "original_bytes": 910
+    },
+    {
+      "logical_source": "DUDE launcher pgh1",
+      "original_sha256": "153209401adc83219f15338453089e39a174e6402e119740404198587b64909d",
+      "original_bytes": 733,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata pgh1",
+      "original_sha256": "d29787420c0e089e272930867e50c7afeec874f2225723329dbf49cfe6f7eafa",
+      "original_bytes": 903
+    },
+    {
+      "logical_source": "DUDE launcher pgh2",
+      "original_sha256": "3bb6bd2810faf15d2dd55bef6a9bbb158e882b2af735bdd4451ff880445acf1b",
+      "original_bytes": 736,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata pgh2",
+      "original_sha256": "272102d1578c9066548986cebaf9686083b3af1e4a8352aa925d4c6f884bf562",
+      "original_bytes": 907
+    },
+    {
+      "logical_source": "DUDE launcher plk1",
+      "original_sha256": "d6b35c83274fe63bae42a873e1c5065d8809fa766bc9009ed5678d03699a6aef",
+      "original_bytes": 732,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata plk1",
+      "original_sha256": "6fb548227ea55f73b939e1d4a3843eeae77682e164eb381a4f0bd9a3f170d78d",
+      "original_bytes": 906
+    },
+    {
+      "logical_source": "DUDE launcher pnph",
+      "original_sha256": "2e4d899df8224ff4309865a11c56399dfa6bd9118f0b376e173c051e66016498",
+      "original_bytes": 730,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata pnph",
+      "original_sha256": "5f75bdc8f6b81d2a6c78d2789cf7023bc674b1b4cf977fb7b686c8e44f51252f",
+      "original_bytes": 906
+    },
+    {
+      "logical_source": "DUDE launcher ppara",
+      "original_sha256": "22b1c6ba2342b622ef47f5a3b3b9746b3b7144d2d104ba610d1d66d275f0059a",
+      "original_bytes": 744,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata ppara",
+      "original_sha256": "bc42c879fc8a1b357fb4450add0a2b79d8beb67d0bf844c574554589a5a0f250",
+      "original_bytes": 910
+    },
+    {
+      "logical_source": "DUDE launcher ppard",
+      "original_sha256": "e2ffced66c6fdf11958b1e290999c590101e166cfa8d2a4aa0f7f46e01f90af6",
+      "original_bytes": 722,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata ppard",
+      "original_sha256": "f954ebecbf93b49bf5254c5d3b9ad9a84c8da2be7c57a88a26f9ca6082951563",
+      "original_bytes": 911
+    },
+    {
+      "logical_source": "DUDE launcher pparg",
+      "original_sha256": "466414e5dd3f60d6a3a0f9af5a3beab20c88fc0bd83c771928d6314add1fe8d1",
+      "original_bytes": 742,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata pparg",
+      "original_sha256": "6fff22c963df1eef811c747d7e644530575b134a73adf423d84c476763a02bf7",
+      "original_bytes": 908
+    },
+    {
+      "logical_source": "DUDE launcher prgr",
+      "original_sha256": "68d052b0f3d72ec9314f42d04b1992238409df22de4c6fa893080a09cfdd5d21",
+      "original_bytes": 733,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata prgr",
+      "original_sha256": "7092401a1910ccc76e90ef3d369e4fdacf00129992c4324f30860e9af98f9133",
+      "original_bytes": 907
+    },
+    {
+      "logical_source": "DUDE launcher ptn1",
+      "original_sha256": "3882bb4e1c0e95c51c0ffe62c214b10fc95cd4d8697cc18545ed34a6396d385f",
+      "original_bytes": 735,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata ptn1",
+      "original_sha256": "c061d1beccf7e575ceee3c4ace662c330dd526ac1fc00f9df43d1d238c17bdee",
+      "original_bytes": 906
+    },
+    {
+      "logical_source": "DUDE launcher pyrd",
+      "original_sha256": "788b6905e843fc7dfcb6013db376a28efd2647d8579c63d4134fa21e27d4c424",
+      "original_bytes": 729,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata pyrd",
+      "original_sha256": "fd0b85ee385511b819a868c457f46d99aa6b2de3f935ac2c2b38a1ac49b32a15",
+      "original_bytes": 908
+    },
+    {
+      "logical_source": "DUDE launcher reni",
+      "original_sha256": "394fe794ef8fb8fcc356d4a8c86b0cae21358955fa07b5c030d6faa6d99f99dc",
+      "original_bytes": 730,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata reni",
+      "original_sha256": "0fff79bfef5a65a0ead4fcf31dc93f2884089a16d0cc4891f9546daafbdf3b7f",
+      "original_bytes": 905
+    },
+    {
+      "logical_source": "DUDE launcher rock1",
+      "original_sha256": "cac8cc2171f816e265ab7058682ffdd58723ac58ac1e07b29f61b6dfc6348450",
+      "original_bytes": 673,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata rock1",
+      "original_sha256": "da780b2c47ea14d0e8f162045ecb9e0fe70d225455f39fe9a77c01a99ce0bd2a",
+      "original_bytes": 909
+    },
+    {
+      "logical_source": "DUDE launcher rxra",
+      "original_sha256": "6a05b785c04bbad385cb0cb33968bf66763e413b49198cb83e3265a2c57845e1",
+      "original_bytes": 732,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata rxra",
+      "original_sha256": "b969e74a8aecbcb1d9e52263e0a583f8cf6116cafffb927144bc0745612823b5",
+      "original_bytes": 907
+    },
+    {
+      "logical_source": "DUDE launcher src",
+      "original_sha256": "ad13e662c3a4c84c3a0207c4d038261bfb558acf60b971782ad35040826a8f85",
+      "original_bytes": 727,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata src",
+      "original_sha256": "b83baaa0e0e936dedf243c545f9f0dc4068e5992bad80002fd82fa94290e6822",
+      "original_bytes": 903
+    },
+    {
+      "logical_source": "DUDE launcher tgfr1",
+      "original_sha256": "ed3f3eee9a9b18e82fdeb2b712735f2cb38f869ed29ba54c221ef311c04f0064",
+      "original_bytes": 736,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata tgfr1",
+      "original_sha256": "8878637b1b85fcabec1023177a50d836d59b73df8576a21ca368da43f44fad9c",
+      "original_bytes": 911
+    },
+    {
+      "logical_source": "DUDE launcher thb",
+      "original_sha256": "800b26f26dd0d341cb157b2f881d007a5694dd9358e6191af1f21b12ae35e15d",
+      "original_bytes": 725,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata thb",
+      "original_sha256": "d1ea392381fdf2e57cefde4a3eb94067ada8dcf8180dd0834dc069b3e370a042",
+      "original_bytes": 905
+    },
+    {
+      "logical_source": "DUDE launcher thrb",
+      "original_sha256": "f21439c735cc3fc990d144917691580bb427a1cd76d4fd3f51d25b6cf24d034c",
+      "original_bytes": 736,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata thrb",
+      "original_sha256": "bdd70de198cfb64cc2283d29884d4225f42be1865504586bb396f72357579211",
+      "original_bytes": 908
+    },
+    {
+      "logical_source": "DUDE launcher try1",
+      "original_sha256": "daa5811d2c055dcd33dc1ba09170ed3385397839f612d4212893698222813a6b",
+      "original_bytes": 732,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata try1",
+      "original_sha256": "288e0329f8e4b529fcdcb1debb70359ade5641efc9fa57c8e2d1222a9fe09336",
+      "original_bytes": 907
+    },
+    {
+      "logical_source": "DUDE launcher tryb1",
+      "original_sha256": "03b474e595ff7defc6ead3bf98fc334036c91bd568c6cf9f1a40e31053b4634d",
+      "original_bytes": 738,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata tryb1",
+      "original_sha256": "fbea29875c33ea007c25b7eecca12e773f6b34638f9b793b5cc40c3366cfe28b",
+      "original_bytes": 910
+    },
+    {
+      "logical_source": "DUDE launcher tysy",
+      "original_sha256": "5b238722b3f909eb39d3770e24a3254d575829d181955f92891afe96ae58665f",
+      "original_bytes": 735,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata tysy",
+      "original_sha256": "53dad54b565db199dde1bc3ebe17da0911aa71b1947eed4c87dce257950e3c1e",
+      "original_bytes": 901
+    },
+    {
+      "logical_source": "DUDE launcher vgfr2",
+      "original_sha256": "36303fc36431039975f7270a29a823cb28adafa1588cb3c2f345314b5f5eb8a5",
+      "original_bytes": 740,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata vgfr2",
+      "original_sha256": "88c7ac2494fd520d3377b58bc972078a0c3d1c63bc2f59b30b16df65447a1e98",
+      "original_bytes": 909
+    },
+    {
+      "logical_source": "DUDE launcher wee1",
+      "original_sha256": "858860f97d08288a2b669a76524143119a7853664407a613cb1f062d1aa0da9a",
+      "original_bytes": 731,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata wee1",
+      "original_sha256": "df8e310d114b51c1cbff58389b7bca3641eb09a475eda9b10db6c2ed9e98ccd6",
+      "original_bytes": 908
+    },
+    {
+      "logical_source": "DUDE launcher xiap",
+      "original_sha256": "21ae993cf3aeb4dc1809af33e2fc08c5cd383f0c05c2f5d8418fe1e2a4679113",
+      "original_bytes": 679,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE execution metadata xiap",
+      "original_sha256": "1a14d8e9691e19d20d1730c6dc5de706bed3759660937a632867b97525079741",
+      "original_bytes": 908
+    },
+    {
+      "logical_source": "DUDE report aa2ar",
+      "original_sha256": "6f04955736fa61e29eac92dc279dd6ae732d793bb1b9de3ea497a9f5365a1a20",
+      "original_bytes": 2554
+    },
+    {
+      "logical_source": "DUDE evaluator aa2ar",
+      "original_sha256": "ef170dc68a38fed731996a7285407a88b691f8ba2d24d45356ad7af64823a26b",
+      "original_bytes": 16477,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report abl1",
+      "original_sha256": "390a07d0409ba5ed37dce039f3ac34b9af7ee5a44aef175cfc6a1fca707e3275",
+      "original_bytes": 2554
+    },
+    {
+      "logical_source": "DUDE evaluator abl1",
+      "original_sha256": "dd2a0bda6fc173076f77b4785ea5f93db9134ecfc7d9e970178067bf34d12a0d",
+      "original_bytes": 7749,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report ace",
+      "original_sha256": "2833c81fd2251efaeec07b8baeed6a0fa05a93688806772f94728050fac6a3c9",
+      "original_bytes": 2550
+    },
+    {
+      "logical_source": "DUDE evaluator ace",
+      "original_sha256": "462c1541e6e568f254dee638a04554fc28c5bbcc388e6f6e633a76af3f0e731a",
+      "original_bytes": 9313,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report aces",
+      "original_sha256": "50f6a2662f006526bd4bb7343666521bd2b725f155421ecd742c3b073a105112",
+      "original_bytes": 2554
+    },
+    {
+      "logical_source": "DUDE evaluator aces",
+      "original_sha256": "19dd0414faecf7cc544d24b8cc93446083f019f5ce440a2354ab7c9d916b8393",
+      "original_bytes": 15355,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report ada",
+      "original_sha256": "40105a450273a810b687f129c9db78836c7e5640980c8042b1ad7ded459ff070",
+      "original_bytes": 2543
+    },
+    {
+      "logical_source": "DUDE evaluator ada",
+      "original_sha256": "ce75083fe3922ee6edcad17bb1a687b2e07dad4afb9b8d9a57bb449af253d32c",
+      "original_bytes": 4023,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report ada17",
+      "original_sha256": "e3deb30cbf6a0132b91a601da90b8b489eeba29c83fed1e028963acf66ca63c0",
+      "original_bytes": 2553
+    },
+    {
+      "logical_source": "DUDE evaluator ada17",
+      "original_sha256": "64df6e63d7262a3386a7846a54f8022fc1f7a3ab14f5534887dbb04c4b1a3764",
+      "original_bytes": 19556,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report adrb1",
+      "original_sha256": "a9c38eaa885d429011b3a3d4db28089a7221494afc0f5e875e0c81f9d93e6389",
+      "original_bytes": 2553
+    },
+    {
+      "logical_source": "DUDE evaluator adrb1",
+      "original_sha256": "06bcb255a420683f14648ee8c96ab99498e0d0e0a9d1c39297bc3e5fbdf322dd",
+      "original_bytes": 9979,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report adrb2",
+      "original_sha256": "8c6c2cee3e189f4794447c18c64df1612f346122ae82975dc3fcde82c5f19b45",
+      "original_bytes": 2553
+    },
+    {
+      "logical_source": "DUDE evaluator adrb2",
+      "original_sha256": "a255e1e4a6a54b8acd1db737d5d880a54e7a3c2be128de71717f80fa5cd186e8",
+      "original_bytes": 9740,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report akt1",
+      "original_sha256": "ccfb852a5eb30835b77125a26288378be2e57ef41429fc29a500b3a23a93850b",
+      "original_bytes": 2550
+    },
+    {
+      "logical_source": "DUDE evaluator akt1",
+      "original_sha256": "46b8e38e9a7ff1400ea70b86403c327212542ec62ea704997e76d848272cf85a",
+      "original_bytes": 10549,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report akt2",
+      "original_sha256": "00d8f1b736bcbf9e1980a9c7db89bb396a3f1ab70b41da6bb80da0e33d435731",
+      "original_bytes": 2548
+    },
+    {
+      "logical_source": "DUDE evaluator akt2",
+      "original_sha256": "3a7012e5a6fa4f9afa5d45fe225072668782d603b147a6761fb1c0cf781c7f2f",
+      "original_bytes": 5559,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report aldr",
+      "original_sha256": "f312ef5f11035d5273afc6b452784a04344d59b5d18b9f8fb47d022f28aef74f",
+      "original_bytes": 2546
+    },
+    {
+      "logical_source": "DUDE evaluator aldr",
+      "original_sha256": "11d09426b3b8d59c2bde4cc8ace873a93d58b6a20ddb9f840298de18f4723211",
+      "original_bytes": 5773,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report ampc",
+      "original_sha256": "10d03c79bf8b9d8b1c2529e685dfb667d10a3a41a7d4e17e18f77d13ff0780da",
+      "original_bytes": 2550
+    },
+    {
+      "logical_source": "DUDE evaluator ampc",
+      "original_sha256": "aa98da8a57c9555ba9fb7633b367e10c50ece0a54ab20d4899ec3d430e2bf661",
+      "original_bytes": 2949,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report andr",
+      "original_sha256": "fe174e9f55ff81c0060b8af2706755abbb834b5e29815f84ba0d6073ae99fbd1",
+      "original_bytes": 2553
+    },
+    {
+      "logical_source": "DUDE evaluator andr",
+      "original_sha256": "3e0cf22c01087601af8df6fe0316aaaf7d6f70f84f152c1366881c84e56b027b",
+      "original_bytes": 8055,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report aofb",
+      "original_sha256": "8182dec868404cd955ce1d18ffdfcde5d10d9c37621f5a1ee4909a17af1b1df2",
+      "original_bytes": 2549
+    },
+    {
+      "logical_source": "DUDE evaluator aofb",
+      "original_sha256": "b9a8974f1223fe8e024bcb48b32a4d7353dae9d3c4e8ec911472b363f92c95bb",
+      "original_bytes": 4598,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report bace1",
+      "original_sha256": "37a014a927b89776b60348a1d4fae306315d3d54cacc4fc14c57bcd344164977",
+      "original_bytes": 2553
+    },
+    {
+      "logical_source": "DUDE evaluator bace1",
+      "original_sha256": "48bb7ca63bf5ec2c8670455b4d42e68925d59ac8c91f3ca46bb1b9e4d56dd8c7",
+      "original_bytes": 12478,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report braf",
+      "original_sha256": "a0fe8a60ffbe238666f2b35a0903601b395209beb81e68d2282d2c00b13e49b3",
+      "original_bytes": 2553
+    },
+    {
+      "logical_source": "DUDE evaluator braf",
+      "original_sha256": "f7845d3ed404a36e4982d75a0c1012e863415c18f77c216db7bb72e8ebd92626",
+      "original_bytes": 7180,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report cah2",
+      "original_sha256": "38eab75dfd885371e069d40b3a8b6c8a9878c72d0afc212e1ae48d9691ba3deb",
+      "original_bytes": 2551
+    },
+    {
+      "logical_source": "DUDE evaluator cah2",
+      "original_sha256": "90d75b68e25fc853fe2c77ed7c6a5919b196b861d00c37e0a0be19086b2f78fa",
+      "original_bytes": 15729,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report casp3",
+      "original_sha256": "850aa19588cdb2d055397b041a91c65b3bdd76d865b287168a4ce08e32b351f5",
+      "original_bytes": 2556
+    },
+    {
+      "logical_source": "DUDE evaluator casp3",
+      "original_sha256": "3a1ad756bb2859c5fce132918757da004e11f3f90123555bdbffa4bce9c2bd4d",
+      "original_bytes": 7757,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report cdk2",
+      "original_sha256": "18814cf8e10c8bb6df823e8a210b0a5c4d971b996d6eeae38fdbd7700c5c5dfc",
+      "original_bytes": 2552
+    },
+    {
+      "logical_source": "DUDE evaluator cdk2",
+      "original_sha256": "ef12fb768b06d6e75127c0e507725bd8d828b960d439a1dc69db6d166288e0c5",
+      "original_bytes": 13898,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report comt",
+      "original_sha256": "cbcb3340afd4c6e3b3fdeb799b09f89bc0345dcf7cbe2b50992883cd2ede3fb4",
+      "original_bytes": 2546
+    },
+    {
+      "logical_source": "DUDE evaluator comt",
+      "original_sha256": "608fc69d7f82ac6b61063e9f90981b1297ad08dd7c90ea02e149e7bafb90e0e5",
+      "original_bytes": 3401,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report cp2c9",
+      "original_sha256": "22849b936d089a5b59c65541a7701e5a840f0e52f27b2df45d783883dcdeb108",
+      "original_bytes": 2551
+    },
+    {
+      "logical_source": "DUDE evaluator cp2c9",
+      "original_sha256": "32bf7ae40ffaf67285b13218e0fd0d664f998e7bde911ff8c88f3d73111a8836",
+      "original_bytes": 5720,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report cp3a4",
+      "original_sha256": "ef8467f93e9ad31fa7659b3b1219a2524042e8bcfd3ee70cc10ae7871a32a5a0",
+      "original_bytes": 2555
+    },
+    {
+      "logical_source": "DUDE evaluator cp3a4",
+      "original_sha256": "8debd7f4487b2c5bbde6c7ce15c27728f3b883766e4803241ba536c14dbc497d",
+      "original_bytes": 8546,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report csf1r",
+      "original_sha256": "d495441f1fd92919bb8a9cca8bd9a0f9524eb859772f9bdcab00646b4fe6c732",
+      "original_bytes": 2554
+    },
+    {
+      "logical_source": "DUDE evaluator csf1r",
+      "original_sha256": "aef778682a478847e89cbef2a1d0a1a5ac543305273ec0484f91ef3f02c288ed",
+      "original_bytes": 7584,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report cxcr4",
+      "original_sha256": "fe9140fd941e6c5908040c8194bcf99efaef8f0a78096d95e9cca2c74ca8af13",
+      "original_bytes": 2551
+    },
+    {
+      "logical_source": "DUDE evaluator cxcr4",
+      "original_sha256": "3ce7ab6a897d0f8ba95b7df3b3609b6e04e7b2c33710d6427f1c294c823c5b24",
+      "original_bytes": 3349,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report def",
+      "original_sha256": "908a717538d5e04ab5090255c0768dcb1014c8256262890de2b4bc8a8ce7cb25",
+      "original_bytes": 2547
+    },
+    {
+      "logical_source": "DUDE evaluator def",
+      "original_sha256": "62ff73eb47e600a8f3f389cecb7b4782515733097df2f92b764cb928700b47cc",
+      "original_bytes": 4403,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report dhi1",
+      "original_sha256": "be5d885d743501d74339f4a33634c9703c4d5d525ad8b4b105fe8f9f0d0d5971",
+      "original_bytes": 2553
+    },
+    {
+      "logical_source": "DUDE evaluator dhi1",
+      "original_sha256": "b321aec236f205d78e38f11fea3d01b788d891c62c9f3542708fbf610b19151f",
+      "original_bytes": 10038,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report dpp4",
+      "original_sha256": "e8fba4341bda51f206f91fd053769ae14a8f1fbe202c1b37b5a49cc82a9719cc",
+      "original_bytes": 2553
+    },
+    {
+      "logical_source": "DUDE evaluator dpp4",
+      "original_sha256": "1788f7c7c4d512617570397ee0688f4de2ae5514d335303a89f1c3da746a7cb2",
+      "original_bytes": 18855,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report drd3",
+      "original_sha256": "8f4f96a8b7720a4ed3d90644eeef7845e0b02782cfdfdbd5045f08602b8f6a96",
+      "original_bytes": 2551
+    },
+    {
+      "logical_source": "DUDE evaluator drd3",
+      "original_sha256": "384c166b955d7f42e420eaca96a0fed67bd37cc2a744e535891a601da7405957",
+      "original_bytes": 16898,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report dyr",
+      "original_sha256": "169e914f20a1eace958f83514217006e30ef96f74ce0680fe12a2319ce317974",
+      "original_bytes": 2548
+    },
+    {
+      "logical_source": "DUDE evaluator dyr",
+      "original_sha256": "67a20d7582a5275642527af540e130abeae84d795da7a9141ccb92c79d56056d",
+      "original_bytes": 9166,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report egfr",
+      "original_sha256": "0ffa35ac4b72647ad185397bb4b82b839241df09537ca43e924d8086084cebc1",
+      "original_bytes": 2552
+    },
+    {
+      "logical_source": "DUDE evaluator egfr",
+      "original_sha256": "904b47619a44775d0aba1827d3ff0d5d2d939b188e83f4a6d91d229e7c730d98",
+      "original_bytes": 19131,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report esr1",
+      "original_sha256": "815ce97451398fab93180a145242aa2e0fd00f0b9e83816c1fbe9aa84407bd67",
+      "original_bytes": 2551
+    },
+    {
+      "logical_source": "DUDE evaluator esr1",
+      "original_sha256": "3de9a22b16156dc4b1e39a40e85132aa6a5417c59ed5643feac335154247962a",
+      "original_bytes": 11782,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report esr2",
+      "original_sha256": "d1810b2ded2ec81eaaba22c6fb289d418f7091072d183516dd974071da2971fc",
+      "original_bytes": 2552
+    },
+    {
+      "logical_source": "DUDE evaluator esr2",
+      "original_sha256": "7f983e54330b8606d2a59fb46de6cd501402e2b6f5fa5582b8e36184b1fe9c62",
+      "original_bytes": 11364,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report fa10",
+      "original_sha256": "b2224857990beda2a9b14b440a36c3f38464b4af024988ee14d51b469cdce9d5",
+      "original_bytes": 2552
+    },
+    {
+      "logical_source": "DUDE evaluator fa10",
+      "original_sha256": "ad3708b99a6dbec69278254befd8a630e883e7d3040ef49893d5241d0c191bff",
+      "original_bytes": 17637,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report fa7",
+      "original_sha256": "00531088fb1c7e1d563bc40d8705d02fbe36ab6f726b7267c21ca261f714107c",
+      "original_bytes": 2544
+    },
+    {
+      "logical_source": "DUDE evaluator fa7",
+      "original_sha256": "608c25dce70d75b7e1974de46357c033cb52e4c6e6cc2f31a044fbbd066a65a2",
+      "original_bytes": 4994,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report fabp4",
+      "original_sha256": "d27c562b61645d97f38b7603597472de611c9cf866dde8e37e0e123791255f4e",
+      "original_bytes": 2549
+    },
+    {
+      "logical_source": "DUDE evaluator fabp4",
+      "original_sha256": "e7325258c654490be2612f34427c2f2f5e03d2cd43bb4727332b3d681d18bdeb",
+      "original_bytes": 3115,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report fak1",
+      "original_sha256": "3518e7660602088c1821b8f9a1a9204749a4dab411424b93224a45abf0ec1ed8",
+      "original_bytes": 2547
+    },
+    {
+      "logical_source": "DUDE evaluator fak1",
+      "original_sha256": "1484dd14d313e5fbe6e92ef16ddf22541e40fca1f93dd61a12a164cd79be98b0",
+      "original_bytes": 4249,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report fgfr1",
+      "original_sha256": "bf8f7d4ef53f91bac14bc5e8cd6f94e8506416620645d629e4a74d859eef38ee",
+      "original_bytes": 2549
+    },
+    {
+      "logical_source": "DUDE evaluator fgfr1",
+      "original_sha256": "87c514697cec5fcfaa8a23cf4790b5c56ae601f1e32ef8a63be3ed4294786a18",
+      "original_bytes": 6408,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report fkb1a",
+      "original_sha256": "35392fef3fa7ca3861fda4a44052ae2f5927ccde9276ec437263cccf9ff6dd2d",
+      "original_bytes": 2547
+    },
+    {
+      "logical_source": "DUDE evaluator fkb1a",
+      "original_sha256": "1580f5048eb37648ed6f87d9ce3d80c0714fa8e1a214e16cfb2221333a7085f2",
+      "original_bytes": 4571,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report fnta",
+      "original_sha256": "2cac9c7eb3913673f9e563c6c8683a084cee60a17f8431358259f5a2de407fb9",
+      "original_bytes": 2554
+    },
+    {
+      "logical_source": "DUDE evaluator fnta",
+      "original_sha256": "ff798440cbbdcf63168e5955a7d4ee3f473b2676be25fe50070b45ed60a01781",
+      "original_bytes": 23344,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report fpps",
+      "original_sha256": "cb85666d4228225a384fed037995ecb5242acc958bf58254a703caa3e0a84b24",
+      "original_bytes": 2545
+    },
+    {
+      "logical_source": "DUDE evaluator fpps",
+      "original_sha256": "c5cecd5aad1d41e7a4d3ee8d11332e8391f3fbac626aeffe24019ac9978c4231",
+      "original_bytes": 5534,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report gcr",
+      "original_sha256": "9b10bbb23c916ea1e25407cbb0b8486ee5bd4c3f1eb415103b954ba691fa88d2",
+      "original_bytes": 2549
+    },
+    {
+      "logical_source": "DUDE evaluator gcr",
+      "original_sha256": "d09ccf9a76439f04cfaca920e02c959fb443abd492724333e835b88e5c1a0373",
+      "original_bytes": 8658,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report glcm",
+      "original_sha256": "8d967ec5570f6099ba4f61b1d8b36273860acc47777092b663aa0a76bce31cf1",
+      "original_bytes": 2546
+    },
+    {
+      "logical_source": "DUDE evaluator glcm",
+      "original_sha256": "b8653acdbd9e1f5c4e915f146eb772d452a290d6c0540d213dc1104dda8b84eb",
+      "original_bytes": 3408,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report gria2",
+      "original_sha256": "12ada10fe5209bbc11ba8bc211766f8dd70b072658e0bfa436704df6d3d9fc4d",
+      "original_bytes": 2556
+    },
+    {
+      "logical_source": "DUDE evaluator gria2",
+      "original_sha256": "37f66da25bf4e563312d881fe02c0361c6b8e1dbc1daa3857bb98912a27e3a62",
+      "original_bytes": 7016,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report grik1",
+      "original_sha256": "1215f6bac4bbb793653bc17cf220079828376f2954593a181cfd58e4f6ffa53d",
+      "original_bytes": 2550
+    },
+    {
+      "logical_source": "DUDE evaluator grik1",
+      "original_sha256": "846344959dfa920b0ea23e45fd98ce3aad3e56e32e455a664a3b1c6411740b7e",
+      "original_bytes": 4606,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report hdac2",
+      "original_sha256": "579ee6d6ee28e284685b54adb16d5992a85f91c08402001ec725fb0beb1e44f2",
+      "original_bytes": 2551
+    },
+    {
+      "logical_source": "DUDE evaluator hdac2",
+      "original_sha256": "f8e640c2d222542895b7e8d6ce9db8a3782913a7c6ff41b700951a1ce5373732",
+      "original_bytes": 6548,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report hdac8",
+      "original_sha256": "0e1d518fd6393736eb32fd7b5d40351d1203dd18361ac9cf9bc83f0c0ca00e9b",
+      "original_bytes": 2552
+    },
+    {
+      "logical_source": "DUDE evaluator hdac8",
+      "original_sha256": "406bb7f14b57c4f8747fff6bee6496151ddff7f8e0c4b06c36d78d2e4d017054",
+      "original_bytes": 6420,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report hivint",
+      "original_sha256": "8de4d8af58a921a7748c4766f415ba3bd10be2f358ad6faea6d99f72920e6e88",
+      "original_bytes": 2525
+    },
+    {
+      "logical_source": "DUDE evaluator hivint",
+      "original_sha256": "867bb00521f772747022efa50636cd8bc533a6433b54ee93602d4197158a5e4c",
+      "original_bytes": 4644,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report hivpr",
+      "original_sha256": "0ab35281b8dd2703c686e947986c546313b339f9bea316246aff8f53634389db",
+      "original_bytes": 2555
+    },
+    {
+      "logical_source": "DUDE evaluator hivpr",
+      "original_sha256": "cdcdcc685eec8bc79099d4b593d5f05bcd513994451371c8aa11a7557bcc84b7",
+      "original_bytes": 22703,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report hivrt",
+      "original_sha256": "56cb2782ec82f0288bcf4af016e95884d8adedd922b688520ed28eb16afd02e4",
+      "original_bytes": 2553
+    },
+    {
+      "logical_source": "DUDE evaluator hivrt",
+      "original_sha256": "81a2c9d6f87f87b9c8e81e428f456954943c60699c26ef43ae354a74268c916b",
+      "original_bytes": 9873,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report hmdh",
+      "original_sha256": "51dce5400a35da4907482a4387df311c46654a9bbc57950400d412bcab6a22d2",
+      "original_bytes": 2547
+    },
+    {
+      "logical_source": "DUDE evaluator hmdh",
+      "original_sha256": "c16b479e832ec999a30776aa9f0877480439a3b0810fd852f7a176c1ede65254",
+      "original_bytes": 6717,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report hs90a",
+      "original_sha256": "c9af72745ab8628aa9e7a1d1012051bf56cdcd63e3c5c88842df88adc82fa50d",
+      "original_bytes": 2548
+    },
+    {
+      "logical_source": "DUDE evaluator hs90a",
+      "original_sha256": "88a1f8533c6913553fc5cd3400ae4c33d1eefaff4d70b0f477c70f67ef16dce4",
+      "original_bytes": 3944,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report hxk4",
+      "original_sha256": "466895e9fc6b809a41f134dc2ab903ea1875ea396a76bdf6ebc51c79e3bb8ee5",
+      "original_bytes": 2548
+    },
+    {
+      "logical_source": "DUDE evaluator hxk4",
+      "original_sha256": "33d8f5ce73c1db817edc21569f2c6011f3bd3d05f33d46c613fa4c4a90120106",
+      "original_bytes": 3954,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report igf1r",
+      "original_sha256": "28b8f8d74a2b296704e4449b41f44d69f8aa9a295e499d2af63b4ef4249efecd",
+      "original_bytes": 2551
+    },
+    {
+      "logical_source": "DUDE evaluator igf1r",
+      "original_sha256": "aa6a9a22d8e1c0423fad0bb70c13d62e6fed24d9681707a2429df458ee4901e8",
+      "original_bytes": 7139,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report inha",
+      "original_sha256": "ddae27a805950d0fb87ba5ec2c411c45c6d947e71753d050dc5808b6abc9d7d2",
+      "original_bytes": 2552
+    },
+    {
+      "logical_source": "DUDE evaluator inha",
+      "original_sha256": "d0dd49d506df59aaea1fb39c144164085a2ca7c6652128b47ef58039df4d302c",
+      "original_bytes": 2884,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report ital",
+      "original_sha256": "3514cacc52db45ed7da7a0c6a2f9555218a86cecaf16ca1d156f21be77ccf3de",
+      "original_bytes": 2550
+    },
+    {
+      "logical_source": "DUDE evaluator ital",
+      "original_sha256": "339dd557d9e7f12869b0c39ca1f6be699bfd1714adce9e6ea568fe408cf1129f",
+      "original_bytes": 7040,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report jak2",
+      "original_sha256": "83f63c94560ee2206febcb895b8556b56fe076752169cbbc54eee7def5f9a61f",
+      "original_bytes": 2546
+    },
+    {
+      "logical_source": "DUDE evaluator jak2",
+      "original_sha256": "c91c52bbc5eb69a3d6d5be34d107810836b0cf833b3dfb1bbe6a49da25692289",
+      "original_bytes": 4818,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report kif11",
+      "original_sha256": "b3c66f3ee64f035343c89f0b4bf4cbf9154f4ded48e42d60a3edac77f9c428ea",
+      "original_bytes": 2549
+    },
+    {
+      "logical_source": "DUDE evaluator kif11",
+      "original_sha256": "b2cebadd45712e516d452a058953eacb5bd9a42e278a2b21ebc17f1e059725bc",
+      "original_bytes": 4844,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report kit",
+      "original_sha256": "a52594f250e3c42e09df610deada29c0557a284286f89b7272184017acbe65ab",
+      "original_bytes": 2550
+    },
+    {
+      "logical_source": "DUDE evaluator kit",
+      "original_sha256": "0c610fcfa67d5e04ee9b107fe91a5e92739d30f0e8a5235052cbadbd6795bc98",
+      "original_bytes": 7333,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report kith",
+      "original_sha256": "a5820a0002cbbd5fced45f5c3747f963132f8e2eecc95a78908b2dbc2fb34f54",
+      "original_bytes": 2520
+    },
+    {
+      "logical_source": "DUDE evaluator kith",
+      "original_sha256": "f1ee547654fe23320f1b58e1969c896b7d01099cd6a10c575bce23e09cc5aafa",
+      "original_bytes": 2986,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report kpcb",
+      "original_sha256": "beea33b449a5e96d528bdb7ca696ec40cc77fbf895682ed8e83522306b7d8634",
+      "original_bytes": 2550
+    },
+    {
+      "logical_source": "DUDE evaluator kpcb",
+      "original_sha256": "0de0aa1f728fc75fdc2a3eb59cefa151a392fea239b5d61347878c8ece9d62c8",
+      "original_bytes": 6584,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report lck",
+      "original_sha256": "5bce5ec5aceb24d874cd323ba8099f868d9b3faf160501b407ab32dd8f2e921e",
+      "original_bytes": 2549
+    },
+    {
+      "logical_source": "DUDE evaluator lck",
+      "original_sha256": "cd55a177852f8a1264a1a4faab5af41839d8b3c628f2f871e0ce31bb9a298bee",
+      "original_bytes": 16461,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report lkha4",
+      "original_sha256": "8970acc6bac2b85b475874d852f2b804135814ae41ce9a980ba6b528fd451bc0",
+      "original_bytes": 2550
+    },
+    {
+      "logical_source": "DUDE evaluator lkha4",
+      "original_sha256": "4b65cfd7b29b1c01742d721e48989d72d6fd1960ae12284e33825599189a6490",
+      "original_bytes": 6011,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report mapk2",
+      "original_sha256": "1f3c6cfa5bb852452daabe4bbdf587ab16a2fa34b7ca57df018a5b9fa025319c",
+      "original_bytes": 2549
+    },
+    {
+      "logical_source": "DUDE evaluator mapk2",
+      "original_sha256": "159f6b652572dd47d7d583a3a14fa935b5d9d0b3da711133c7d73828b46b8473",
+      "original_bytes": 4413,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report mcr",
+      "original_sha256": "b5027de245584a84b2c114d6991934c98c6553eea2cc9c1577c07a3f805407f0",
+      "original_bytes": 2543
+    },
+    {
+      "logical_source": "DUDE evaluator mcr",
+      "original_sha256": "09d0a59579d0d7bbbee30584b47a24152b7c6c31d3382e684c5e43f7f3b9a008",
+      "original_bytes": 4160,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report met",
+      "original_sha256": "72b39b95ff115dd2d13bc647ca1300677177544673fb720aeca63d3ec7e8247b",
+      "original_bytes": 2551
+    },
+    {
+      "logical_source": "DUDE evaluator met",
+      "original_sha256": "792433d04d7b2ce8388edd95c58323237791f319c5b0e6d4641eed9b095cb5e7",
+      "original_bytes": 8213,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report mk01",
+      "original_sha256": "cca3fb4373d91d80c220424423780f859b9b3741b8671d6d7017bca2acfc20a9",
+      "original_bytes": 2546
+    },
+    {
+      "logical_source": "DUDE evaluator mk01",
+      "original_sha256": "d7ccf331f4a0af8e8ac06a8b43781e38dcf67a50cb082f2e7411ce2bd73d9c1f",
+      "original_bytes": 3867,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report mk10",
+      "original_sha256": "8c8c7dbe015e827e17fdb14adcde24191a11a6b2503f3a4d8105804f8a1d9744",
+      "original_bytes": 2547
+    },
+    {
+      "logical_source": "DUDE evaluator mk10",
+      "original_sha256": "6a15e8c8778150570a870d4e4598d7741e936e75f0edf5be20ffc042621edb8f",
+      "original_bytes": 4821,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report mk14",
+      "original_sha256": "75a767751bba51e843aa1c7c298cb5d1bc7ccf84c2ce21e171d6bb7cc0ceb3ed",
+      "original_bytes": 2550
+    },
+    {
+      "logical_source": "DUDE evaluator mk14",
+      "original_sha256": "62f5ecbdac5366931dacc4ce02e82d6164f0d46347a77729b69d3ed3f971676c",
+      "original_bytes": 19391,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report mmp13",
+      "original_sha256": "0f615ee70dfa5e3f901f0ac44cefb8b92e921dadcf56323bedc86c282876298d",
+      "original_bytes": 2554
+    },
+    {
+      "logical_source": "DUDE evaluator mmp13",
+      "original_sha256": "015ebef269e1985cdd3b9a2b22205b46b243fc0332aaba0e1fa43daf8b6f3001",
+      "original_bytes": 20878,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report mp2k1",
+      "original_sha256": "1b10710fe237bf2ba293157e7caebe0cedc44a73e8b746c67d32109ce8caeffc",
+      "original_bytes": 2548
+    },
+    {
+      "logical_source": "DUDE evaluator mp2k1",
+      "original_sha256": "94f06cf813c7a2c02fcf7f4854702de5bc940a6a4055e56230cd52e7b4a5aa3a",
+      "original_bytes": 6176,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report nos1",
+      "original_sha256": "be6a314fe66abbc41bbc329f7222184b98ca5d36eef61512bf38719a12dc60a2",
+      "original_bytes": 2521
+    },
+    {
+      "logical_source": "DUDE evaluator nos1",
+      "original_sha256": "6aac426f539739d02fa716b30426564c58a75d55b69c3152107a3379ab62a27c",
+      "original_bytes": 5129,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report nram",
+      "original_sha256": "0fab9ada58cf581e54c8ebdd850b64843e575c2327c5feb1a8853964b9a3fa4f",
+      "original_bytes": 2546
+    },
+    {
+      "logical_source": "DUDE evaluator nram",
+      "original_sha256": "70e1da4920a26ff6fda1a6ec72820840aaa418ca5e1d6206b08c5c103ed2a793",
+      "original_bytes": 4476,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report pa2ga",
+      "original_sha256": "4e5b6cb8af709166a23a9d64c099be0505468cda56df8839d28b1c19bdc17f54",
+      "original_bytes": 2547
+    },
+    {
+      "logical_source": "DUDE evaluator pa2ga",
+      "original_sha256": "abf01be3c7815770aa739fa72309fcb7b1c77ab1d4c87a8c331fd767855b554d",
+      "original_bytes": 4181,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report parp1",
+      "original_sha256": "4c0dcc0e35cb216c17d1d50b4f8937ce2f03d7f44fc3ed6645a06b1616e4d296",
+      "original_bytes": 2556
+    },
+    {
+      "logical_source": "DUDE evaluator parp1",
+      "original_sha256": "b058a829168711e69bdeb90f7821e86daa8eb832005c46ce14eab1bf4f95852a",
+      "original_bytes": 14521,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report pde5a",
+      "original_sha256": "0f1126458e69ae0db207027f74b26dcc9740e93ace906b97848027546d1db915",
+      "original_bytes": 2553
+    },
+    {
+      "logical_source": "DUDE evaluator pde5a",
+      "original_sha256": "579e17cb88141c44b606fd13cd17515e9f1a72a2af43fbeede12b461a95c5505",
+      "original_bytes": 15411,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report pgh1",
+      "original_sha256": "05690901e8a822175b9983a9e752c24f488d5cfc97db8361a9e8ef2e169de2a4",
+      "original_bytes": 2550
+    },
+    {
+      "logical_source": "DUDE evaluator pgh1",
+      "original_sha256": "71bbae7a6f19850f5e637b4fbd8059b8f3ce8537b8905a7ba021f6a14d690618",
+      "original_bytes": 6405,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report pgh2",
+      "original_sha256": "b67327af565d59c04dc173afbe8bfc1b9fadf4e5ebc6cdba981072b2936bad19",
+      "original_bytes": 2553
+    },
+    {
+      "logical_source": "DUDE evaluator pgh2",
+      "original_sha256": "f38d8f6dec965321133e00cfdf8685d13c93670ae0b55ec053838698ef4af8d6",
+      "original_bytes": 11702,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report plk1",
+      "original_sha256": "681a3dc797d11b1db8d53b9c10851ad5dd008086151c712efcfdcf97394c18dc",
+      "original_bytes": 2548
+    },
+    {
+      "logical_source": "DUDE evaluator plk1",
+      "original_sha256": "7792c62ed73a5ccdac7e50194510992ef1a13702b7353fee0eb6f5f8791a0a74",
+      "original_bytes": 5379,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report pnph",
+      "original_sha256": "2ee46a0ab45d86af3b43997d303b2bb65b3acfcfd14a9b97a95b660e52d67431",
+      "original_bytes": 2546
+    },
+    {
+      "logical_source": "DUDE evaluator pnph",
+      "original_sha256": "288866c5d7ad55e821faa39a43ee40669343fb7d141dd507521659e5395f1099",
+      "original_bytes": 4350,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report ppara",
+      "original_sha256": "18da6f21b5a9bfafdc944836705d17e4e11741eafc68e23e843392ebcdbc691a",
+      "original_bytes": 2557
+    },
+    {
+      "logical_source": "DUDE evaluator ppara",
+      "original_sha256": "721fbea4a1881600e8a84c9a77b1d3800ffed57315e0b2ab883d216c74b0eb0a",
+      "original_bytes": 12761,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report ppard",
+      "original_sha256": "8458a506054f2da8a210f16f498d86bf4fe17fa9aab4e12c46a59807d4880d56",
+      "original_bytes": 2536
+    },
+    {
+      "logical_source": "DUDE evaluator ppard",
+      "original_sha256": "244b8d65e6af1078a6bd1c333d31b0e5f1b78e6ac5fcb8fc7ab8c48393d12f96",
+      "original_bytes": 9010,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report pparg",
+      "original_sha256": "97d9c4a18ea90b56be009ebda34782e5e24f2814fe1aab5967de7eaf21ba270d",
+      "original_bytes": 2553
+    },
+    {
+      "logical_source": "DUDE evaluator pparg",
+      "original_sha256": "8b230bc67d66b8e1b22bc04cc03ffd54e268ccc552be08dc6612870b822d6123",
+      "original_bytes": 15580,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report prgr",
+      "original_sha256": "c0578eac3ee7f76c1e1d26ca382d523a5f252654f7a54be8fdd9f949d3603d94",
+      "original_bytes": 2550
+    },
+    {
+      "logical_source": "DUDE evaluator prgr",
+      "original_sha256": "e96c3ff33803e9aa3cd339484af1815871c4711f57b5292b85b2bdb1f0212271",
+      "original_bytes": 8600,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report ptn1",
+      "original_sha256": "0fb0aefd187735babf1da428e637102bdbf3546ab2027507e7500a8b29b33684",
+      "original_bytes": 2550
+    },
+    {
+      "logical_source": "DUDE evaluator ptn1",
+      "original_sha256": "ddbd1ca0d46aa3f80206f0d64b3a3dca2f912725d402017c7e56e56bacaaaa41",
+      "original_bytes": 6003,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report pur2",
+      "original_sha256": "b884d8c5e8733a06a9d6571cbfcc161730c4aa15b5f9a055a75f97bd6eb91b94",
+      "original_bytes": 2520
+    },
+    {
+      "logical_source": "DUDE evaluator pur2",
+      "original_sha256": "c7f7395f64a2247e31f0c2e9884b2de928e5fa97a782055c8a65f69dbf06c951",
+      "original_bytes": 2987,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report pygm",
+      "original_sha256": "927c67ed23648ebdca1bba3c7826eec2441936fe8dca397544d76d453bb3d6d5",
+      "original_bytes": 2547
+    },
+    {
+      "logical_source": "DUDE evaluator pygm",
+      "original_sha256": "c7be17fdef57ffea25de42784e15181336f02f8d997922a251ac3a9976c03b9f",
+      "original_bytes": 3553,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report pyrd",
+      "original_sha256": "1d96dd9e507234f942950861a97bb5c98608eef089c880982140da9f2626f451",
+      "original_bytes": 2545
+    },
+    {
+      "logical_source": "DUDE evaluator pyrd",
+      "original_sha256": "2c26d777decf643cd5fb71a6e062fb040226dcfac0518b93073e3377ea20df1a",
+      "original_bytes": 4594,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report reni",
+      "original_sha256": "dfa4dd11b9fee808a6571c60600db1f57e0231a6044a86a81c498531b40964b8",
+      "original_bytes": 2546
+    },
+    {
+      "logical_source": "DUDE evaluator reni",
+      "original_sha256": "126361aebc0e7ce730083b0956d7fc7bcacf7a3c4cc0400b735e6ffeea358fff",
+      "original_bytes": 6061,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report rock1",
+      "original_sha256": "9f95e2fe331e99dc30f55e1fddc327860ba4ab600fe377407f31f1417c861abc",
+      "original_bytes": 2496
+    },
+    {
+      "logical_source": "DUDE evaluator rock1",
+      "original_sha256": "0d41e1164e8bdc6c83e5e733cb406af5de860d1ed6bc3e28a49cb0a477fb00cb",
+      "original_bytes": 4391,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report rxra",
+      "original_sha256": "ee0d4bbd08f96599563c0994a26ee51f3b931119360d95aa0033ec8a91aa2fc3",
+      "original_bytes": 2547
+    },
+    {
+      "logical_source": "DUDE evaluator rxra",
+      "original_sha256": "64804ac0297b4f5d979a8cf98295208fc8dd8a00b43172930c445ad7556316e6",
+      "original_bytes": 5054,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report sahh",
+      "original_sha256": "ced9786b9c2ce05f0b860cdd2e9f19efe733f1495c26a1d7027dcec85f5ba0ef",
+      "original_bytes": 2549
+    },
+    {
+      "logical_source": "DUDE evaluator sahh",
+      "original_sha256": "92214ec2e2e303453c219689da3ad5f02969632b2a08dcd57a55fe32d19e0396",
+      "original_bytes": 3184,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report src",
+      "original_sha256": "0b9ad7d73fffa1342fdc5ac430f794cc87e2a85e70fb8f84720f909efd7a1852",
+      "original_bytes": 2551
+    },
+    {
+      "logical_source": "DUDE evaluator src",
+      "original_sha256": "2a32079b7c817cec181ac20af52e79ebda3b4efd59a7d4ea1cfb9c14cf9eccea",
+      "original_bytes": 20737,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report tgfr1",
+      "original_sha256": "c6d6cdb4723534026d47ba1299989e83de367013e8c26eab41b06c644003b921",
+      "original_bytes": 2546
+    },
+    {
+      "logical_source": "DUDE evaluator tgfr1",
+      "original_sha256": "d9788249badace54a82b13d11b0b0f737822ec4577b1b87a9d7aaf3e6e5ae98b",
+      "original_bytes": 5521,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report thb",
+      "original_sha256": "32666d6f116ec9d5d904b56376b6c81b4f4b2be73999083edaf4f7706a8cb4a1",
+      "original_bytes": 2545
+    },
+    {
+      "logical_source": "DUDE evaluator thb",
+      "original_sha256": "121a5ae90e3c750d2eb27aa37f36f7a501451e10c035ec3cc591cd2933fde6fb",
+      "original_bytes": 5449,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report thrb",
+      "original_sha256": "595eef61686123eeebd3a190b7fb5b58e1bdcac2f8ac407ed056b51e768bc3a5",
+      "original_bytes": 2554
+    },
+    {
+      "logical_source": "DUDE evaluator thrb",
+      "original_sha256": "741273b776df0368a0e321c4e379b59abe66d3d456a66a86d01d9c1f9d9d2047",
+      "original_bytes": 15679,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report try1",
+      "original_sha256": "2ad5ae27f50977656e4e8c471da45dee4526c9b1e232c5317c99dba9a34dc62c",
+      "original_bytes": 2551
+    },
+    {
+      "logical_source": "DUDE evaluator try1",
+      "original_sha256": "f9da424215d8aa1e06e3735d6773c7491774bbdf4e3dcfcdb5bd3b74f1bde183",
+      "original_bytes": 15515,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report tryb1",
+      "original_sha256": "9b7df193fcb364774a96da82a42021d384426620138348f3be24a29963261792",
+      "original_bytes": 2546
+    },
+    {
+      "logical_source": "DUDE evaluator tryb1",
+      "original_sha256": "16a4fe495e39ac727c11db430be275433dc7ea6258bb1bedcf61e7628ade32e4",
+      "original_bytes": 6299,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report tysy",
+      "original_sha256": "019ea7ad325311f3d12a68cf67d51031ec6236322421be67acba05e82dbc91e2",
+      "original_bytes": 2550
+    },
+    {
+      "logical_source": "DUDE evaluator tysy",
+      "original_sha256": "eb6d43d22d5dd18f8a7153c5c0269fb56fbfb486ae10148ae3060ddf3fd665e1",
+      "original_bytes": 5067,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report urok",
+      "original_sha256": "009df108be6d7e2fbdff32f5fda26b10a62e1bf4e9c17109d268c91458f9495d",
+      "original_bytes": 2558
+    },
+    {
+      "logical_source": "DUDE evaluator urok",
+      "original_sha256": "7a79a3b31a29fa8b3a49cae3fac17a7f3a00c7480cc6f4adc1d5d656f7858697",
+      "original_bytes": 6020,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report vgfr2",
+      "original_sha256": "caf48bbc13c8cea1f7e318ecdbdb93a41451fc64a597ca4a8fd293f2bf14486c",
+      "original_bytes": 2552
+    },
+    {
+      "logical_source": "DUDE evaluator vgfr2",
+      "original_sha256": "19fe8a016473da9d65349700d9b8ac39943506aed702ebe8f06cb3b09ca2897c",
+      "original_bytes": 14408,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report wee1",
+      "original_sha256": "21d0b7cdd6f95a8a9b5bda0c5090b9d86c9cfbb4ed24c198cf7d4ed4f238ee59",
+      "original_bytes": 2546
+    },
+    {
+      "logical_source": "DUDE evaluator wee1",
+      "original_sha256": "dbf7a31408a73e7f37385bfba3d8b43a1f4af1c4ce11dfd6a06e5eb0ba7fd15a",
+      "original_bytes": 4791,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DUDE report xiap",
+      "original_sha256": "40fb9e1d0bf11f027b23412d253bd2e0a6f7985ff1871766463d235435f08a8b",
+      "original_bytes": 2508
+    },
+    {
+      "logical_source": "DUDE evaluator xiap",
+      "original_sha256": "2cb058009db0db49fb56b22ebe70b9012c21e2c2e36df7ce6d78a0fb6ce54071",
+      "original_bytes": 4101,
+      "retained_metric_lines": 1
+    },
+    {
+      "logical_source": "DEKOIS report 11betahsd1",
+      "original_sha256": "a316f55ac383e55a5b8fa85eef86b65d8102079eb59b419cc3f53eea97a3d980",
+      "original_bytes": 2412
+    },
+    {
+      "logical_source": "DEKOIS report 17betahsd1",
+      "original_sha256": "cf78dc6c78574dd91cdaacff195e824e5514d93872724868687dbcd5c6b3a4a0",
+      "original_bytes": 2353
+    },
+    {
+      "logical_source": "DEKOIS report a2a",
+      "original_sha256": "5dc6d8673cabe292dd6fd9379c6a3b0f691c10c342239c6366b25d9d74a5c63b",
+      "original_bytes": 2290
+    },
+    {
+      "logical_source": "DEKOIS report ace",
+      "original_sha256": "2c160cc7dd64e648aa003d59fc5d75289e6e9fd9db8b866ca8f342d307d1edfa",
+      "original_bytes": 2297
+    },
+    {
+      "logical_source": "DEKOIS report ace2",
+      "original_sha256": "6f01e42ef75b31a7c21210eb1fdd8bb61aa794336aeed1e1669316115154d673",
+      "original_bytes": 2292
+    },
+    {
+      "logical_source": "DEKOIS report ache",
+      "original_sha256": "e977beca3eae67cf6a818a41eb1093700a8d8c53c21c6426e0e789b0990a3c84",
+      "original_bytes": 2337
+    },
+    {
+      "logical_source": "DEKOIS report adam17",
+      "original_sha256": "7477565846f10bdc8417056d0d892511bfd51b2e3c5de1fba45b40fc7b4805de",
+      "original_bytes": 2371
+    },
+    {
+      "logical_source": "DEKOIS report adrb2",
+      "original_sha256": "ecc261d42e59b8a7a75dfc512bd3d094974c22ac3aff5befd0abba489959ebae",
+      "original_bytes": 2317
+    },
+    {
+      "logical_source": "DEKOIS report akt1",
+      "original_sha256": "df43e5bf689e2aed02fa8a4e9b7dbc4e33087552531d47f31e5b928fc6c49cd3",
+      "original_bytes": 2332
+    },
+    {
+      "logical_source": "DEKOIS report alr2",
+      "original_sha256": "e144893994f72dc9140fe77c74095a7e371521571b0ee79e8e1e748ff22bb41c",
+      "original_bytes": 2316
+    },
+    {
+      "logical_source": "DEKOIS report ar",
+      "original_sha256": "2d8e5dcccca847a88a195aa3add94ead07bd0dc735ee333034886dd0c2dce42f",
+      "original_bytes": 2382
+    },
+    {
+      "logical_source": "DEKOIS report aurka",
+      "original_sha256": "ebd51a65fec1389d792957e43ddf24d76fe3a8f853dc2376813e04b3fe5dd63f",
+      "original_bytes": 2296
+    },
+    {
+      "logical_source": "DEKOIS report aurkb",
+      "original_sha256": "92a9431c0794319bedcb6b4bcbb0f3b5525d6a397c63ff880a62b246ea7accda",
+      "original_bytes": 2356
+    },
+    {
+      "logical_source": "DEKOIS report bcl2",
+      "original_sha256": "63a91bfd05027eb6604747b9c05f4d061528ebfc4abbb08c3d860905ee37e85c",
+      "original_bytes": 2292
+    },
+    {
+      "logical_source": "DEKOIS report braf",
+      "original_sha256": "773044b4af79ff6894ea0266b8080eb6748f533f38be30787c156f29a98d2ada",
+      "original_bytes": 2291
+    },
+    {
+      "logical_source": "DEKOIS report catl",
+      "original_sha256": "64e376a5d1fc59be0db2de2583564820fcc313fc35bd9e0229f789e4dd053a39",
+      "original_bytes": 2318
+    },
+    {
+      "logical_source": "DEKOIS report cdk2",
+      "original_sha256": "f4452cd64e2a23f81732b7951ccd5041e6b42702bc52a1adaabb11eb82cdc5a7",
+      "original_bytes": 2746
+    },
+    {
+      "logical_source": "DEKOIS report cox1",
+      "original_sha256": "acef24e92495a924c772eaaf21efabaeecefb5e1dc25f0d7a42ef5630a8ca64b",
+      "original_bytes": 2363
+    },
+    {
+      "logical_source": "DEKOIS report cox2",
+      "original_sha256": "0c153608288f30c992a278cdea8b7392846f1f2a9214c6850c1960291ee616bc",
+      "original_bytes": 2364
+    },
+    {
+      "logical_source": "DEKOIS report ctsk",
+      "original_sha256": "52160d82b1a0ed9302b58e81d97c615fb1ce9886e42b8eba942aecf4f3ab8528",
+      "original_bytes": 2320
+    },
+    {
+      "logical_source": "DEKOIS report cyp2a6",
+      "original_sha256": "65e4566605a18b46a6c136de656fd234cdb7dc48ad9732355a4f3ef7c2c5cee1",
+      "original_bytes": 2377
+    },
+    {
+      "logical_source": "DEKOIS report dhfr",
+      "original_sha256": "3e72b3b763a78586cdc26639401a63ac97c5d7ff475c8d80458127c828f5011c",
+      "original_bytes": 2359
+    },
+    {
+      "logical_source": "DEKOIS report egfr",
+      "original_sha256": "03b846b9b1123c0fd9796e2a57f4c8169ae64618a4f96bd854e917df911065e7",
+      "original_bytes": 2357
+    },
+    {
+      "logical_source": "DEKOIS report ephb4",
+      "original_sha256": "eb91feaf94388608f682b3b7804c348ffe447e221910b712551c539cd3a595bb",
+      "original_bytes": 2348
+    },
+    {
+      "logical_source": "DEKOIS report er-beta",
+      "original_sha256": "ecc414864bf487a185b8a3606a5008cda1bbde26838789046ac446f36269db1e",
+      "original_bytes": 2312
+    },
+    {
+      "logical_source": "DEKOIS report erbb2",
+      "original_sha256": "e614bc49ec9bd51c5e0ed93851468dd0f4fe826d5866610b8a5f04415b0c45c2",
+      "original_bytes": 2367
+    },
+    {
+      "logical_source": "DEKOIS report fgfr1",
+      "original_sha256": "2496fb15932afa744ff343fd7b86f5703f71d79dc88409d9798edb161c630855",
+      "original_bytes": 2296
+    },
+    {
+      "logical_source": "DEKOIS report fkbp1a",
+      "original_sha256": "55a59f1263b66820b9afb59e76b46adbc1fa9a5a86a88b4937b927b1d1af9c4b",
+      "original_bytes": 2296
+    },
+    {
+      "logical_source": "DEKOIS report fxa",
+      "original_sha256": "6cad3fb418a722a7463524b05929463cd1762d2d7c568552f6e8f1b148508733",
+      "original_bytes": 2318
+    },
+    {
+      "logical_source": "DEKOIS report gba",
+      "original_sha256": "0924b982fa3fa7f204903d41b0fadb485faa1111fba3e195dbb91a360c4024be",
+      "original_bytes": 2384
+    },
+    {
+      "logical_source": "DEKOIS report gr",
+      "original_sha256": "c6e703a5c056814605d0383bcd2fee09e4ed5eea16ded1eee27087047775407f",
+      "original_bytes": 2313
+    },
+    {
+      "logical_source": "DEKOIS report gsk3b",
+      "original_sha256": "0c04e5588e48969ede797c2fef88735747800645b9c91523bb0ab5e6a942f7a9",
+      "original_bytes": 2369
+    },
+    {
+      "logical_source": "DEKOIS report hdac2",
+      "original_sha256": "172d955a462decd81d0187ac204cbb90b28bdcd36fd7d918b7da3142282fecf1",
+      "original_bytes": 2293
+    },
+    {
+      "logical_source": "DEKOIS report hdac8",
+      "original_sha256": "0df2e42ad4e18a10f9a5bf2223a558c8ed0348d8fb513e30c1e03fd72e734bf1",
+      "original_bytes": 2293
+    },
+    {
+      "logical_source": "DEKOIS report hiv1pr",
+      "original_sha256": "23f0b31c365cd523d7eae46d39c93c7893598975a507068322264ef2dec35793",
+      "original_bytes": 2296
+    },
+    {
+      "logical_source": "DEKOIS report hiv1rt",
+      "original_sha256": "baf2342ec1c8eda354d3d603ed3a2e29acdb83f40015d5016cd48eefb1b2122e",
+      "original_bytes": 2329
+    },
+    {
+      "logical_source": "DEKOIS report hmgr",
+      "original_sha256": "a37ec9d065808a99b5bad2376c8bdf0207e0e33fda55af9263d9b531b07c879e",
+      "original_bytes": 2292
+    },
+    {
+      "logical_source": "DEKOIS report hsp90",
+      "original_sha256": "36ef7ffe131b8be371af1c8e5c111af1e5a72b217c47f2dd93e23765d1b39a5e",
+      "original_bytes": 2284
+    },
+    {
+      "logical_source": "DEKOIS report igf1r",
+      "original_sha256": "6095f689f501c76ee74a71e9e6c0d46f043b9f1d4fa948af413b5cbc4aaddcd2",
+      "original_bytes": 2322
+    },
+    {
+      "logical_source": "DEKOIS report inha",
+      "original_sha256": "9be2b12cdff7f7dfd9b5cacd2d29607d394a6bcea543e72d7734d8a0cf02861b",
+      "original_bytes": 2317
+    },
+    {
+      "logical_source": "DEKOIS report itk",
+      "original_sha256": "4e2ff98f600293dde2d5eaa93f120f248a2f5c67790764c6401e3e300206fbc4",
+      "original_bytes": 2374
+    },
+    {
+      "logical_source": "DEKOIS report jak3",
+      "original_sha256": "9b228a3a55b62fc3af9145e0b1510923c83fbf0a18fa045e2a631f2c94831c4c",
+      "original_bytes": 2284
+    },
+    {
+      "logical_source": "DEKOIS report jnk1",
+      "original_sha256": "7604a77c580e6339b494ed1a50f22a863f80beec645040dbf07a08c3fa189a40",
+      "original_bytes": 2322
+    },
+    {
+      "logical_source": "DEKOIS report jnk2",
+      "original_sha256": "cfac4c4c97c6495d1e05de3f1d0a9d87161bb82d68fb5398032d9bf3a928ff9f",
+      "original_bytes": 2319
+    },
+    {
+      "logical_source": "DEKOIS report jnk3",
+      "original_sha256": "d624e9181d2c998ea8acc9f9e95972f582de053bb7c53443ff2a2a50c5685aa8",
+      "original_bytes": 2307
+    },
+    {
+      "logical_source": "DEKOIS report kif11",
+      "original_sha256": "2758a8c5577dd81a18c138de014a38a2653b4e71cf231b5307e70e0ba113a683",
+      "original_bytes": 2321
+    },
+    {
+      "logical_source": "DEKOIS report lck",
+      "original_sha256": "463a7a287d1b7ec719329c227cecced32a19116a63bea01e95495c828989fe4a",
+      "original_bytes": 2353
+    },
+    {
+      "logical_source": "DEKOIS report mdm2",
+      "original_sha256": "6940e7494b596d90649ad6507a53fca4e40ba0abd31c5d9b0fce30acfcfec221",
+      "original_bytes": 2291
+    },
+    {
+      "logical_source": "DEKOIS report mk2",
+      "original_sha256": "2cd4452baa19304396f654ae9f0f38d8b6aab1351531ccab7f883568f608c2e7",
+      "original_bytes": 2377
+    },
+    {
+      "logical_source": "DEKOIS report mmp2",
+      "original_sha256": "2398c04913f72fbad440066ce7633450b780bf1f03008f625418dc529270ea87",
+      "original_bytes": 2337
+    },
+    {
+      "logical_source": "DEKOIS report na",
+      "original_sha256": "ae9ababbcd4d67f10a1fa243801532d0155aa74cb424c1fea5465e41b7c7a574",
+      "original_bytes": 2359
+    },
+    {
+      "logical_source": "DEKOIS report p38-alpha",
+      "original_sha256": "2929099ab4c1c13483ceea21dad9561eb4a7e7902d296816598d331ee931ac1f",
+      "original_bytes": 2303
+    },
+    {
+      "logical_source": "DEKOIS report parp-1",
+      "original_sha256": "31e7571c8dd48cb14f3281ab5dc928a1d907ad63411fa146e834dca9d0df61c6",
+      "original_bytes": 2354
+    },
+    {
+      "logical_source": "DEKOIS report pde4b",
+      "original_sha256": "4137f76fc525c470aa04a3a35fcb4a4eceb6b5201e212caea1aec24f59ca2a2f",
+      "original_bytes": 2295
+    },
+    {
+      "logical_source": "DEKOIS report pde5",
+      "original_sha256": "ff6db1f57eb9e0800b0976402d7275f60fb385191616bee457825e8609beeea0",
+      "original_bytes": 2291
+    },
+    {
+      "logical_source": "DEKOIS report pdk1",
+      "original_sha256": "69ad915c1ecaa54aaedf7a106d1b4c27aa22aa37b79d384e28fbf660a6a3dccf",
+      "original_bytes": 2320
+    },
+    {
+      "logical_source": "DEKOIS report pi3kg",
+      "original_sha256": "68e334a7d6e0533d642809b5a36cbb3d0e0ceb53d56d3d839297448d30a80265",
+      "original_bytes": 2293
+    },
+    {
+      "logical_source": "DEKOIS report pim-1",
+      "original_sha256": "d0f84f5b01e053e99ea7a3b0963d0f23036ed57622848ccb2320d99686170876",
+      "original_bytes": 2368
+    },
+    {
+      "logical_source": "DEKOIS report pim-2",
+      "original_sha256": "6b1993406d988e740b4c911373826c658d6a5d709f840f9319e40bb6a0b619ed",
+      "original_bytes": 2321
+    },
+    {
+      "logical_source": "DEKOIS report pnp",
+      "original_sha256": "123c4272e519cb65ca37c9d790ae7f7f0b123127ff9704bbb7a9d5eafed010c9",
+      "original_bytes": 2362
+    },
+    {
+      "logical_source": "DEKOIS report ppara",
+      "original_sha256": "bfdc8301b093290ac9e388b573299284eedbc66830ce791eb251b65d0289b2d9",
+      "original_bytes": 2297
+    },
+    {
+      "logical_source": "DEKOIS report pparg",
+      "original_sha256": "71695325bf34bc27b2ae0cbbbd79c9f1667abb5d8eca96a79e0f6829675f48d6",
+      "original_bytes": 2308
+    },
+    {
+      "logical_source": "DEKOIS report pr",
+      "original_sha256": "5b8f59c503e499271f8bad06ed87feb7cd45dd9d970355e951a6af4285737b3e",
+      "original_bytes": 2354
+    },
+    {
+      "logical_source": "DEKOIS report prkcq",
+      "original_sha256": "3fe68b2d86a29ba53224b48037b39d269f1deefa8781a27b8fa7df9266fe4552",
+      "original_bytes": 2370
+    },
+    {
+      "logical_source": "DEKOIS report pygl-in",
+      "original_sha256": "caca122523c4edded637ac5525d55a3ebca743704ed9512ef1b62d0b13b7e61d",
+      "original_bytes": 2325
+    },
+    {
+      "logical_source": "DEKOIS report pygl-out",
+      "original_sha256": "2709000c963b210da7a6bc580a8e2ac4075c7742fa7cb07c2017d9d3a615bcb4",
+      "original_bytes": 2322
+    },
+    {
+      "logical_source": "DEKOIS report qpct",
+      "original_sha256": "7b8b0e9169554ddf6d057389c178d5bf0789af54c15c924e39c77bc4046dac4f",
+      "original_bytes": 2320
+    },
+    {
+      "logical_source": "DEKOIS report rock-1",
+      "original_sha256": "38572e14fa76ff43f6d61e615111088682e4fb79ad8c9f2c55cedbdec3e69e8c",
+      "original_bytes": 2309
+    },
+    {
+      "logical_source": "DEKOIS report rxr",
+      "original_sha256": "f1f44152dd0ce4b6521a12993bb9552500a2f77084003f9f945a64024134a7dc",
+      "original_bytes": 2350
+    },
+    {
+      "logical_source": "DEKOIS report sars-hcov",
+      "original_sha256": "8314f877cf79b5497e697557e55cb7e4e697ea26cb4e58f3210a752fde9a0259",
+      "original_bytes": 2408
+    },
+    {
+      "logical_source": "DEKOIS report sirt2",
+      "original_sha256": "9dc7ee0b6d09578d2cd620429e19d9a41de321879be8e7efcd32fa0242391384",
+      "original_bytes": 2314
+    },
+    {
+      "logical_source": "DEKOIS report src",
+      "original_sha256": "2b488c166029b90f6fda9ec091289b8cc4ee453bbd3d7a636213919838c03571",
+      "original_bytes": 2288
+    },
+    {
+      "logical_source": "DEKOIS report thrombin",
+      "original_sha256": "b81d1f3901006a7aab2d7c73ff7acd2365d6f075e3fef270622c18a9e509f9bf",
+      "original_bytes": 2328
+    },
+    {
+      "logical_source": "DEKOIS report tie2",
+      "original_sha256": "eb9b14c86ba4e509930e498e7f98b8104e19b0a6e57d21088b7ce5d59b75d438",
+      "original_bytes": 2294
+    },
+    {
+      "logical_source": "DEKOIS report tk",
+      "original_sha256": "3a67cfbbd059a53a58d821f2de99145262c7389ebed826d727821fd62c132905",
+      "original_bytes": 2350
+    },
+    {
+      "logical_source": "DEKOIS report tp",
+      "original_sha256": "cc589262340074613832ac4003d70c556d3c8d81fc59a892b963ba133ecca38c",
+      "original_bytes": 2381
+    },
+    {
+      "logical_source": "DEKOIS report tpa",
+      "original_sha256": "60b44e58ccf2ee7c4697469eef610b613a0461627bdd2a2ebbc301e65370714d",
+      "original_bytes": 2362
+    },
+    {
+      "logical_source": "DEKOIS report ts",
+      "original_sha256": "0bd476c35e1dead723461f583c9ae79db2f9ea3ad6870689eca74f74b97aac16",
+      "original_bytes": 2310
+    },
+    {
+      "logical_source": "DEKOIS report upa",
+      "original_sha256": "8f143e97f8e160489f577002d615f5418ee704d7ae65f79e97fc756d3d732c02",
+      "original_bytes": 2375
+    },
+    {
+      "logical_source": "DEKOIS report vegfr1",
+      "original_sha256": "fe46c86fbe327cb82903468e976b060bd8ac458846c9704a0004559180b45018",
+      "original_bytes": 2369
+    },
+    {
+      "logical_source": "DEKOIS report vegfr2",
+      "original_sha256": "d379eeed4abbecdcb8cb61479eb98f28e4675f068fce1312620d6120aed8335a",
+      "original_bytes": 2309
+    },
+    {
+      "logical_source": "DEKOIS archived log 571",
+      "original_sha256": "79394d8f173d454304b1e144619c9cbf871ec9595fb449c6d025a4b402c2beae",
+      "original_bytes": 1723,
+      "retained_metric_lines": 0
+    },
+    {
+      "logical_source": "DEKOIS archived log 572",
+      "original_sha256": "c5de1aa9f6b28fd1ed90f1d3169a95e1395ca0df3f20410d46875d743f98284c",
+      "original_bytes": 9487,
+      "retained_metric_lines": 0
+    },
+    {
+      "logical_source": "PCBA archived report 004",
+      "original_sha256": "f4453839757db83f6e23992e8dd2e5d5235cc797d090db67f64daeac2a6a4809",
+      "original_bytes": 1772
+    },
+    {
+      "logical_source": "PCBA archived report 005",
+      "original_sha256": "c990bca3370d5dfa8f1d6fee223eb78849b039c3c5397cc3910533805d7cdb1c",
+      "original_bytes": 1750
+    },
+    {
+      "logical_source": "PCBA archived report 006",
+      "original_sha256": "9ffa0043934ca5e47fd28cadb069e0213b55bbff0aa4fbb4f91df2a5274ccbbe",
+      "original_bytes": 1774
+    },
+    {
+      "logical_source": "PCBA archived report 007",
+      "original_sha256": "3f9fd322303f5f18f4847b0199007fedc1592803136587d3b198f9d6b0e0b6e0",
+      "original_bytes": 6800
+    },
+    {
+      "logical_source": "PCBA archived report 009",
+      "original_sha256": "6b151f226859ade7d89eeba92de5087c13427c14c66a4b1b09c76db63c0a5f68",
+      "original_bytes": 1823
+    },
+    {
+      "logical_source": "PCBA archived report 010",
+      "original_sha256": "ab9f6588591b1e6bab8dbb5e031fb15a0f351dc09ad1cbf03b8ff5ff1f2ff10f",
+      "original_bytes": 925
+    },
+    {
+      "logical_source": "PCBA archived log 011",
+      "original_sha256": "f41409b327081e4912f806753e6e47a5301076d7c35247d273869a99eb90cdf2",
+      "original_bytes": 2590,
+      "retained_metric_lines": 0
+    },
+    {
+      "logical_source": "PCBA archived report 012",
+      "original_sha256": "feed6484d7ece011b3debd42561cc924d95919dec3b32baf64bd858d9f12b985",
+      "original_bytes": 484
+    },
+    {
+      "logical_source": "PCBA archived report 013",
+      "original_sha256": "f8133342ecf53d9b9fb8f490f8b7ad8f89515fefff34e3a1346b604080a58bee",
+      "original_bytes": 2941
+    },
+    {
+      "logical_source": "PCBA archived report 015",
+      "original_sha256": "82c3b9b89c4584460ce14f0b95e913e03cf548d46d38b8f59b92bf51e8d936d3",
+      "original_bytes": 1904
+    },
+    {
+      "logical_source": "PCBA archived report 016",
+      "original_sha256": "a0e100a951f9880e90a4dc70123b41a971f55937afc07aa9a95a892e38b0c731",
+      "original_bytes": 1146
+    },
+    {
+      "logical_source": "PCBA archived report 018",
+      "original_sha256": "908d1995296d45ebbf74b4ce77c87364822cedce1e293c3251acf9b80f0f7834",
+      "original_bytes": 1931
+    },
+    {
+      "logical_source": "PCBA archived report 019",
+      "original_sha256": "6f46234afba321861488052bedbdfacfbdb2b6a37e35ebe9ab3f3a99fcc1465c",
+      "original_bytes": 1149
+    },
+    {
+      "logical_source": "PCBA archived report 021",
+      "original_sha256": "c8519a2dfb60372bf8d1e28b78b5cd44597dbbce692f45826d03fe353218acac",
+      "original_bytes": 1925
+    },
+    {
+      "logical_source": "PCBA archived report 022",
+      "original_sha256": "1312410c4715318709bbe0f3137e4d54145124247b4c5446021ded7ef21fa0a9",
+      "original_bytes": 1136
+    },
+    {
+      "logical_source": "PCBA archived report 024",
+      "original_sha256": "f2bfcfaefd87918c284b53e5bb58c5a0d802fe32f43dd48341351d655a75291a",
+      "original_bytes": 1922
+    },
+    {
+      "logical_source": "PCBA archived report 025",
+      "original_sha256": "b5e9d1a9bd454e012727252bacd92453f1879dbcbedc1c2f76d3a042300e63f3",
+      "original_bytes": 1146
+    },
+    {
+      "logical_source": "PCBA archived report 027",
+      "original_sha256": "214a7708ccdf673157f739f85895a6da92c633e1bf5b805737010f64cb53c813",
+      "original_bytes": 1918
+    },
+    {
+      "logical_source": "PCBA archived report 028",
+      "original_sha256": "1b7b1d3e9ecda32cadb9a33de1c7e981905894bb6dfae4d6de4c3735901d1d74",
+      "original_bytes": 1145
+    },
+    {
+      "logical_source": "PCBA archived report 030",
+      "original_sha256": "abb4fd9ea10fcd6fc97ac21bb0298284f4db1356d29821289e6405bbfa27f8a7",
+      "original_bytes": 1924
+    },
+    {
+      "logical_source": "PCBA archived report 031",
+      "original_sha256": "5cd312bc4f3b93e5ddfabb2e824e49325dbf6ebc46c1f1df45e8213121ac9a70",
+      "original_bytes": 1145
+    },
+    {
+      "logical_source": "PCBA archived report 033",
+      "original_sha256": "3d6292b4f84f9bfd9a2ded5ffd0fa6cf481c00a8482c94864a7cfc9ae1fa80eb",
+      "original_bytes": 1918
+    },
+    {
+      "logical_source": "PCBA archived report 034",
+      "original_sha256": "1ab34d4adb3a92a9e356ca62b6538ad5062bf17e996c8edd2f6239e5f75bdca8",
+      "original_bytes": 1140
+    },
+    {
+      "logical_source": "PCBA archived report 036",
+      "original_sha256": "1e0c4a4e4fed61a66773151035d1f6aa37f1a2f306c5c00c5c4be6e258923aee",
+      "original_bytes": 1901
+    },
+    {
+      "logical_source": "PCBA archived report 037",
+      "original_sha256": "58a6cc2a219a9f56cf5a529bb1b3f6446f86f4011234a653ff7806fef058c9e7",
+      "original_bytes": 1140
+    },
+    {
+      "logical_source": "PCBA archived report 039",
+      "original_sha256": "1ec5a9987edeca0f82ef601e2613162db7cfdd489afa3634fb374934e6531600",
+      "original_bytes": 1925
+    },
+    {
+      "logical_source": "PCBA archived report 040",
+      "original_sha256": "3cfdfa3ac87f818c933319db13547e29e976fc4e74d69352681002bab5710144",
+      "original_bytes": 1146
+    },
+    {
+      "logical_source": "PCBA archived report 042",
+      "original_sha256": "3a02a8fa3e7309c1f6f03e6c228b91b163e4079fa63246dc5d0fb4968115bccd",
+      "original_bytes": 1924
+    },
+    {
+      "logical_source": "PCBA archived report 043",
+      "original_sha256": "e9c1d4d99862cd4ea70f84d9fdb56ebc669a1effe7103446eb2bc1c534312717",
+      "original_bytes": 1142
+    },
+    {
+      "logical_source": "PCBA archived report 045",
+      "original_sha256": "502003d960a73f6e95bfc5aa23278df2af9eaf4f9f81e1dea763064b8dd41f59",
+      "original_bytes": 1618
+    },
+    {
+      "logical_source": "PCBA archived log 046",
+      "original_sha256": "5322ba6b6d2245f65022a1e64890b7537396393ad14a92e71f9e840da9385d7e",
+      "original_bytes": 453,
+      "retained_metric_lines": 0
+    },
+    {
+      "logical_source": "PCBA archived log 047",
+      "original_sha256": "46e2ddb70f8438d1b4c10a53de22183776c0644a6525b092986d9fb6782e616c",
+      "original_bytes": 2578,
+      "retained_metric_lines": 0
+    },
+    {
+      "logical_source": "PCBA archived log 048",
+      "original_sha256": "878e0b96286aab324380b3370d3e460c75c9f1eb890f66809efbf8537562dec0",
+      "original_bytes": 455,
+      "retained_metric_lines": 0
+    },
+    {
+      "logical_source": "PCBA archived log 049",
+      "original_sha256": "5b19013df12d22ff415490787b92cada9f6048386afef49a2dfcffc981b7e934",
+      "original_bytes": 1618,
+      "retained_metric_lines": 0
+    },
+    {
+      "logical_source": "PCBA archived log 050",
+      "original_sha256": "1f77d201590f75ffb14047aa7f8aa627a3506d1ddbc07cb803913f48d961458f",
+      "original_bytes": 450,
+      "retained_metric_lines": 0
+    },
+    {
+      "logical_source": "PCBA archived log 051",
+      "original_sha256": "6dace99d172ce831b55f1dab17e78811db12dde2cf692be8dc26f022e409fd2f",
+      "original_bytes": 2779,
+      "retained_metric_lines": 0
+    },
+    {
+      "logical_source": "PCBA archived log 052",
+      "original_sha256": "edbc780daa92edb672d8acb5385366ee6a5c0e40b4fdd53911a9764aee2ec4f6",
+      "original_bytes": 450,
+      "retained_metric_lines": 0
+    },
+    {
+      "logical_source": "PCBA archived log 053",
+      "original_sha256": "c1232293acd704e483c0e2e44ce9180b207d3a989e7fbc12403deff5ded0f13d",
+      "original_bytes": 2407,
+      "retained_metric_lines": 0
+    },
+    {
+      "logical_source": "PCBA archived log 054",
+      "original_sha256": "667f9c358e85d3a2878d115c6bcb58c1dfe9b145c2047a0efbdef2ec1e62d684",
+      "original_bytes": 451,
+      "retained_metric_lines": 0
+    },
+    {
+      "logical_source": "PCBA archived log 055",
+      "original_sha256": "fca237e594c9fc3d46962f104129d31f868d29687f0e55234ccdc70d0228f4a9",
+      "original_bytes": 2815,
+      "retained_metric_lines": 0
+    },
+    {
+      "logical_source": "PCBA archived log 056",
+      "original_sha256": "1cd92f245a7ed5edf9c43e2a76fb5d7633363443364641bfc965e90d6e9f4042",
+      "original_bytes": 452,
+      "retained_metric_lines": 0
+    },
+    {
+      "logical_source": "PCBA archived log 057",
+      "original_sha256": "669ff14ad69893d14e9be6f773d66a134376a5281d3909c2667e196cee43a8f8",
+      "original_bytes": 2799,
+      "retained_metric_lines": 0
+    },
+    {
+      "logical_source": "PCBA archived log 058",
+      "original_sha256": "cc37828cb537525e8eb6b718cd486a1079efbdb4e2e16dea521ada8b0d6943d3",
+      "original_bytes": 451,
+      "retained_metric_lines": 0
+    },
+    {
+      "logical_source": "PCBA archived log 059",
+      "original_sha256": "fac0db020baeba692b49d89dda155b385690bac97f916fbe738cb0428fbf3ba3",
+      "original_bytes": 1127,
+      "retained_metric_lines": 0
+    },
+    {
+      "logical_source": "PCBA archived log 060",
+      "original_sha256": "81fef97b8959905e8774b9892753f9848bf17544fcd31905404814f77826a60e",
+      "original_bytes": 453,
+      "retained_metric_lines": 0
+    },
+    {
+      "logical_source": "PCBA archived log 061",
+      "original_sha256": "70143e0b8e7f52d661250af17c59244a2dd83704ea92849dad0c640967ef638f",
+      "original_bytes": 2352,
+      "retained_metric_lines": 0
+    },
+    {
+      "logical_source": "PCBA archived log 062",
+      "original_sha256": "058c916e28d2d39cdc4ee89c9452f688fdc6793eae40bc9cf5ad98b6de3f64fb",
+      "original_bytes": 452,
+      "retained_metric_lines": 0
+    },
+    {
+      "logical_source": "PCBA archived log 063",
+      "original_sha256": "1b53b6effa0d87d5eaecd6a89cf2ae23902fe4ac3518a83cf04de12fd9f66785",
+      "original_bytes": 2169,
+      "retained_metric_lines": 0
+    },
+    {
+      "logical_source": "PCBA archived log 064",
+      "original_sha256": "ec3283188ab8062abd167f4e58a6e7d68262c5fcb1e907d921d7d974a857a876",
+      "original_bytes": 449,
+      "retained_metric_lines": 0
+    },
+    {
+      "logical_source": "PCBA archived log 065",
+      "original_sha256": "f350a754bcd11a6ac0b4397f0417d0e4e6e358b915d88ce076281e32b0f72ef3",
+      "original_bytes": 2720,
+      "retained_metric_lines": 0
+    },
+    {
+      "logical_source": "PCBA archived report 067",
+      "original_sha256": "bd7b75badc1d508725457b9a57a9c2f32692508a0d9051f42bdf171f79d652b1",
+      "original_bytes": 3393
+    },
+    {
+      "logical_source": "PCBA archived report 068",
+      "original_sha256": "df68f074020036f9440ff3327a06312d91f07d208a92925a30b41d9785ecc3c2",
+      "original_bytes": 390
+    },
+    {
+      "logical_source": "PCBA archived report 070",
+      "original_sha256": "f03cac2f0fb5ca4dfc10db618e741163def0a3d3fcfed184eb7fb0c15b80dd94",
+      "original_bytes": 12288
+    },
+    {
+      "logical_source": "PCBA archived log 072",
+      "original_sha256": "99d3b056e0e1384ff491adf69949765ac02ecac1fc8f70188b4f52d589e81060",
+      "original_bytes": 1772,
+      "retained_metric_lines": 0
+    },
+    {
+      "logical_source": "PCBA archived log 073",
+      "original_sha256": "22d1adccf9f80af1c3902ec26df31f658806d835a6751e12849c3212e1279271",
+      "original_bytes": 2587,
+      "retained_metric_lines": 0
+    },
+    {
+      "logical_source": "PCBA archived report 074",
+      "original_sha256": "f8d4a64c4c8abc0bca3222b9becdf72aac06eb5ad5da1d6e0d958b7e1d4c6e95",
+      "original_bytes": 630
+    },
+    {
+      "logical_source": "PCBA archived report 075",
+      "original_sha256": "5755a643ac3a0c9478a0a1ffa449fff8a017dea681e354a86dd6420e07d5a6f5",
+      "original_bytes": 447
+    },
+    {
+      "logical_source": "PCBA archived log 076",
+      "original_sha256": "37af8ea94bab21fedee115860417dffd048804891b9c4865c02c5a3739fb179a",
+      "original_bytes": 4752,
+      "retained_metric_lines": 0
+    },
+    {
+      "logical_source": "PCBA archived report 077",
+      "original_sha256": "8f6dabea07daabd70cc789174b41c80b09ea274e34b1ba8e5fadaf6f9d50e597",
+      "original_bytes": 662
+    },
+    {
+      "logical_source": "PCBA archived report 079",
+      "original_sha256": "6ebadfffeb603295194a547d2b24a2d3ae60a88e0097b56820a7cf3b7762ee8c",
+      "original_bytes": 1677
+    },
+    {
+      "logical_source": "PCBA archived log 080",
+      "original_sha256": "e73d60c0f3da8f644375a7ab372b7705d7c44e496c26d229e59895cd1bc98bbb",
+      "original_bytes": 5944,
+      "retained_metric_lines": 0
+    },
+    {
+      "logical_source": "PCBA archived log 081",
+      "original_sha256": "e08fa3f6a0726882cb8fe886e437fe2bd7750ebeb399601e1fe74d398d212a21",
+      "original_bytes": 5611,
+      "retained_metric_lines": 0
+    },
+    {
+      "logical_source": "PCBA archived log 082",
+      "original_sha256": "0c8105bb2365fea9ca1d84c397a6995da5d170249f576151419e40bbc450344d",
+      "original_bytes": 5785,
+      "retained_metric_lines": 0
+    },
+    {
+      "logical_source": "PCBA archived report 083",
+      "original_sha256": "8c3212e36c1e773d11d57deb51e59d2ad6c79c20393d8737a5d887f899c27fab",
+      "original_bytes": 1985
+    }
+  ],
+  "runner_original_sha256": {
+    "production_runner.py": "6be43f242054c1b8b98c3a4459c9c3eec6f9dcdb3d28fac4060c10a00ce0e1ab",
+    "R9_orchestrator.py": "12426a888d6ead84e68aa4ed76d0e8de1973daf3d70bda081f1330ad72bca8a5",
+    "A243_R7g12_batch.py": "b7097c1a19a21cc7aa55883d1753c07ea827229f59adf3cb1b8ce1153ce6ceef"
+  },
+  "validation_scope": "CRC and embedded-checksum consistency; outer authenticity not independently established",
+  "privacy": "Numeric/hash report allowlists and numeric metric log lines only.",
+  "pcba_manifest_entries_verified": 186,
+  "pcba_test_task_original_sha256": "73719a017024ef2f645eece1c8150f8aecf469a9d9c46ef85503584ed6042c6c",
+  "source_comparison": {
+    "listing_observed_sha256": "32225f5fcc427ef46881ba516ed956ae6485fb8cdf0a63a1d506fdf9859d2f4f",
+    "a1_test_task_sha256": "78a5fe863352573c07d467507060ba51c9f0e375af5093744a3626c5403b40ad",
+    "pcba_test_task_sha256": "73719a017024ef2f645eece1c8150f8aecf469a9d9c46ef85503584ed6042c6c",
+    "matches": false,
+    "matches_scope": "Legacy raw-byte comparison for test_task.py only",
+    "files": {
+      "test_task.py": {
+        "raw_sha256": "73719a017024ef2f645eece1c8150f8aecf469a9d9c46ef85503584ed6042c6c",
+        "frozen_sha256": "78a5fe863352573c07d467507060ba51c9f0e375af5093744a3626c5403b40ad",
+        "raw_bytes_match": false,
+        "lf_to_crlf_sha256": "78a5fe863352573c07d467507060ba51c9f0e375af5093744a3626c5403b40ad",
+        "lf_to_crlf_applicable": true,
+        "lf_to_crlf_verified": true,
+        "raw_size_bytes": 58801,
+        "raw_lf_count": 1443,
+        "raw_cr_count": 0,
+        "status": "verified_line_endings_only"
+      },
+      "three_hybrid_model.py": {
+        "raw_sha256": "5e77c3e19d8778904db1b2a4da220811886c60f15dbd5904da5bb97edce118e3",
+        "frozen_sha256": "c9e7b6e6cdb54c02a7f7fbd0abd7eb4ea30e926f7ba84bb252b00dfe16590609",
+        "raw_bytes_match": false,
+        "lf_to_crlf_sha256": "c9e7b6e6cdb54c02a7f7fbd0abd7eb4ea30e926f7ba84bb252b00dfe16590609",
+        "lf_to_crlf_applicable": true,
+        "lf_to_crlf_verified": true,
+        "raw_size_bytes": 12723,
+        "raw_lf_count": 296,
+        "raw_cr_count": 0,
+        "status": "verified_line_endings_only"
+      }
+    },
+    "scope": "Only these two archived PCBA sources compared with the immutable A1 listing; other frozen sources were not rechecked",
+    "a1_upstream_files_rechecked": false
+  },
+  "gaps": [
+    "Stage-wide wall_clock_hours/gpu_hours, complete actual commands and A2 runtime identity are unknown.",
+    "Observed outer hashes and embedded checksums establish internal consistency, not independent authenticity.",
+    "Archived log coverage is partial; only allowlisted numeric metric lines are exported.",
+    "Checkpoint/seed fields in archived_reports are source-reported, not globally reconciled runtime metadata."
+  ],
+  "comparison_context": {
+    "status": "assignment/user-provided context, not runtime evidence",
+    "bedroc_alpha": 80.5,
+    "DUD-E_EF1": 51.44,
+    "LIT-PCBA_BEDROC": 0.1196,
+    "DEKOIS": "unpublished"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "model": "HypSeek",
+  "assignee_id": "02-hypseek",
+  "stage": "A3_smoke",
+  "environment": {
+    "python": "3.11.8",
+    "torch": "2.7.0+cu118",
+    "cuda": "11.8",
+    "gpu": "NVIDIA Tesla T4, 15360 MiB; one visible device (CUDA_VISIBLE_DEVICES=0) in A3 K2.20-R",
+    "lockfile": "A1_env/requirements.txt",
+    "notes": "Dependency baseline from A1; K2.20-R notebook evidence pins a fresh Kaggle subprocess to one Tesla T4. This does not imply that two attached devices were used."
+  },
+  "code": {
+    "upstream_url": "https://github.com/jianhuiwemi/HypSeek",
+    "upstream_commit": "65520f347ac98a2cf2d6f80c64873763211248cc",
+    "changes_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "changes_justified": true,
+    "frozen_sha256_file": "32225f5fcc427ef46881ba516ed956ae6485fb8cdf0a63a1d506fdf9859d2f4f"
+  },
+  "run": {
+    "seed": 1,
+    "checkpoint_rule": "other",
+    "checkpoint_rule_source": "Single-epoch K2.20-R model-state capture (notebook executed cell 102); not upstream B/C checkpoint averaging rule.",
+    "checkpoint_sha256": "1a83283136a4ff764c3e9a729f79c9a496edd5e9abed7cd3bbec8d00ed47dd75",
+    "epochs": 1,
+    "batch_size": 2,
+    "update_freq": 2,
+    "command_file": "code/a3_training_notebook_cell.py",
+    "wall_clock_hours": 0.031237845555555557,
+    "gpu_hours": 0.031237845555555557
+  },
+  "problems": [
+    "The run.wall_clock_hours is measured notebook-cell wall time including setup, subprocess, and checkpoint capture; not isolated training-only time.",
+    "The run.gpu_hours is an explicitly labeled 1-T4 x notebook-cell-wall-time allocation proxy, NOT an independently measured integrated GPU-hours value.",
+    "K2.20-R is an external single-GPU one-epoch smoke; it uses batch_size=2, accumulation_steps=2, fixed LR=1e-4, FP16 autocast with FP32 parameters. It is NOT native full-training parity with the released 4-GPU x batch 24 recipe.",
+    "Checkpoint is model_state_only: 619 tensors; optimizer/RNG state was not saved; exact resume is not supported.",
+    "Sequence quality review required; native FP16 optimizer and LR scheduler parity not established.",
+    "The checkpoint binary is not in the submission ZIP. Its SHA256 is consistently asserted by source log/metadata and the Kaggle backup, but not independently rehashed here.",
+    "Historical source cell is archived in code/a3_training_notebook_cell.py. Existing code/run.sh has no A3 replay mode; this historical code is not a fresh end-to-end replay. Maintainer review may require a runnable entry point.",
+    "Full-size B/C training-cost extrapolation uses a naive per-assay linear scaling scenario; actual full-data group counts after native filtering, distributed training behavior, and variant size remain unverified."
+  ]
+}

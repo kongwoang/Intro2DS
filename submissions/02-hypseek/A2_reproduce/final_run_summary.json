@@ -1,0 +1,58 @@
+{
+  "sessions": [
+    {
+      "session": "F87",
+      "benchmark": "DUDE",
+      "targets": 70,
+      "archive": "dude_remeasurement_70_targets.zip",
+      "archive_sha256": "6073c6f80228564f9335e98ba0727eb402ac094e2d9303de8d547986d25c09be",
+      "hashes": 230,
+      "commands": 76,
+      "wall_clock_hours": 0.6704687982786112,
+      "attached_gpu_hours_proxy": 1.3409375965572223,
+      "worker_command_seconds": 2250.9083314069985
+    },
+    {
+      "session": "F83",
+      "benchmark": "DUDE",
+      "targets": 32,
+      "archive": "dude_remaining_32_targets.zip",
+      "archive_sha256": "aa4321151fc87b8eaed07c3f7f73891f432f0a2b37d904d2d35990bcb72dd3cf",
+      "hashes": 115,
+      "commands": 38,
+      "wall_clock_hours": 0.4918806720477778,
+      "attached_gpu_hours_proxy": 0.9837613440955556,
+      "worker_command_seconds": 1587.8439669910001
+    },
+    {
+      "session": "F85",
+      "benchmark": "DEKOIS",
+      "targets": 81,
+      "archive": "dekois_81_targets.zip",
+      "archive_sha256": "980150183c4f65d0bd7d34ba7431be6d92a7ab9228bd615cd8d2bf1eee06e742",
+      "hashes": 106,
+      "commands": 3,
+      "wall_clock_hours": 0.07420298768944443,
+      "attached_gpu_hours_proxy": 0.14840597537888886,
+      "worker_command_seconds": 175.07918760799998
+    },
+    {
+      "session": "F861",
+      "benchmark": "PCBA",
+      "targets": 15,
+      "archive": "lit_pcba_15_targets.zip",
+      "archive_sha256": "292c8e03b103650a669e91991439a9f751991504ba5cd167fd19b6cd9d7b417b",
+      "hashes": 94,
+      "commands": 33,
+      "wall_clock_hours": 1.1807014764083335,
+      "attached_gpu_hours_proxy": 2.361402952816667,
+      "worker_command_seconds": 3863.647846649
+    }
+  ],
+  "targets": 198,
+  "ligand_records": 4341490,
+  "metric_comparisons": 1188,
+  "max_abs_delta": 1.4210854715202004e-14,
+  "wall_clock_hours": 2.417253934424167,
+  "gpu_hours": 4.834507868848334
+}

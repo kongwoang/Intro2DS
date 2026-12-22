@@ -1,0 +1,52 @@
+=== A3 K2.21-A PERSISTED CHECKPOINT RELOAD ===
+PERSISTED_CHECKPOINT_SHA256=PASS
+PERSISTED_METADATA=PASS
+CHECKPOINT_INPUT_PATH: /kaggle/input/datasets/namchuc/hypseek-a3-epoch1-checkpoint/a3-k2.20-hypseek-epoch1.safetensors
+FROZEN_COMMITS=PASS
+ESM_OFFLINE_PINNED=PASS
+CHILD_SYNTAX=PASS
+=== K2.21-A STRICT RELOAD SUBPROCESS ===
+LOG_FILE: /kaggle/working/a3-k2.21a-r1-strict-reload.log
+fused_multi_tensor is not installed corrected
+fused_rounding is not installed corrected
+fused_layer_norm is not installed corrected
+fused_rms_norm is not installed corrected
+fused_softmax is not installed corrected
+=== K2.21-A CHILD START ===
+TASK_SETUP_START
+TASK_LOAD_START
+number of deleted ligands 461
+number of assays before processing : 213
+number of assays after remove ligands in FEP: 213
+number of assays after remove assays in FEP: 213
+CASF_TEST_PROTEIN_LIST=[omitted]
+number of assay after remove test uniport: 213
+totally 213 datas (blend ChEMBL and BindingDB) for train
+NATIVE_TRAIN_DATASET=PASS
+FRESH_MODEL_CONSTRUCTION_START
+23567 0.1
+23567 0.1
+FRESH_MODEL_CONSTRUCTION=PASS
+CHECKPOINT_619_KEYS_SHAPES_DTYPES=PASS
+STRICT_LOAD_STATE_DICT=PASS
+ALL_619_MODEL_TENSORS_EQUAL_CHECKPOINT=PASS
+INFERENCE_TRAIN_SLOT: 188 EXPECTED_LIGANDS: 5
+NATIVE_COLLATE=PASS
+INFERENCE_FORWARD_START
+FORWARD_RAW_SHAPES: [(1, 128), (1, 128), (5, 128)]
+FORWARD_EMBEDDINGS_FINITE=PASS
+PROTEIN_EMBEDDING_SHAPE: (1, 128)
+POCKET_EMBEDDING_SHAPE: (1, 128)
+LIGAND_EMBEDDING_SHAPE: (5, 128)
+PEAK_ALLOCATED_GIB: 0.7775
+TRAINING_EXECUTED=false
+HELD_OUT_EVALUATION_EXECUTED=false
+K2_21_A_STATUS=PASS_STRICT_RELOAD_AND_FORWARD
+=== K2.21-A FINAL SUMMARY ===
+EXIT_CODE: 0
+LOG_PATH: /kaggle/working/a3-k2.21a-r1-strict-reload.log
+FROZEN_SOURCE_UNCHANGED: True
+ALL_K2_21_A_GATES_PASS: True
+TRAINING_EXECUTED=false
+HELD_OUT_EVALUATION_EXECUTED=false
+K2_21_A_FINAL_STATUS=PASS

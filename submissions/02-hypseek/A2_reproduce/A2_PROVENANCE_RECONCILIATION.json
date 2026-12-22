@@ -1,0 +1,124 @@
+{
+  "baseline_validator": {
+    "failed_fields": 8
+  },
+  "fields": {
+    "environment": {
+      "status": "FILLED_WITH_QUALIFICATION",
+      "source": "A1_env/summary.json",
+      "warning": "A1 baseline only; not runtime-proven for each A2 session"
+    },
+    "code": {
+      "status": "FILLED_WITH_QUALIFICATION",
+      "source": "A1_env/summary.json; code/changes.diff; code/frozen.sha256",
+      "warning": "Frozen source integrity across every archived PCBA run remains contested"
+    },
+    "run.seed": {
+      "status": "FILLED_SOURCE_REPORTED",
+      "source": "A2_reproduce/archived_reports.json",
+      "evidence_count": 81,
+      "value": 1,
+      "warning": "DEKOIS report metadata not independently verified"
+    },
+    "run.checkpoint_rule": {
+      "status": "FILLED_AUTHOR_RELEASE",
+      "source": "assignments/02-hypseek.md",
+      "value": "avg_last10"
+    },
+    "run.checkpoint_sha256": {
+      "status": "FILLED_SOURCE_REPORTED",
+      "source": "A2_reproduce/archived_reports.json",
+      "evidence_count": 123,
+      "value": "d66859cd964e370df01d77697d517b7a5e52dbf821236a25622f326417c419d4"
+    },
+    "run.command_file": {
+      "status": "FILLED_WITH_QUALIFICATION",
+      "source": "code/run.sh",
+      "value": "code/run.sh",
+      "warning": "Reconstructed A1/A2-INHA replay, not the actual full A2 command transcript"
+    },
+    "run.wall_clock_hours": {
+      "status": "PARTIAL_RECORDED_TIME",
+      "value": 2.507369144838335,
+      "source": "recorded_intervals.csv",
+      "warning": "PARTIAL coverage (190/198 targets). Sum of documented elapsed intervals. GPU-hours use one worker GPU per recorded interval as a proxy. Total campaign wall time and platform GPU allocation are unknown."
+    },
+    "run.gpu_hours": {
+      "status": "PARTIAL_SINGLE_WORKER_PROXY",
+      "value": 2.507369144838335,
+      "source": "recorded_intervals.csv",
+      "warning": "PARTIAL coverage (190/198 targets). Sum of documented elapsed intervals. GPU-hours use one worker GPU per recorded interval as a proxy. Total campaign wall time and platform GPU allocation are unknown."
+    }
+  },
+  "not_changed": [
+    "A2 benchmark metrics and CSV files",
+    "A1_env original files",
+    "code/frozen.sha256",
+    "code/changes.diff",
+    "validator",
+    "report_schema.json"
+  ],
+  "recorded_intervals": {
+    "DUDE": {
+      "covered": 102,
+      "excluded": [],
+      "seconds": 4032.638925267003
+    },
+    "DEKOIS": {
+      "covered": 77,
+      "excluded": [
+        "11betahsd1",
+        "17betahsd1",
+        "a2a",
+        "cdk2"
+      ],
+      "seconds": 2762.698391
+    },
+    "PCBA": {
+      "covered": 11,
+      "excluded": [
+        "ESR1_ago",
+        "ESR1_ant",
+        "PPARG",
+        "TP53"
+      ],
+      "seconds": 2231.1916051510025
+    }
+  },
+  "notebooks": [
+    {
+      "name": "a243-lit-pcba-reproduction.ipynb",
+      "cli_sha256": "72328e20a6e05c8f4069eb28263477a1818ff9d50b37a7ef05481baf80cae417",
+      "library_sha256": "30148494ef9f5c33b1eb27b56c385393a32fe77927d18ea8d01507278e78964d",
+      "cells": 15,
+      "manifest_match": true,
+      "source_equal": true,
+      "timing_equal": true,
+      "output_cells_cli": 0,
+      "output_cells_archive": 15
+    },
+    {
+      "name": "hypseek-a235-gpu-preflight.ipynb",
+      "cli_sha256": "3fceccc625c4aa2405edecf28659e169ae275499757c95f5478a44c4492d8151",
+      "library_sha256": "e4b497f2dcd227aaf13deea73a72ee259cdee1dc3602ca2fb5a9db23edfd10eb",
+      "cells": 203,
+      "manifest_match": true,
+      "source_equal": true,
+      "timing_equal": true,
+      "output_cells_cli": 0,
+      "output_cells_archive": 200
+    },
+    {
+      "name": "hypseek-a242-dekois-gpu-inference.ipynb",
+      "cli_sha256": "fa8ed87339922569b77602c62d6e9c1702951c119e8b9fcacba297cf32778081",
+      "library_sha256": "b785355f7a4cf224f8148904c6a10e568d33145b331aff351161c636842a3c26",
+      "cells": 14,
+      "manifest_match": true,
+      "source_equal": true,
+      "timing_equal": true,
+      "output_cells_cli": 0,
+      "output_cells_archive": 14
+    }
+  ],
+  "pcba_archive_sha256": "350853d1984027d439018bce2278515df84de4d6125c478443f35776eb60e6f5"
+}
