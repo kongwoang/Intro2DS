@@ -34,7 +34,7 @@ on their own branch, merged here.
 | Dang Anh Tu | 202400118 | DrugCLIP | [`01-drugclip`](submissions/01-drugclip) | [#1](../../issues/1) | `sub/01-drugclip` |
 | Chu Duc Nam | 202400112 | HypSeek | [`02-hypseek`](submissions/02-hypseek) | [#2](../../issues/2) | `sub/02-hypseek` |
 | Nguyen Ngoc Tuan Anh | 202416658 | CausalBind | [`03-causalbind`](submissions/03-causalbind) | [#3](../../issues/3) | `sub/03-causalbind` |
-| Nguyen Van Gia Bach | 202416665 | ConGLUDe | — | [#4](../../issues/4) | — |
+| Nguyen Van Gia Bach | 202416665 | ConGLUDe | *in progress* | [#4](../../issues/4) | — |
 | Truong Tue Minh | 202416719 | BindCLIP | [`05-bindclip`](submissions/05-bindclip) | [#5](../../issues/5) | `sub/05-bindclip` |
 | Truong Viet Hoang | 202400104 | DrugHash | [`06-drughash`](submissions/06-drughash) | [#6](../../issues/6) | `sub/06-drughash` |
 | Nguyen Hoang Khoi | 202416710 | SPRINT | [`07-sprint`](submissions/07-sprint) | [#7](../../issues/7) | `sub/07-sprint` |
@@ -88,6 +88,8 @@ The report's own statistics are recomputed from per-target scores by
 
 ## Status
 
-Six of the seven models reached checkpoint A. ConGLUDe (04) was assigned but not submitted.
-CausalBind went furthest and is the second model family reported in Section 6.5 of the report,
-under one policy and marked preliminary there.
+Six of the seven models cleared checkpoint A within the semester, and ConGLUDe (04) is still
+under way. CausalBind went furthest: it is the second model family reported in Section 6.5 of
+the report, under one policy and marked preliminary there. The remaining five stop at
+reproduction, which is the point of checkpoint A — it establishes that retraining *can* begin,
+and that is where the semester ended.
