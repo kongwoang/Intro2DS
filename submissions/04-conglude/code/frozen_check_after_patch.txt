@@ -1,0 +1,23 @@
+eval.py: OK
+download_data.py: OK
+conglude/model.py: OK
+conglude/datamodule.py: OK
+conglude/utils/metrics.py: OK
+conglude/utils/data_processing.py: FAILED
+conglude/utils/collate_functions.py: OK
+conglude/utils/graph.py: OK
+configs/eval.yaml: OK
+configs/model/conglude.yaml: OK
+configs/datamodule/eval.yaml: OK
+configs/datamodule/test_datasets/test_datasets.yaml: OK
+configs/datamodule/test_datasets/dude/dude.yaml: OK
+configs/datamodule/test_datasets/litpcba/litpcba.yaml: OK
+checkpoints/best_model/ligand_encoder.pth: OK
+checkpoints/best_model/ligand_encoder_config.json: OK
+checkpoints/best_model/pocket_encoder.pth: OK
+checkpoints/best_model/pocket_encoder_config.json: OK
+checkpoints/best_model/protein_encoder.pth: OK
+checkpoints/best_model/protein_encoder_config.json: OK
+checkpoints/best_model/vnegnn.pth: OK
+checkpoints/best_model/vnegnn_config.json: OK
+sha256sum: WARNING: 1 computed checksum did NOT match

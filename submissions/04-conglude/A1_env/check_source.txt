@@ -1,0 +1,10 @@
+
+# [2026-10-27T09:24:09] cwd=/kaggle/temp/conglude
+$ python /kaggle/temp/intro2ds_tools/apply_variant.py --check-source /kaggle/temp/intro2ds_tools/conglude_ligandish_matched.json.gz /kaggle/temp/conglude/data/datasets/train_val_datasets/LB_train_val/raw/smiles_files
+WARNING: overwriting environment variables set in the machine
+overwriting variable ['LD_LIBRARY_PATH']
+variant conglude_ligandish_matched  format smiles_dir
+source verified: 4,492 files, 80,846,760 lines, digest a81e17cbcfbace4b310e155c97121fb79ca0b2736b3d5177a702e5d979b949c8
+
+--check-source only: your released file matches the input this variant was built from. Nothing was written. Record this digest in your checkpoint-A report.
+# exit=0 seconds=48.4

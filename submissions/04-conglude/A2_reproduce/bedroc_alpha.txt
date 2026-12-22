@@ -1,0 +1,2 @@
+5:from rdkit.ML.Scoring.Scoring import CalcBEDROC
+164:                bedroc = CalcBEDROC(scores_targets, 1, 80.5)

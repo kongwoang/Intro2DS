@@ -1,0 +1,79 @@
+# 04-conglude — A3 step log
+#
+# Checkpoint A3's steps, in order, with the command verbatim, its exit code and its wall clock.
+# Extracted from code/run.sh (the whole-session command log) by selecting the A3 steps; the full
+# per-step output is kept WHOLE in the files listed at the end, not sliced into here (contract
+# rule 9). Two Kaggle sessions appear, 2026-10-27 and 2026-10-28: the second resumed after the
+# first was OOM-killed, which is why several steps run twice.
+#
+# Every command ran with WANDB_MODE=disabled PYTHONUNBUFFERED=1 HYDRA_FULL_ERROR=1
+# CUDA_VISIBLE_DEVICES=0 MPLBACKEND=Agg and PYTHONPATH unset; steps marked '(conda env: conglude)'
+# after activating the env built from the A1 lockfile.
+#
+# NO TRAINING STEP APPEARS BELOW, because none has run. The training steps live in the run package
+# (code/a3_package/) and are the operator's; what came back from their RTX A5000 is transcribed in
+# operator_a5000_report.md. See summary.json `problems` and REPORT.md.
+
+# [2026-10-27T09:45:34] step=download_SB_train_val cwd=/kaggle/temp/conglude
+mkdir -p /kaggle/temp/zips && wget -c -nv -O /kaggle/temp/zips/SB_train_val.zip 'https://zenodo.org/api/records/20354834/files/SB_train_val.zip/content'
+# exit=0 seconds=1.5
+
+# [2026-10-27T09:45:36] step=md5_SB_train_val cwd=/kaggle/temp/conglude
+md5sum /kaggle/temp/zips/SB_train_val.zip > /kaggle/working/out/A3_smoke/md5_SB_train_val.txt
+# exit=0 seconds=0.0
+
+# [2026-10-27T09:45:36] step=extract_SB_train_val cwd=/kaggle/temp/conglude (conda env: conglude)
+python /kaggle/temp/scripts/extract_zip.py /kaggle/temp/zips/SB_train_val.zip /kaggle/temp/conglude/data/datasets/train_val_datasets/SB_train_val SB_train_val
+# exit=0 seconds=0.6
+
+# [2026-10-27T09:45:37] step=prefetch_SB_pdbs cwd=/kaggle/temp/conglude (conda env: conglude)
+python /kaggle/temp/scripts/prefetch_pdbs.py /kaggle/temp/conglude/data/datasets/train_val_datasets/SB_train_val/info/protein_ids.txt data/pdb_files 32 /kaggle/working/out/A3_smoke/SB_pdb_fetch.tsv
+# exit=0 seconds=774.4
+
+# [2026-10-27T09:58:31] step=process_SB_train_val cwd=/kaggle/temp/conglude (conda env: conglude)
+python /kaggle/temp/scripts/run_process_data.py 8 --dataset_name SB_train_val
+# exit=-9 seconds=4086.8
+
+# [2026-10-28T09:27:19] step=download_SB_train_val cwd=/kaggle/temp/conglude
+mkdir -p /kaggle/temp/zips && wget -c -nv -O /kaggle/temp/zips/SB_train_val.zip 'https://zenodo.org/api/records/20354834/files/SB_train_val.zip/content'
+# exit=0 seconds=1.1
+
+# [2026-10-28T09:27:20] step=md5_SB_train_val cwd=/kaggle/temp/conglude
+md5sum /kaggle/temp/zips/SB_train_val.zip > /kaggle/working/out/A3_smoke/md5_SB_train_val.txt
+# exit=0 seconds=0.0
+
+# [2026-10-28T09:27:20] step=extract_SB_train_val cwd=/kaggle/temp/conglude (conda env: conglude)
+python /kaggle/temp/scripts/extract_zip.py /kaggle/temp/zips/SB_train_val.zip /kaggle/temp/conglude/data/datasets/train_val_datasets/SB_train_val SB_train_val
+# exit=0 seconds=0.4
+
+# [2026-10-28T09:27:21] step=prefetch_SB_pdbs cwd=/kaggle/temp/conglude (conda env: conglude)
+python /kaggle/temp/scripts/prefetch_pdbs.py /kaggle/temp/conglude/data/datasets/train_val_datasets/SB_train_val/info/protein_ids.txt data/pdb_files 32 /kaggle/working/out/A3_smoke/SB_pdb_fetch.tsv
+# exit=0 seconds=673.2
+
+# [2026-10-28T09:38:34] step=equiv_shipped cwd=/kaggle/temp/equiv/shipped (conda env: conglude)
+python /kaggle/temp/scripts/run_process_data.py 8 /kaggle/temp/conglude_pristine --dataset_name SB_train_val
+# exit=0 seconds=204.3
+
+# [2026-10-28T09:41:59] step=equiv_patched cwd=/kaggle/temp/equiv/patched (conda env: conglude)
+python /kaggle/temp/scripts/run_process_data.py 8 /kaggle/temp/conglude --dataset_name SB_train_val
+# exit=0 seconds=172.1
+
+# [2026-10-28T09:44:54] step=process_SB_train_val cwd=/kaggle/temp/conglude (conda env: conglude)
+python /kaggle/temp/scripts/run_process_data.py 8 /kaggle/temp/conglude --dataset_name SB_train_val
+# exit=1 seconds=4235.2
+
+# ---------------------------------------------------------------------------------------------
+# Full output, kept whole:
+#   prefetch_SB_log.txt            RCSB prefetch of 23,553 structures (24 not fetchable)
+#   SB_pdb_fetch.tsv               every PDB id with its HTTP status and the fetch date
+#   process_SB_log.txt             SB processing, both sessions: OOM-kill (exit -9) and the
+#                                  streaming run that filled Kaggle's disk (exit 1)
+#   equiv_shipped_log.txt          pristine checkout of the pinned commit, 300 SB PDB ids
+#   equiv_patched_log.txt          the same 300 ids with the streaming patch
+#   sb_streaming_equivalence_log.txt / .json   the comparison: 570/570 graphs byte-identical
+#   SB_before_processing.txt       the SB tree before processing (info/ only)
+#   train_data_sizes.txt           LB tree sizes as extracted
+#   md5_SB_train_val.txt           md5 of the SB archive, against the Zenodo record
+#   timings.json                   per-step wall clock, exit code and nvidia-smi (run-package rule 8)
+#   operator_a5000_report.md       the operator's reply, transcribed: the three OOM attempts,
+#                                  count_train_batches (498 batches/epoch) and the A5000 timings

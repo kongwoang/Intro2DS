@@ -1,0 +1,6 @@
+# Fill both lines exactly. The commit SHA is what makes your run reconstructible.
+url    = https://github.com/ml-jku/conglude
+commit = 4cf11a135f67f1907c546749f10c93a5448516ab
+
+# How you got it, if not a plain clone (release tarball, fork, zip from the paper page):
+notes  = plain git clone

@@ -1,0 +1,16 @@
+
+# [2026-10-28T09:44:51] cwd=/kaggle/temp/conglude
+$ python /kaggle/temp/scripts/compare_graphs.py /kaggle/temp/equiv/shipped/data/datasets/train_val_datasets/SB_train_val/processed/graphs/10_neighbors_10.0_cutoff /kaggle/temp/equiv/patched/data/datasets/train_val_datasets/SB_train_val/processed/graphs/10_neighbors_10.0_cutoff /kaggle/working/out/A3_smoke/sb_streaming_equivalence.json
+WARNING: overwriting environment variables set in the machine
+overwriting variable ['LD_LIBRARY_PATH']
+{
+ "reference_graphs": 570,
+ "patched_graphs": 570,
+ "same_file_names": true,
+ "byte_identical": 570,
+ "content_equal_bytes_differ": 0,
+ "content_differs": 0,
+ "max_abs_float_diff": 0.0,
+ "compared": 570
+}
+# exit=0 seconds=3.3

@@ -1,0 +1,146 @@
+diff --git a/configs/datamodule/test_datasets/test_datasets.yaml b/configs/datamodule/test_datasets/test_datasets.yaml
+index 2a06db0..a235fef 100644
+--- a/configs/datamodule/test_datasets/test_datasets.yaml
++++ b/configs/datamodule/test_datasets/test_datasets.yaml
+@@ -1,9 +1,8 @@
+   _target_: conglude.datamodule.DatasetList
+   defaults:
+     - _self_
+-    - default_vs: default_vs
+-    # - litpcba: litpcba
+-    # - dude: dude
++    - litpcba: litpcba
++    - dude: dude
+     # - kinobeads: kinobeads
+     # - pdbbind_time: pdbbind_time
+     # - posebusters: posebusters
+diff --git a/conglude/utils/data_processing.py b/conglude/utils/data_processing.py
+index 42dd7b8..e15d79a 100644
+--- a/conglude/utils/data_processing.py
++++ b/conglude/utils/data_processing.py
+@@ -1643,6 +1643,91 @@ class PDBGraphProcessor:
+         return new_complex_objects
+     
+     
++    def stream_features_and_graphs(self,
++        complex_objects: List[Dict[str, object]],
++        complex_info_path: str,
++    ) -> List[str]:
++        """
++        Streaming form of `calculate_features` followed by graph creation, for corpora whose per-residue
++        ESM features do not fit in memory at once.
++
++        Each complex goes through exactly the steps `process` applies to it otherwise, in the same order:
++        ESM features per chain (computed once per distinct sequence and reused), `get_smiles2index`,
++        the optional LMDB record, `get_graph`, and `torch.save` of the graph. The difference is when things
++        are written: each graph is saved as soon as its complex is done and the complex's residue features
++        are then released, instead of holding every complex's features until all are computed. The cache of
++        features per distinct sequence lives on disk for the same reason.
++
++        Returns
++        -------
++        successfully_processed: list[str]
++            Protein ids of the saved graphs (one entry per graph).
++        """
++        import hashlib
++        import tempfile
++
++        graph_dir = os.path.join(self.dataset_dir, "processed", "graphs", f"{self.max_neighbors}_neighbors_{self.neighbor_dist_cutoff}_cutoff")
++        os.makedirs(graph_dir, exist_ok=True)
++        cache_dir = tempfile.mkdtemp(prefix="esm_feature_cache_", dir=self.dataset_dir)
++
++        env = None
++        if self.save_complex_info:
++            env = lmdb.open(complex_info_path, create=True, map_size=171798691840)
++
++        fasta_dict = {}
++        successfully_processed = []
++
++        for complex_object in tqdm(complex_objects):
++
++            residue_features = []
++            for i, seq in enumerate(complex_object["info_dict"]["chain_sequences"]):
++
++                # Store protein subunit sequences in FASTA dictionary
++                if len(seq) > self.min_subunit_size:
++                    fasta_dict[f">{complex_object['name']}_{complex_object['info_dict']['chain_ids'][i]}"] = seq
++
++                # Retrieve ESM features from the on-disk cache or compute new ones
++                cache_path = os.path.join(cache_dir, hashlib.sha256(seq.encode()).hexdigest() + ".pt")
++                if os.path.exists(cache_path):
++                    residue_features.append(torch.load(cache_path, weights_only=True))
++                else:
++                    esm_features = self.calculate_esm_features(seq)
++                    torch.save(esm_features.clone(), cache_path)
++                    residue_features.append(esm_features)
++
++            # Concatenate features for all chains in this complex
++            residue_features = torch.cat(residue_features)
++            complex_object["residue_features"] = torch.FloatTensor(residue_features)
++
++            # Map ligand SMILES to indices and store in complex object
++            complex_object = self.get_smiles2index(complex_object)
++
++            # Save complex object to LMDB if required
++            if env is not None:
++                with env.begin(write=True) as txn:
++                    txn.put(complex_object["name"].encode(), pickle.dumps(complex_object))
++
++            # Build and save the graph, then release this complex's residue features
++            graph = self.get_graph(complex_object)
++            torch.save(graph, os.path.join(graph_dir, f"{graph.name}.pt"))
++            successfully_processed.append(graph.name.split("_")[0])
++            del complex_object["residue_features"], graph, residue_features
++
++        if env is not None:
++            env.close()
++        shutil.rmtree(cache_dir)
++
++        # Save SMILES mapping
++        if self.calc_mol_feats:
++            self.index2smiles_dict = {v: k for k, v in self.smiles2index_dict.items()}
++
++        # Save FASTA file with protein sequences
++        fasta_list = [item for pair in fasta_dict.items() for item in pair]
++        write_list_to_txt(os.path.join(self.dataset_dir, "info", "protein_sequences.fasta"), fasta_list)
++
++        return successfully_processed
++
++
+     def get_neighbor_nodes(
+         self,
+         graph_coords: np.array, 
+@@ -1860,25 +1945,21 @@ class PDBGraphProcessor:
+             # Flatten list of complex objects
+             complex_objects =  [co for co_list in complex_objects if co_list is not None for co in co_list]
+ 
+-            # Calculate ESM features for each complex object
+-            print("Computing ESM features")
++            # Calculate ESM features, then build and save each graph, one complex at a time, so that only one
++            # complex's per-residue ESM features are held in memory (see stream_features_and_graphs)
++            print("Computing ESM features and creating graphs (streaming)")
+             self.esm_model, self.esm_batch_converter = self.load_esm_model()
+-            complex_objects = self.calculate_features(complex_objects)
++            successfully_processed = self.stream_features_and_graphs(complex_objects, complex_info_path)
+             del self.esm_model, self.esm_batch_converter
+ 
+             # Save index2smiles dictionary
+             if self.calc_mol_feats:
+                 write_json(os.path.join(self.dataset_dir, "processed", "ligand_embeddings", "index2smiles.json"), self.index2smiles_dict)
+ 
+-            # Save complex objects to LMDB if required
+-            if self.save_complex_info:
+-                map_size = 171798691840
+-                env = lmdb.open(complex_info_path, create=True, map_size=map_size)
+-                with env.begin(write=True) as txn:
+-                    for complex_object in complex_objects:
+-                        serialized_obj = pickle.dumps(complex_object)
+-                        txn.put(complex_object["name"].encode(), serialized_obj)
+-                env.close()
++            successfully_processed = list(set(successfully_processed))
++            write_list_to_txt(os.path.join(self.dataset_dir, "info", "processed_protein_ids.txt"), successfully_processed)
++
++            return successfully_processed
+ 
+         os.makedirs(os.path.join(self.dataset_dir, "processed", "graphs", f"{self.max_neighbors}_neighbors_{self.neighbor_dist_cutoff}_cutoff"), exist_ok=True)
+ 
