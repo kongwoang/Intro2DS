@@ -1,0 +1,22 @@
+{
+  "model": "DrugCLIP",
+  "framework": "Uni-Core",
+  "bedroc_alpha": 80.5,
+  "results": [
+    {
+      "benchmark": "DUD-E",
+      "auroc": 0.8069,
+      "bedroc": 0.5002,
+      "published_reference": {
+        "auroc": 0.807,
+        "bedroc": 0.500,
+        "gate": true
+      }
+    },
+    {
+      "benchmark": "LIT-PCBA",
+      "auroc": 0.5717,
+      "bedroc": 0.0623
+    }
+  ]
+}
