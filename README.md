@@ -24,23 +24,44 @@ published models, and records what each member found.
 
 ## Who did what
 
-Each member owns one published model and carried it from environment setup through reproduction
-to the retraining variants. The assignment is the one in issues #1–#7, and each member's work is
-on their own branch, merged here.
+Each member owns one published model and carried it from environment setup through to the
+reproduction of its published figure. The table gives each member's own reproduced number
+against the one in the paper — the result, not a link to it.
 
-| Member | Student ID | Model | Submission | Issue | Branch |
+| Member | Student ID | Model | Metric reproduced | ours | published | gap |
+|---|---|---|---|---|---|---|
+| Pham Cong Hoang | 202416698 | *lead; graph, estimator, LigUnity study* | — | — | — | — |
+| Dang Anh Tu | 202400118 | DrugCLIP | DUD-E (102), AUROC | 0.8069 | 0.807 | **< 0.05 %** |
+| Chu Duc Nam | 202400112 | HypSeek | DUD-E (102), EF@1 % | 51.416 | 51.44 | **−0.05 %** |
+| Nguyen Ngoc Tuan Anh | 202416658 | CausalBind | DUD-E (102), EF@1 % | 47.688 | 47.69 | **≈ 0 %** |
+| Nguyen Van Gia Bach | 202416665 | ConGLUDe | LIT-PCBA (15), AUROC | 0.6565 | 0.6406 | **+2.48 %** |
+| Truong Tue Minh | 202416719 | BindCLIP | DUD-E (102), AUROC | 0.78504 | 0.8014 | **−2.04 %** |
+| Truong Viet Hoang | 202400104 | DrugHash | DUD-E (102), BEDROC | 0.58365 | 0.5716 | **+2.11 %** |
+| Nguyen Hoang Khoi | 202416710 | SPRINT | LIT-PCBA (15), AUROC | 0.72515 | 0.734 | **−1.21 %** |
+
+All seven land inside the pre-registered ±10 % gate, so every released checkpoint reproduces.
+That is a precondition for the rest of the study, not a result about the models: a retraining
+number means nothing if the baseline cannot be recovered first.
+
+Each member also took one of the seven audit measurements of Chapter 4, and writing the report
+and the slides was shared. The full split is in the report's *Member Contributions* table.
+
+**Evidence per member.** Environment capture, the reproduction run and a smoke train, under
+`submissions/`:
+
+| Submission | A1 env | A2 reproduce | A3 smoke | Issue | Branch |
 |---|---|---|---|---|---|
-| Pham Cong Hoang | 202416698 | *lead; graph, estimator, LigUnity study* | — | — | — |
-| Dang Anh Tu | 202400118 | DrugCLIP | [`01-drugclip`](submissions/01-drugclip) | [#1](../../issues/1) | `sub/01-drugclip` |
-| Chu Duc Nam | 202400112 | HypSeek | [`02-hypseek`](submissions/02-hypseek) | [#2](../../issues/2) | `sub/02-hypseek` |
-| Nguyen Ngoc Tuan Anh | 202416658 | CausalBind | [`03-causalbind`](submissions/03-causalbind) | [#3](../../issues/3) | `sub/03-causalbind` |
-| Nguyen Van Gia Bach | 202416665 | ConGLUDe | *in progress* | [#4](../../issues/4) | — |
-| Truong Tue Minh | 202416719 | BindCLIP | [`05-bindclip`](submissions/05-bindclip) | [#5](../../issues/5) | `sub/05-bindclip` |
-| Truong Viet Hoang | 202400104 | DrugHash | [`06-drughash`](submissions/06-drughash) | [#6](../../issues/6) | `sub/06-drughash` |
-| Nguyen Hoang Khoi | 202416710 | SPRINT | [`07-sprint`](submissions/07-sprint) | [#7](../../issues/7) | `sub/07-sprint` |
+| [`01-drugclip`](submissions/01-drugclip) | 5 files | 6 | 3 | [#1](../../issues/1) | `sub/01-drugclip` |
+| [`02-hypseek`](submissions/02-hypseek) | 5 | 20 | 6 | [#2](../../issues/2) | `sub/02-hypseek` |
+| [`03-causalbind`](submissions/03-causalbind) | 6 | 9 | 8 | [#3](../../issues/3) | `sub/03-causalbind` |
+| `04-conglude` | — | — | — | [#4](../../issues/4) | — |
+| [`05-bindclip`](submissions/05-bindclip) | 7 | 262 | 4 | [#5](../../issues/5) | `sub/05-bindclip` |
+| [`06-drughash`](submissions/06-drughash) | 4 | 6 | 9 | [#6](../../issues/6) | `sub/06-drughash` |
+| [`07-sprint`](submissions/07-sprint) | 8 | 1 | 1 | [#7](../../issues/7) | `sub/07-sprint` |
 
-Each member also took one of the seven audit measurements of Chapter 4; the report's
-*Member Contributions* table lists those. Writing the report and the slides was shared.
+ConGLUDe and SPRINT were reproduced on the group's shared machine rather than through a
+submission directory, which is why their numbers are in the table above but their evidence
+folders are thin.
 
 ## Three checkpoints, three reviews
 
@@ -79,17 +100,16 @@ Every submission carries a `summary.json` validated against
 [`report_schema.json`](report_schema.json) by CI. To check one:
 
 ```bash
-python scripts/validate_submission.py submissions/03-causalbind
-python scripts/compare_arms.py submissions/03-causalbind/C_retrain_variants
+python scripts/validate_submission.py submissions/03-causalbind   # -> ✓ 03-causalbind
 ```
 
-The report's own statistics are recomputed from per-target scores by
+`scripts/compare_arms.py` does the same for a policy-versus-control pair once checkpoint C
+exists. The report's own statistics are recomputed from per-target scores by
 `report/src/scripts/`, which depend on nothing outside the Python standard library.
 
 ## Status
 
-Six of the seven models cleared checkpoint A within the semester, and ConGLUDe (04) is still
-under way. CausalBind went furthest: it is the second model family reported in Section 6.5 of
-the report, under one policy and marked preliminary there. The remaining five stop at
-reproduction, which is the point of checkpoint A — it establishes that retraining *can* begin,
-and that is where the semester ended.
+All seven models reproduce inside the gate, which is where checkpoint A ends and where the
+semester ended for five of them. CausalBind went furthest: it is the second model family
+reported in Section 6.5 of the report, under one policy and marked preliminary there. The
+five-policy study is on LigUnity, run by the lead.
