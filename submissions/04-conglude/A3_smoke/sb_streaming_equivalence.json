@@ -1,0 +1,13 @@
+{
+ "reference_graphs": 570,
+ "patched_graphs": 570,
+ "same_file_names": true,
+ "byte_identical": 570,
+ "content_equal_bytes_differ": 0,
+ "content_differs": [],
+ "max_abs_float_diff": 0.0,
+ "compared": 570,
+ "index2smiles.json_byte_identical": true,
+ "protein_sequences.fasta_byte_identical": true,
+ "verdict": "byte_identical"
+}

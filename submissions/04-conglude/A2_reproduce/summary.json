@@ -1,0 +1,87 @@
+{
+ "model": "ConGLUDe",
+ "assignee_id": "04-conglude",
+ "stage": "A2_reproduce",
+ "environment": {
+  "python": "3.11.17",
+  "torch": "2.7.0+cu128",
+  "cuda": "12.8",
+  "gpu": "Tesla T4, 15360 MiB (driver 580.178.04); Kaggle 'T4 x2', GPU 0 pinned with CUDA_VISIBLE_DEVICES=0",
+  "lockfile": "A1_env/environment.yml",
+  "notes": "Kaggle notebook; conda env built by upstream setup_env.sh cu128 (all pins resolved); lockfile = A1_env/conda_explicit.txt + requirements.txt (+ environment.yml); rdkit 2024.03.5",
+  "source_digest_ok": "a81e17cbcfbace4b310e155c97121fb79ca0b2736b3d5177a702e5d979b949c8"
+ },
+ "code": {
+  "upstream_url": "https://github.com/ml-jku/conglude",
+  "upstream_commit": "4cf11a135f67f1907c546749f10c93a5448516ab",
+  "changes_diff_sha256": "6ba97106491c7058e9c0d9a6c4c4e67cc161167bb5fd0a2c31e4948caf708706",
+  "frozen_sha256_file": "33dde10812725a5b899f0dba388986c6cdbb27ce5bf264096ae8424b6b020bb4",
+  "changes_justified": true
+ },
+ "run": {
+  "seed": 0,
+  "checkpoint_rule": "best",
+  "checkpoint_rule_source": "configs/callbacks/default.yaml: ModelCheckpoint monitor=avg_val/virtual_screening/bedroc, mode=max, save_top_k=1, save_last=false",
+  "command_file": "code/run.sh",
+  "checkpoint_sha256": "c0f685533b5e1d874fb1c76cbbd3010fa566e59fa0fcd3c75f7a19b2d98e139e",
+  "wall_clock_hours": 0.485,
+  "gpu_hours": 0.16
+ },
+ "results": [
+  {
+   "benchmark": "DUD-E",
+   "n_targets": 102,
+   "per_target_csv": "per_target_dude.csv",
+   "metrics": {
+    "auroc": 0.8185,
+    "bedroc": 0.4943,
+    "ef_0.005": 38.8844,
+    "ef_0.01": 31.7981,
+    "ef_0.05": 10.8321
+   },
+   "published_reference": {
+    "metric": "auroc",
+    "value": 0.8129000000000001,
+    "source": "Table G2 (Appendix G.1), ConGLUDe median of 3 re-runs, MAD 1.11",
+    "relative_gap_pct": 0.69,
+    "gate": false
+   },
+   "bedroc_alpha": 80.5
+  },
+  {
+   "benchmark": "LIT-PCBA",
+   "n_targets": 15,
+   "per_target_csv": "per_target_litpcba.csv",
+   "metrics": {
+    "auroc": 0.6565,
+    "bedroc": 0.1231,
+    "ef_0.005": 15.544,
+    "ef_0.01": 12.2145,
+    "ef_0.05": 4.5704
+   },
+   "published_reference": {
+    "metric": "auroc",
+    "value": 0.6406000000000001,
+    "source": "Table 1 (Sec. 4.1) = Table G1, ConGLUDe median of 3 re-runs, MAD 3.25",
+    "relative_gap_pct": 2.48,
+    "gate": true
+   },
+   "bedroc_alpha": 80.5
+  }
+ ],
+ "problems": [
+  "BEDROC alpha: code uses 80.5 (conglude/utils/metrics.py), the paper (App. E) states 85; BEDROC is not comparable to the paper.",
+  "model.py catches a failed checkpoint load, prints 'Unable to load ... weights.' and continues with random weights; checked absent in the logs.",
+  "eval.py does not seed; VirtualScreeningMetrics breaks score ties with torch.randperm, so BEDROC/EF can vary slightly between evaluations.",
+  "Paper values are the median of 3 training re-runs (MAD on LIT-PCBA: AUROC 3.25, BEDROC 2.06, EF1% 1.81); which run the released checkpoint is, is not stated.",
+  "trainer.deterministic is false upstream; two runs with the same seed are not bitwise identical (not changed).",
+  "Early stopping: the paper (App. D) states patience 100; the shipped configs/callbacks/default.yaml has 50. Runs use the shipped 50.",
+  "Resume (checkpoint_name=<dir>) only reloads component weights at model construction; train.py calls trainer.fit without ckpt_path, so epoch counter, optimizer, LR scheduler and early-stopping state restart, and the dir holds only the best epoch (save_top_k=1, save_last=false).",
+  "setup_env.sh sets LD_LIBRARY_PATH=$CONDA_PREFIX/lib as an env var, replacing it on activation; on hosts that find the NVIDIA driver through LD_LIBRARY_PATH (Kaggle) torch then sees no GPU. Driver paths were appended after activation; the script is unchanged.",
+  "process_data.py hard-codes 64 joblib workers; 64 processes were OOM-killed on Kaggle (4 vCPU, ~30 GB). Processing ran through code/run_process_data.py with num_workers=8 (execution knob; joblib keeps input order). SB's RCSB files were fetched in parallel first (same URL and file name as PDBGraphProcessor.download_pdb; list and date in A3_smoke/SB_pdb_fetch.tsv).",
+  "SB_train_val processing (process_data.py) keeps per-residue ESM-2 embeddings of all 43,298 chains in RAM before building graphs; on Kaggle (34 GB RAM) it was OOM-killed at 6,556 / 43,298 chains (~200 GB needed). Fixed with the approved streaming patch to conglude/utils/data_processing.py (changes.diff): features, graph and save per complex. Equivalence: A3_smoke/sb_streaming_equivalence.json (shipped vs patched code on the same PDB ids). The shipped run wrote no graphs before the kill, so there was no partial output to compare.",
+  "code/frozen.sha256 lists conglude/utils/data_processing.py (training-feature code, listed because the sheet says to err on listing too many); the listing was generated before the streaming patch and not regenerated, so that one file no longer matches it (code/frozen_check_after_patch.txt).",
+  "n_actives / n_total are line counts of the benchmark actives.txt / inactives.txt (code/make_per_target.py), not counts of what the model scored; molecules the featuriser rejects would make them differ.",
+  "checkpoint_sha256 is the sha256 of A2_reproduce/checkpoint_sha256.txt, the sha256sum listing of the 8 files in checkpoints/best_model (the model loads 4 component .pth files)."
+ ]
+}

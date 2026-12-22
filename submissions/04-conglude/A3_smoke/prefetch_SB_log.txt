@@ -1,0 +1,36 @@
+
+# [2026-10-27T09:45:37] cwd=/kaggle/temp/conglude
+$ python /kaggle/temp/scripts/prefetch_pdbs.py /kaggle/temp/conglude/data/datasets/train_val_datasets/SB_train_val/info/protein_ids.txt data/pdb_files 32 /kaggle/working/out/A3_smoke/SB_pdb_fetch.tsv
+WARNING: overwriting environment variables set in the machine
+overwriting variable ['LD_LIBRARY_PATH']
+2000/23553 in 80 s
+4000/23553 in 139 s
+6000/23553 in 198 s
+8000/23553 in 269 s
+10000/23553 in 364 s
+12000/23553 in 407 s
+14000/23553 in 465 s
+16000/23553 in 541 s
+18000/23553 in 604 s
+20000/23553 in 666 s
+22000/23553 in 732 s
+23553 ids, 24 not fetched, 774 s
+# exit=0 seconds=774.4
+
+# [2026-10-28T09:27:21] cwd=/kaggle/temp/conglude
+$ python /kaggle/temp/scripts/prefetch_pdbs.py /kaggle/temp/conglude/data/datasets/train_val_datasets/SB_train_val/info/protein_ids.txt data/pdb_files 32 /kaggle/working/out/A3_smoke/SB_pdb_fetch.tsv
+WARNING: overwriting environment variables set in the machine
+overwriting variable ['LD_LIBRARY_PATH']
+2000/23553 in 67 s
+4000/23553 in 121 s
+6000/23553 in 174 s
+8000/23553 in 234 s
+10000/23553 in 314 s
+12000/23553 in 353 s
+14000/23553 in 403 s
+16000/23553 in 470 s
+18000/23553 in 525 s
+20000/23553 in 578 s
+22000/23553 in 635 s
+23553 ids, 24 not fetched, 673 s
+# exit=0 seconds=673.2

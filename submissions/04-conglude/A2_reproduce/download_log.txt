@@ -1,0 +1,20 @@
+
+# [2026-10-27T09:24:57] cwd=/kaggle/temp/conglude
+$ python download_data.py --dataset_name vs
+WARNING: overwriting environment variables set in the machine
+overwriting variable ['LD_LIBRARY_PATH']
+Downloading dataset litpcba.
+Unzipping dataset litpcba.
+Downloading dataset dude.
+Unzipping dataset dude.
+# exit=0 seconds=658.0
+
+# [2026-10-28T09:18:36] cwd=/kaggle/temp/conglude
+$ python download_data.py --dataset_name vs
+WARNING: overwriting environment variables set in the machine
+overwriting variable ['LD_LIBRARY_PATH']
+Downloading dataset litpcba.
+Unzipping dataset litpcba.
+Downloading dataset dude.
+Unzipping dataset dude.
+# exit=0 seconds=513.5

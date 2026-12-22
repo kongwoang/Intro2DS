@@ -1,0 +1,11 @@
+# sha256 of the A3 run package as it stands in code/a3_package/.
+#
+# NOT the package the operator ran. They were handed id ff099fb2; this copy is that package with
+# their own hydra fix folded in (the widened logger=null retry condition in the training cell, and
+# ~logger in the compose() call that counts batches), so it hashes differently by design.
+# Per run-package policy the operator made their change in a copy, run_a3_vuw1.ipynb, leaving the
+# handed-over original byte-identical; this file records what the NEXT run would execute.
+#
+e195152d962f7cac432d88140a0d0bfeb8f9d15a17bb4b1b3aa7312437035008  README_RUN.md
+13dc7dd13e2d0ea6c2f0d9c3b5aae2081db25db8412b60409885c62aa2932e5f  run_a3.ipynb
+5b2f2ce19a971cdcb0618732288685c78ecf048253e820cbc7da81802e9a2ace  run_on_rented_box.sh

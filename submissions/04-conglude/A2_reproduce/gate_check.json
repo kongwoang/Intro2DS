@@ -1,0 +1,24 @@
+{
+ "dude": {
+  "metric": "auroc",
+  "published": 0.8129000000000001,
+  "source": "Table G2 (Appendix G.1), ConGLUDe median of 3 re-runs, MAD 1.11",
+  "gate": false,
+  "reproduced_mean_over_targets": 0.8185118238131205,
+  "relative_gap_pct": 0.69,
+  "within_10pct": true,
+  "per_target_rows": 102,
+  "csv": "/kaggle/working/out/A2_reproduce/raw_results/results/dude/2026-10-27_09-45/metrics/metrics.csv"
+ },
+ "litpcba": {
+  "metric": "auroc",
+  "published": 0.6406000000000001,
+  "source": "Table 1 (Sec. 4.1) = Table G1, ConGLUDe median of 3 re-runs, MAD 3.25",
+  "gate": true,
+  "reproduced_mean_over_targets": 0.656513798236847,
+  "relative_gap_pct": 2.48,
+  "within_10pct": true,
+  "per_target_rows": 15,
+  "csv": "/kaggle/working/out/A2_reproduce/raw_results/results/litpcba/2026-10-27_09-45/metrics/metrics.csv"
+ }
+}

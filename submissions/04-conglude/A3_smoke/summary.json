@@ -1,0 +1,52 @@
+{
+ "model": "ConGLUDe",
+ "assignee_id": "04-conglude",
+ "stage": "A3_smoke",
+ "environment": {
+  "python": "3.11.17",
+  "torch": "2.7.0+cu128",
+  "cuda": "12.8",
+  "gpu": "Tesla T4, 15360 MiB (driver 580.178.04), Kaggle 'T4 x2' with GPU 0 pinned via CUDA_VISIBLE_DEVICES=0, for the SB processing and the equivalence proof; NVIDIA RTX A5000, 23.55 GiB, for the operator's run of the A3 package",
+  "lockfile": "A1_env/environment.yml",
+  "notes": "Two machines. The SB processing, the streaming-patch equivalence proof and the RCSB prefetch ran on the same Kaggle environment as A1 and A2 (conda env from upstream setup_env.sh cu128; lockfile = A1_env/conda_explicit.txt + requirements.txt + environment.yml). The training steps were handed to the operator as a run package (code/a3_package/, id ff099fb2) and ran on an RTX A5000; that machine built its environment from this lockfile and its pip freeze comparison passed. NO TRAINING STEP HAS COMPLETED ON EITHER MACHINE: see problems, A3_smoke/operator_a5000_report.md and REPORT.md.",
+  "source_digest_ok": "a81e17cbcfbace4b310e155c97121fb79ca0b2736b3d5177a702e5d979b949c8"
+ },
+ "code": {
+  "upstream_url": "https://github.com/ml-jku/conglude",
+  "upstream_commit": "4cf11a135f67f1907c546749f10c93a5448516ab",
+  "changes_diff_sha256": "6ba97106491c7058e9c0d9a6c4c4e67cc161167bb5fd0a2c31e4948caf708706",
+  "frozen_sha256_file": "33dde10812725a5b899f0dba388986c6cdbb27ce5bf264096ae8424b6b020bb4",
+  "changes_justified": true
+ },
+ "run": {
+  "seed": 0,
+  "checkpoint_rule": "best",
+  "checkpoint_rule_source": "configs/callbacks/default.yaml: ModelCheckpoint monitor=avg_val/virtual_screening/bedroc, mode=max, save_top_k=1, save_last=false",
+  "command_file": "code/run.sh",
+  "epochs": 0,
+  "batch_size": 64,
+  "update_freq": 1,
+  "wall_clock_hours": 8.844,
+  "gpu_hours": 5.739
+ },
+ "results": [],
+ "problems": [
+  "NO TRAINING RUN EXISTS. The smoke train, the checkpoint load-back, the resume test and the full epoch have never completed on any machine. epochs=0 in this summary is literal, not a placeholder. Kaggle ran out of writable disk before reaching the training steps; the operator's RTX A5000 reached training and ran out of GPU memory. Everything up to and including SB processing has executed.",
+  "The shipped training config does not fit a 24 GB card. On an IDLE RTX A5000 (1 MiB in use by anything else) the smoke run reached 23.43 GiB of 23.55 and OOMed at batch 2 of 20, inside vnegnn pocket_to_residue (EGNNLayer.propagate -> message_net). Two earlier attempts on the same card, with 5.0 GiB held by another job, died at batch 0 with peaks of 18.3 and 18.2 GiB. The three deaths were in different batches and different layers, so the peak is set by the largest complex in a batch, not by a fixed footprint: some batches fit and some do not. Transcript: A3_smoke/operator_a5000_report.md.",
+  "batch_size=64 and update_freq=1 in this summary are the shipped SB values, deliberately unchanged. Gradient accumulation was considered as the way to fit a 24 GB card and rejected: SB_virtual_screening_loss, protein_loss and pocket_ranking_loss are all InfoNCELoss, a cross-entropy over the batch's own similarity matrix, so the negatives are the batch's own members. The paper states the recipe in those terms (App. D: a batch size of 64 on structure-based data, resulting in 63 negative ligands per protein and vice versa through in-batch negative sampling). Eight micro-batches of 8 give each micro-batch 7 negatives instead of 63, and the accumulated gradient is not the gradient of a batch of 64. Lowering SB_train.batch_size would also change p_LB in PLDataModule.train_dataloader, and with it the SB/LB mixing and the 498 batches per epoch. B and both C arms therefore need a card larger than 24 GB, and nothing was added to code/changes.diff for this. Reasoning in REPORT.md, The batch decision.",
+  "498 training batches per epoch is measured, not assumed (SB_train 24,818 groups at batch 64; LB_train 1,745 at batch 16; validation 7 + 3 batches), from count_train_batches on the operator's third attempt, 263.6 s. It is the only training-path number that exists, and the whole B/C estimate is built on it.",
+  "There is no measured per-epoch wall clock, so the B/C estimate in REPORT.md is provisional. Its only rate is 0.24 it/s, read off the tqdm line of the run that then OOMed, covering batches 0-1 on a card at 99.5 % of its memory. It is not a per-epoch measurement and is marked as such wherever it is used.",
+  "wall_clock_hours and gpu_hours are the two machines added together. Kaggle: 2.819 h wall, 2.416 h GPU-held (SB processing plus the two equivalence runs), computed from A3_smoke/timings.json, which is shipped so the arithmetic can be checked. Operator RTX A5000, as reported on the issue and not measured by me: 6.025 h wall, 3.323 h GPU-held (SB parse + ESM-2 + graphs 3 h 15 m, plus count_train_batches 263.6 s); the three OOMed training attempts were not timed and are not in either figure. Per-step detail in A3_smoke/operator_a5000_report.md.",
+  "Checkpoint A cost more than the sheet's 'under 1 GPU-hour total' guide: 5.9 GPU-hours across A2 and A3. Almost all of it is one-time SB feature processing (ESM-2 over 43,298 chains, 156 GB of graphs), not training and not scoring; A2, the part the sheet budgets, was 0.16 GPU-hours. The SB tree is processed once and reused unchanged by B and by both C arms, because only the LB corpus changes between arms, so this is a cost the later checkpoints do not repeat.",
+  "SB processing does not fit in memory as shipped: it holds every chain's per-residue ESM-2 embeddings (L x 1280 float32) until all 43,298 chains are done, needing about 200 GB of RAM. On Kaggle (34 GB) it was OOM-killed at 6,556 / 43,298 chains, exit -9. Fixed by the streaming patch to conglude/utils/data_processing.py (code/changes.diff, hunk 2), approved on the issue. Equivalence against a pristine checkout of the pinned commit over the same 300 SB PDB ids: 570 / 570 graphs byte-identical, index2smiles.json and protein_sequences.fasta byte-identical (A3_smoke/sb_streaming_equivalence.json). The killed shipped run wrote no graph before it died, so this subset comparison stands in for a whole-tree one.",
+  "The streaming run on Kaggle then stopped at 6,630 / 43,298 complexes with a file write failure, exit 1: Kaggle's real writable disk is far below the 1.1 TB its scratch volume reports, and the SB graphs alone are 156 GB as measured later on the A5000. That is why the training steps moved to a run package.",
+  "process_data.py hard-codes 64 joblib workers (NUM_WORKERS, and LigandProcessor's default), which was OOM-killed on a 4-vCPU / 34 GB machine. Processing ran through code/scripts/run_process_data.py with num_workers=8, an execution knob: joblib returns results in input order. SB's RCSB files were fetched in parallel beforehand, from the same URL and to the same file names PDBGraphProcessor.download_pdb uses (A3_smoke/SB_pdb_fetch.tsv, A3_smoke/prefetch_SB_log.txt).",
+  "SB processing downloads 23,553 structures from RCSB at processing time, and 24 were not fetchable on 2026-10-28 (listed in A3_smoke/SB_pdb_fetch.tsv with the fetch date). A later run can get different files, so SB is processed once, hashed, and reused across B and every C run.",
+  "process_data.py sets OVERWRITE = False, so regenerating LB processed/ from new SMILES silently reuses an existing tree unless it is moved aside first. The package moves it aside. Skipping that would train every C arm on the released features and report that the variant made no difference.",
+  "logger=null, which the assignment sheet asks for, fails outright with the pinned hydra 1.3.2: 'Config group override must be a string or a list. Got NoneType'. Runs fall back to ~logger, which gives Lightning's local default logger and sends nothing to W&B, which is what the sheet's intent requires. The package's retry condition originally fired only on a LearningRateMonitor message; the operator widened it and fixed the same override in the compose() call, and both are folded into code/a3_package/run_a3.ipynb.",
+  "The documented resume does not resume. train.py checkpoint_name=<dir> only reloads the component weights when the model is constructed; trainer.fit gets no ckpt_path, so the epoch counter, optimizer, LR scheduler and early-stopping state all restart, and the directory only ever holds the best epoch (save_top_k=1, save_last=false). Raised on the issue. The package includes a resume test that will show it; that test has not run.",
+  "What stops a run: max_epochs 500 (configs/trainer/default.yaml) with EarlyStopping patience 50 on avg_val/virtual_screening/bedroc (configs/callbacks/default.yaml). The paper (App. D) says 200-350 epochs at patience 100, so the shipped configuration and the paper disagree; runs use the shipped 50. The length of B is therefore not known in advance and the estimate is given as a range over 51, 200, 350 and 500 epochs.",
+  "trainer.deterministic is false upstream, so two runs with the same seed are not bitwise identical. Recorded as a limitation, not changed.",
+  "code/frozen.sha256 lists conglude/utils/data_processing.py (training-feature code, listed because the sheet says to err on listing too many); the listing was generated before the streaming patch and has never been regenerated, so that one file no longer matches it (code/frozen_check_after_patch.txt). It is not on the evaluation path."
+ ]
+}
