@@ -1,0 +1,91 @@
+\chapter{Conclusion and Future Work}
+\label{ch:conclusion}
+
+\section{Conclusion}
+
+This report set out to ask what a virtual-screening model's exclusion filter leaves behind, and
+it answers the question in two parts that are worth separating even at the end.
+
+The first is that the question is answerable at all. Before an exclusion rule can be audited, the
+benchmark and the training corpus have to be placed in one vocabulary, and the entities they name
+have to be reconciled where the sources disagree --- which they do, systematically, for exactly
+the targets where the disagreement matters most. VS-LeaKG is that reconciliation: 11{,}855{,}290
+nodes and 179{,}690{,}624 edges, seven kinds of relation stored as measured quantities rather
+than as verdicts, and a split generator that emits a removal certificate so any arm can be
+rebuilt without the graph. On that structure, four audits show that published exclusion practice,
+which acts on protein identity or sequence similarity, does not reach a filter's own keying
+error, a binding site shared between proteins no sequence criterion relates, a structure
+deposited before the benchmark was written, or the targets two benchmarks have in common.
+
+The second is that what survives is not inert. Twenty training runs, nine of them matched pairs,
+put a number on it: removing the ligand-related records costs 7.3 points of EF@1\,\% on DUD-E and
+2.1 on DEKOIS~2.0 beyond the cost of removing as many records at random, removing the
+protein-side relations costs about 20 and 8, and every interval in every seed on both benchmarks
+excludes zero. A random removal of the same size costs 0.13 points, so the effect is attributable
+to which records went rather than to how many. The policies are not redundant: the two effects are only
+weakly correlated in magnitude across targets, which is the finding that makes the
+single-pathway filters of current practice look narrow rather than merely incomplete. And a time-based removal, which needs no similarity threshold and which the standard
+benchmarks cannot distinguish from zero, costs 3.65 points on a test set contemporary with the records it
+removed --- a benchmark can be blind to an exclusion failure by construction.
+
+Two of our own results are negative and are reported as results. The graph-based predictor ranks
+targets for audit but cannot predict the effect as a number, and it fails outright on the one
+policy whose per-target structure would have been most useful. The per-target effects of a single
+seed are too noisy to characterise individual targets at all. Both bound what the method can be
+used for, and neither is visible without having done the experiment.
+
+\section{Future work}
+
+What remains is set out below, in the order in which it would change a conclusion.
+
+\paragraph{Generality across model families.} Only one of the five policies has been run on a
+second model family, and the ordering of the policies rests on a single model, which is the
+report's largest single limitation. Section~\ref{sec:families} has brought seven published models
+through the reproduction gate that precedes retraining them; what remains is the retraining
+itself, on each model's own released corpus and on variants of it built by the same policy
+machinery. The practical consequence is substantial. If the ordering is stable across families, a
+benchmark can be audited once and the result applied to models not yet trained. If it is not,
+conclusions must be stated per model family --- a narrower result, but the correct one.
+
+\paragraph{Per-pathway attribution.} The five policies already separate the ligand side from the
+protein side, and Section~\ref{sec:orthogonal} shows that the separation is informative rather
+than cosmetic. They do not resolve the seven pathways individually. Removing pathways one at a
+time would give per-pathway effects, but these are not additive: the pathways overlap
+substantially, since a training molecule similar to a benchmark active commonly shares its
+scaffold and was commonly measured on a related protein. Attribution across overlapping
+contributions is a standard problem with a standard solution --- averaging each contributor's
+marginal effect over all subsets of the others --- and applied here it would yield an ordering of
+pathways by measured influence. Should that ordering differ from the relative importance assumed
+in current practice, where protein identity receives the filters and the other pathways do not,
+the discrepancy is itself informative.
+
+\paragraph{The strictness--cost trade-off.} Benchmark and dataset designers face a trade-off
+between strictness and retained data that Table~\ref{tab:policy} quantifies on one side only: the
+data a policy removes is measurable without training anything, whereas the resulting score is
+not. Sweeping strictness along each pathway and recording both quantities would characterise the
+trade-off completely, giving a designer the expected cost of a chosen level of strictness.
+
+\paragraph{Extensions to the graph.} Three are worth naming. The cross-family pocket comparison
+of Section~\ref{sec:pdbrecurrence} used a structural prefilter, so it describes how often binding
+sites coincide among structurally similar pairs rather than among all pairs that sequence
+clustering separates; removing the prefilter requires scoring a search space larger by four
+orders of magnitude. Training-set overlays can also be expressed as a query over data the graph
+already holds rather than built from a released file, which is how the method would reach models
+whose training data was never published --- the majority, and the case where an independent audit
+has most value. And dating the experimental portion of the graph at the level of individual
+measurements, rather than only the publications reporting them, would extend the threshold-free
+reasoning of Section~\ref{sec:chronology} to ligand-based models. Adding a further benchmark
+requires only one loader written against a fixed contract, which was a design objective: a
+benchmark published subsequently should be auditable without rebuilding what already works.
+
+\section{Data and code availability}
+
+The graph is distributed as two tabular files with a manifest recording their checksums, per-type
+counts and the reference-database releases used, so a copy can be verified without being re-read.
+The construction pipeline, the two audit suites, the diagnostics underlying
+Chapter~\ref{ch:audit} and the split generator with its certificate format are in the project
+repository. The main LigUnity policy contrasts, the temporal comparison and the
+size-sensitivity estimate are recomputed from the per-target scores by
+\texttt{scripts/stats\_pure.py} and \texttt{scripts/sizecurve\_pure.py}, which depend on
+nothing outside the Python standard library; the predictor output is recorded in
+\texttt{data/predictor\_protocol.txt}, and reproducing it requires the graph feature table.

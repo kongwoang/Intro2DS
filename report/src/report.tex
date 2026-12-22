@@ -1,0 +1,193 @@
+\documentclass[a4paper, 12pt]{extreport}
+
+\usepackage{xcolor}
+\usepackage{color}
+\usepackage[unicode]{hyperref}
+\hypersetup{
+    colorlinks=true,
+    citecolor=black,
+    urlcolor=black,
+    linkcolor=black
+}
+\usepackage[nottoc,numbib]{tocbibind}
+\usepackage{xurl}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{indentfirst}
+\usepackage{comment}
+\usepackage{titlesec}
+\usepackage[skip=6pt plus1pt, indent=25pt]{parskip}
+
+% Compact chapter openings. The extreport default reserves roughly a third of the page for a
+% two-line display heading; at nine chapters that is three pages of white space.
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries}{\Large\chaptertitlename\ \thechapter}{8pt}{\huge}
+\titlespacing*{\chapter}{0pt}{-18pt}{18pt}
+\titlespacing*{\section}{0pt}{12pt plus 2pt minus 2pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 2pt}{2pt}
+\usepackage[a4paper, left=25mm, right=19mm, top=20mm, bottom=20mm]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta, fit, backgrounds, calc}
+\usepackage{pgfplots}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{mathtools}
+\usepackage{mathpple}
+\usepackage{listings}
+\usepackage{scrextend}
+\usepackage{float}
+
+\definecolor{dkgreen}{rgb}{0,0.6,0}
+\definecolor{gray}{rgb}{0.5,0.5,0.5}
+\definecolor{mauve}{rgb}{0.58,0,0.82}
+\lstset{frame=tb,
+  language=C++,
+  aboveskip=3mm,
+  belowskip=1mm,
+  showstringspaces=false,
+  columns=flexible,
+  basicstyle={\small\ttfamily},
+  numbers=none,
+  numberstyle=\tiny\color{gray},
+  keywordstyle=\color{blue},
+  commentstyle=\color{dkgreen},
+  stringstyle=\color{mauve},
+  breaklines=true,
+  breakatwhitespace=true,
+  tabsize=3
+}
+
+\captionsetup[subfigure]{labelformat=simple}
+\renewcommand{\thesubfigure}{(\alph{subfigure})}
+
+\usepackage[backend=bibtex,style=numeric-comp,sorting=none,maxcitenames=2]{biblatex}
+\addbibresource{references.bib}
+\AtBeginBibliography{\small}
+\pgfplotsset{compat=1.18}
+
+% Float placement. The defaults reserve 20 % of every page for text and refuse a float page
+% below 50 % occupancy, which pushes a half-page figure onto a page of its own and leaves the
+% preceding page short. These let a figure share a page with the text that discusses it.
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.70}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.78}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+
+
+\usepackage{longtable}
+\usepackage{array}
+
+\begin{document}
+\thispagestyle{empty}
+
+\begin{center}
+
+{\Large \textbf{HANOI UNIVERSITY OF SCIENCE AND TECHNOLOGY}}\\[4pt]
+{\large School of Information and Communications Technology}\\[1pt]
+
+\rule{12cm}{0.4pt}\\[1.2cm]
+
+\includegraphics[width=0.70\textwidth]{logo-soict-hust-1-1.png}\\[1.2cm]
+
+{\fontsize{30pt}{34pt}\selectfont \textbf{FINAL REPORT}}\\[0.5cm]
+{\fontsize{15pt}{1}\selectfont INTRODUCTION TO DATA SCIENCE -- IT4142E}\\[0.7cm]
+{\fontsize{17pt}{1}\selectfont \textbf{VS-LeaKG: a knowledge graph of virtual-screening}\\
+\fontsize{17pt}{1}\selectfont \textbf{benchmarks and model training sets}}\\[1.2cm]
+
+\begin{center}
+\begin{tabular}{cc}
+\parbox{7cm}{\centering {\large \textbf{\Large Pham Cong Hoang}}\\[0.1cm] Student ID: 202416698}
+&
+\parbox{7cm}{\centering {\large \textbf{\Large Nguyen Ngoc Tuan Anh}}\\[0.1cm] Student ID: 202416658}
+\\[0.5cm]
+\parbox{7cm}{\centering {\large \textbf{\Large Truong Tue Minh}}\\[0.1cm] Student ID: 202416719}
+&
+\parbox{7cm}{\centering {\large \textbf{\Large Nguyen Van Gia Bach}}\\[0.1cm] Student ID: 202416665}
+\\[0.5cm]
+\parbox{7cm}{\centering {\large \textbf{\Large Nguyen Hoang Khoi}}\\[0.1cm] Student ID: 202416710}
+&
+\parbox{7cm}{\centering {\large \textbf{\Large Dang Anh Tu}}\\[0.1cm] Student ID: 202400118}
+\\[0.5cm]
+\parbox{7cm}{\centering {\large \textbf{\Large Truong Viet Hoang}}\\[0.1cm] Student ID: 202400104}
+&
+\parbox{7cm}{\centering {\large \textbf{\Large Chu Duc Nam}}\\[0.1cm] Student ID: 202400112}
+\end{tabular}
+\end{center}
+
+\vfill
+{\LARGE \textbf{Lecturer}}\\[8pt]
+{\Large \textbf{Dr. Nguyen Duc Anh}}\\
+\vfill
+{\large Ha Noi, \today}
+
+\end{center}
+
+% keep hyphenated names such as DUD-E and LIT-PCBA on one line
+\exhyphenpenalty=10000
+\emergencystretch=3em
+\setcounter{tocdepth}{1}
+\newpage
+
+
+% ---------------------------------------------------------------- abstract
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+Virtual-screening models are published with the assurance that the benchmark they are scored on
+was excluded from their training data. This report asks what such an assurance leaves behind, and
+answers in two stages.
+
+The first is \textbf{VS-LeaKG}, a knowledge graph of 11{,}855{,}290 nodes and 179{,}690{,}624
+edges that places eight benchmark corpora, their experimental provenance in ChEMBL and BindingDB,
+the structural record of the Protein Data Bank and the released training files of audited models
+under a single entity resolution. It records seven kinds of relation between a benchmark example
+and a training record, each stored as a measured quantity rather than as a verdict. The audit it
+supports shows that published exclusion rules, which are expressed over protein identity or
+sequence similarity, do not cover what they are assumed to: a filter keyed to the structure a
+benchmark distributes misses the protein its actives were measured on, binding sites recur on
+proteins that sequence clustering separates, and benchmark pockets contain structures that were
+public before the benchmark existed. One model's own published filter leaves 22.0\,\% of DUD-E
+actives and 25.1\,\% of DEKOIS actives in its training corpus as identical molecules, three
+quarters of them through assays on \emph{other} proteins --- the one cause that no correction of
+the protein list can reach.
+
+The second stage tests whether any of this changes a reported score. We trained a contrastive
+screening model in nine policy--control pairs plus two baseline runs, twenty runs in all. Each
+pair was matched on record and assay counts before the model's own filtering, so that the effect
+of removing \emph{those} records is separated from the effect of removing \emph{that many}. Removing ligand-related records costs 7.3 points of EF@1\,\% on
+DUD-E beyond the matched control and the protein-side policies about 20, with every interval
+excluding zero. The two effects are only weakly correlated across targets, which makes the single-pathway
+filters of current practice narrow rather than merely incomplete, and a time-based removal whose
+effect the standard benchmark cannot distinguish from zero costs 3.65 points on a test set
+contemporary with the records it removed.
+
+\newpage
+\input{sections/00_ack}
+\newpage
+\input{sections/00_contrib}
+
+\newpage
+\tableofcontents
+\newpage
+
+\input{sections/01_intro}
+\input{sections/02_related}
+\input{sections/03_data}
+\input{sections/04_audit}
+\input{sections/05_design}
+\input{sections/06_results}
+\input{sections/07_discussion}
+\input{sections/08_conclusion}
+
+\appendix
+\input{sections/A_appendix}
+
+\printbibliography[title={References}]
+
+\end{document}

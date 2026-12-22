@@ -1,0 +1,236 @@
+\chapter{Supplementary Material}
+\label{app:supp}
+
+\section{Verification procedures}
+\label{app:verification}
+
+Three safeguards run on every build, deliberately of different kinds.
+
+\textbf{Write verification.} The written files are read back and checked for corruption, dangling
+edges and per-type counts, deliberately with a different software library from the one that wrote
+them so that the check does not share the writer's blind spots. Any mismatch quarantines the
+files, so a graph that failed cannot be picked up downstream. Validation also runs before
+writing, and a corrupted value is localised to a known region of the file; an intermittent fault
+of this kind has been observed and remains without an identified cause, which is why the check is
+performed on every build rather than once.
+
+\textbf{Structural invariants.} Over forty assertions: every edge connects the node types its
+relation declares; every recorded node degree equals its real edge count; every similarity edge
+carries its value and lies inside the declared range; no non-pathway relation has been attached
+to a pathway. \textbf{0 failures.} Degree is checked explicitly because downstream analyses read
+it when discounting relations through highly connected intermediates: a recorded count that
+disagrees with the graph would propagate silently into every such weighting.
+
+\textbf{Biological and structural consistency.} A hand-written truth table of \textbf{52}
+(benchmark target $\to$ UniProt) pairs, determined manually from the gene and the assay
+description, independently of the resolver. \textbf{52/52 correct.}
+
+The same audit reports what it cannot assert: pathway coverage, the label confounding of
+Table~\ref{tab:confound}, the connected-component curves, 7 unparseable scaffold labels out of
+20{,}000 sampled, and the 98 pockets that take part in no pocket relation at all. Those are
+reported rather than failed, because they are properties of the data and not errors in the build.
+
+\section{Controlled vocabularies and minor entity types}
+\label{app:vocab}
+
+\textbf{Complex} (467{,}350) is one protein--ligand binding site in the PDB, keyed on entry,
+chain and site number; 49{,}287 of them (10.5\,\%) have no protein assignment and 82{,}088
+(17.6\,\%) no publication. \textbf{Assay} (876{,}159) carries the ChEMBL confidence score,
+without which the provenance pathway would weigh a direct binding measurement and a phenotypic
+screen filed against a protein family identically. \textbf{Scaffold} (577{,}542) is the
+Bemis--Murcko framework of the parent molecule, keyed with stereochemistry removed: keying on a
+form that carries stereochemistry would divide one framework across several entities and allow a
+split intended to separate scaffolds to place two examples of the same framework on opposite
+sides. \textbf{PDBEntry} (110{,}411) is one PDB structure with its resolution;
+\textbf{ProteinCluster} (52{,}821) one MMseqs2 cluster at one level; \textbf{TimeBin} (50) a
+calendar year, 1974--2024; \textbf{Split} (12) a corpus's published partition or a marker saying
+none was published; \textbf{DatasetSource} (8) a benchmark corpus; and \textbf{LabelType} (4),
+\textbf{DecoyProtocol} (4) and \textbf{DecoyProtocolClass} (2) the label vocabulary.
+
+\section{Ligand descriptors}
+\label{app:descriptors}
+
+Each Ligand entity carries eleven descriptors, computed on the molecule as the corpus supplies it
+rather than on its salt-stripped parent: molecular weight, cLogP, hydrogen-bond donors and
+acceptors, rotatable bonds, topological polar surface area, formal charge, heavy atom count, ring
+count, aromatic ring count and fraction of sp$^3$ carbon, together with the scaffold structure.
+DUD-E and DEKOIS select decoys to match actives on these properties in the shipped form, so
+computing them on the parent would not reproduce the matching the benchmarks performed.
+
+\section{Pocket comparison in protein coordinates}
+\label{sec:residues}
+
+A pocket was originally recorded as a list of residue numbers taken from whichever structure its
+benchmark supplied. Those numbers belong to the crystal rather than to the protein: two
+structures of one protein number it differently, and BioLiP ships two different numberings for
+the same site, differing by one on the first entry in its file. In consequence, asking whether
+two pockets are the same pocket could never be a lookup --- it required a structural alignment,
+even for two crystals of a single protein.
+
+Re-expressing each pocket in the coordinate system of its \emph{protein} removes that obstacle.
+Each pocket's chain is aligned to its own target protein and the alignment is followed position
+by position, so every pocket residue acquires the index it occupies on the protein: 1{,}343 of
+1{,}346 pockets map onto their own accession at a mean identity of 0.96, and 1{,}299 have every
+residue placed. Positions are assigned by following the alignment column by column rather than by
+interpolating between its endpoints, which would be exact only where the alignment contains no
+insertions --- true for 641 of the 1{,}341 mapped pockets, and for the remainder would displace
+each position by the number of insertions preceding it with nothing in the output to indicate the
+error.
+
+\textbf{What this makes possible.} \textbf{126 proteins carry more than one pocket} in this
+graph. Estrogen receptor $\alpha$ carries thirty-three, contributed by four different benchmarks;
+PPAR-$\gamma$ nineteen; ERK2 seventeen. Their overlap is now a set operation: measured as the
+Jaccard index of their residue sets on the protein, the estrogen-receptor pockets supplied by
+BayesBind and BigBind agree at \textbf{1.00}, either of those against DUD-E at 0.66, and DUD-E
+against LIT-PCBA at 0.47. The first figure is itself a finding of a modest kind: BayesBind and
+BigBind supply the identical pocket for this target, which follows from BayesBind being derived
+from BigBind and is now readable from the data rather than from the two papers. Where two
+benchmarks supply the same binding site of the same protein, reporting results on both is weaker
+evidence of generality than it appears, and the graph makes the overlap checkable for any pair.
+
+\section{Effects on BEDROC and AUROC}
+\label{app:metrics}
+
+EF@1\,\% is the metric the enrichment literature leads with, and it is also the noisiest, since
+it depends on a single cut of the ranking. Table~\ref{tab:metrics} repeats the first-seed
+measurement on BEDROC and AUROC.
+
+\begin{table}[H]
+\centering
+\caption{$\Lambda$ on the other two metrics, first seed. A positive value means the policy arm
+scores below its matched control. The intervals are bootstraps over targets, as before.}
+\label{tab:metrics}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Benchmark} & \textbf{Policy} & \textbf{$\Lambda$ BEDROC} & \textbf{$\Lambda$ AUROC} \\
+\midrule
+DUD-E  & \textsc{Ligand}       & $+0.130$ \small[0.088, 0.175] & $+0.031$ \small[0.009, 0.052] \\
+       & \textsc{Prot.+pocket} & $+0.305$ \small[0.246, 0.365] & $+0.116$ \small[0.084, 0.149] \\
+       & \textsc{All}          & $+0.315$ \small[0.249, 0.380] & $+0.151$ \small[0.115, 0.191] \\
+\addlinespace
+DEKOIS & \textsc{Ligand}       & $+0.073$ \small[0.045, 0.103] & $+0.019$ \small[0.005, 0.033] \\
+       & \textsc{Prot.+pocket} & $+0.254$ \small[0.198, 0.314] & $+0.061$ \small[0.039, 0.084] \\
+       & \textsc{All}          & $+0.247$ \small[0.189, 0.309] & $+0.061$ \small[0.032, 0.091] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All twelve intervals exclude zero and the ordering of the policies is preserved, so the effect is
+not an artefact of where EF@1\,\% cuts the ranking. AUROC moves least, which is expected: it
+integrates over the whole ranking, and the relations removed here concentrate their influence at
+the top of it.
+
+\section{Sensitivity to training-set size}
+\label{sec:sizegap}
+
+Section~\ref{sec:arms} records a defect in the design: the published filter, applied on top of
+each policy, leaves four of the five control arms with 8 to 32 per cent fewer records than
+their policy arms, and the \textsc{Time} control with 3.1 per cent more. A control trained on
+less data scores lower, so for the four shortened pairs the imbalance should make $\Lambda$ too
+small. That reasoning assumes a particular relationship between corpus size and score, and the
+assumption can be checked, because the control arms are themselves a dose--response curve for
+random removal: the same pipeline, the same seeds, and six different amounts of data.
+
+\begin{table}[H]
+\centering
+\caption{Random removal as a dose--response curve, and the correction it implies. Mean EF@1\,\%
+of each random-removal arm is regressed on $\log_{10}$ of the records it trained on; the slope
+converts the residual policy/control size gap of Table~\ref{tab:arms} into EF@1\,\% points.
+$\Lambda$ is the mean over available seeds. The fitted slope is $+12.43$ EF@1\,\% per decade of
+records on DUD-E and $+3.92$ on DEKOIS.}
+\label{tab:sizegap}
+\small
+\begin{tabular}{@{}lrrcrr@{}}
+\toprule
+ & \multicolumn{2}{c}{\textbf{DUD-E}} & & \multicolumn{2}{c}{\textbf{DEKOIS}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){5-6}
+\textbf{Policy} & \textbf{$\Lambda$} & \textbf{corrected} & & \textbf{$\Lambda$} & \textbf{corrected} \\
+\midrule
+\textsc{Time}           & \ \ 1.37 & \ \ 1.21 & & $-0.06$ & $-0.12$ \\
+\textsc{Ligand}         & \ \ 7.26 & \ \ 7.73 & & \ \ 2.11 & \ \ 2.26 \\
+\textsc{Protein}        & 12.96 & 14.86 & & \ \ 5.84 & \ \ 6.44 \\
+\textsc{Prot.+pocket}   & 20.41 & 22.27 & & \ \ 8.03 & \ \ 8.61 \\
+\textsc{All}            & 20.55 & 22.61 & & \ \ 7.89 & \ \ 8.54 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two things follow. Under this regression the correction \emph{raises} every affected $\Lambda$
+on both benchmarks except \textsc{Time}, whose control is the longer arm, by 0.5 to 2.1 points
+on DUD-E and 0.2 to 0.7 on DEKOIS, which would make the values reported in
+Table~\ref{tab:decomp} conservative with respect to this defect rather than inflated by it. The
+qualifier matters: that is an estimate conditional on the fit below, not a bound. And the curve
+itself answers the
+objection in its assumption-light form: between the baseline and the \textsc{Ligand} control the
+corpus falls by 40 per cent of its post-filter size, and the score falls by $0.13$ points
+[$-$1.81, 2.03] on DUD-E and $0.73$ [0.03, 1.43] on DEKOIS. A removal of that size, chosen at
+random, is almost free; the same volume chosen by relatedness costs 7.3 and 2.1 points. The
+comparison does not depend on the regression at all.
+
+The regression is the weaker of the two arguments and its weakness should be stated. Six points
+fit a line with two parameters, the leave-one-out slope on DUD-E ranges from $+11.4$ to $+17.0$
+and on DEKOIS from $+3.6$ to $+4.3$, and the relationship between corpus size and score need not
+be log-linear outside the range observed. We use it only to sign and bound the correction, never
+to adjust a reported value.
+
+\section{Regularisation and overfitting}
+\label{sec:predictor-overfit}
+
+A model that fits the measured targets well is of no use unless it also predicts targets it has
+not seen; the entire purpose here is to estimate $\Lambda$ for targets nobody has retrained.
+Figure~\ref{fig:overfit} shows the two errors as the penalty is varied over five orders of
+magnitude, which is the clearest statement of the trade-off this data permits.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\scriptsize, x=19mm, y=12mm]
+\draw[gray!60] (0,14.5) -- (0,19.6);
+\draw[gray!60] (0,14.5) -- (5.1,14.5);
+\foreach \y in {15,16,17,18,19} { \draw[gray!60] (0,\y) -- (-0.06,\y) node[left, font=\tiny] {\y}; }
+\foreach \x/\lab in {0/3000, 1.477/100, 3.000/3, 4.477/0.1}
+  { \draw[gray!60] (\x,14.5) -- (\x,14.40) node[below, font=\tiny] {$\alpha=\lab$}; }
+\draw[gray!55, dashed] (0,19.235) -- (5.1,19.235);
+\node[anchor=east, font=\tiny, gray] at (5.08,19.44) {null model: predict the mean};
+\draw[orange!80!black, line width=0.8pt]
+  (0.000,19.201) -- (0.477,18.867) -- (1.000,18.197) -- (1.477,17.759) -- (2.000,17.665)
+  -- (2.477,17.645) -- (3.000,17.568) -- (3.477,17.626) -- (4.000,17.793) -- (4.477,17.912)
+  -- (5.000,17.980);
+\foreach \p in {(0.000,19.201), (1.477,17.759), (3.000,17.568), (4.477,17.912), (5.000,17.980)}
+  { \fill[orange!80!black] \p circle (0.7mm); }
+\draw[blue!55!black, line width=0.8pt]
+  (0.000,18.915) -- (0.477,18.396) -- (1.000,17.364) -- (1.477,16.449) -- (2.000,15.836)
+  -- (2.477,15.442) -- (3.000,15.116) -- (3.477,14.995) -- (4.000,14.967) -- (4.477,14.964)
+  -- (5.000,14.964);
+\foreach \p in {(0.000,18.915), (1.477,16.449), (3.000,15.116), (4.477,14.964)}
+  { \fill[blue!55!black] \p circle (0.7mm); }
+\draw[gray!70, dotted] (3.000,14.5) -- (3.000,19.6);
+\node[anchor=south, font=\tiny] at (3.000,19.6) {selected by inner leave-one-out};
+\node[anchor=west, font=\tiny, blue!55!black] at (3.6,15.25) {training error};
+\node[anchor=west, font=\tiny, orange!80!black] at (3.6,18.25) {held-out error};
+\node[anchor=north, font=\tiny] at (0.9,14.0) {restrictive};
+\node[anchor=north, font=\tiny] at (4.4,14.0) {unconstrained};
+\node[anchor=north] at (2.5,13.4) {ridge penalty $\alpha$ (decreasing to the right)};
+\node[rotate=90, anchor=south] at (-0.42,17) {mean absolute error in EF@1\,\%};
+\end{tikzpicture}
+\caption{Overfitting, on this study's own data: DUD-E, aggregate policy, 102 targets, 17
+features. Removing the penalty drives the training error down to 14.96 and leaves the held-out
+error at 17.98; raising it far enough makes both converge on the null model that predicts the
+mean. The useful region is narrow, and the selected penalty sits in it. The gap between the two
+curves on the right is what seventeen coefficients can memorise from a hundred points.}
+\label{fig:overfit}
+\end{figure}
+
+The shape is the textbook one and it is worth being explicit about what each end means here. At
+the right, with the penalty effectively off, the model fits the measured targets to within 14.96
+EF@1\,\% on average and predicts unseen ones to 17.98 --- the difference is fitted noise, not
+knowledge. At the left, the penalty shrinks the coefficients towards zero, the model approaches a
+constant, and both errors converge on the null model's 19.24. Between them lies a shallow
+optimum at $\alpha = 3$, where the held-out error is 17.57, an improvement over the null of
+1.67 EF@1\,\% --- real, since it is measured on targets excluded from fitting, and modest.
+
+This curve holds the penalty fixed at each value, which is what makes it readable as a
+bias--variance trade-off, and it is therefore a slightly optimistic performance estimate: under
+the nested protocol of Section~\ref{sec:predictor} the penalty is re-chosen for every fold and
+the folds do not all land on the optimum, so Table~\ref{tab:predictor} reports 17.62 for this
+arm rather than 17.57. The nested figure is the one to read.

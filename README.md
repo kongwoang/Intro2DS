@@ -1,77 +1,93 @@
-# Intro2DS — reproducibility and data-sensitivity study of virtual screening models
+# VS-LeaKG — Group 6, Introduction to Data Science (IT4142E)
 
-Each person takes **one published virtual-screening model** and produces three things with it:
+**A knowledge graph of virtual-screening benchmarks and model training sets.**
 
-1. its published evaluation numbers, reproduced from the released checkpoint;
-2. the model **retrained from the released training data**;
-3. the model **retrained on training-set variants** supplied here.
+Virtual-screening models are published with the assurance that benchmark targets were excluded
+from training. We built a graph to ask what that assurance actually removes, then retrained
+models to measure what the remainder is worth. The headline result: an accession-only filter
+removes the wrong protein, and after it runs, 22 % of DUD-E's actives still sit in the training
+corpus — and removing them costs a real model up to **20.96 EF@1 % points** beyond what losing
+the same volume of random data costs.
 
-We are measuring how reproducible published numbers are from released artifacts, and how sensitive
-they are to the exact composition of the training set. Step 2 is not a formality — it is the
-baseline that step 3 is compared against, so a step-3 number means nothing without it.
+## Start here
+
+| | |
+|---|---|
+| **Report (56 pp.)** | [`report/VS-LeaKG_report.pdf`](report/VS-LeaKG_report.pdf) |
+| **Slides (24)** | [`report/VS-LeaKG_slides.pdf`](report/VS-LeaKG_slides.pdf) |
+| **Graph construction and audit code** | [`kongwoang/VS-LeakKG_v5`](https://github.com/kongwoang/VS-LeakKG_v5) — separate repository |
+| **This repository** | the eight-person study: one published model per member, reproduced and then retrained |
+
+The two repositories split by role. `VS-LeakKG_v5` builds the graph and runs the audit of
+Chapter 4. This one takes the exclusion policies the graph produces, applies them to seven
+published models, and records what each member found.
+
+## Who did what
+
+Each member owns one published model and carried it from environment setup through reproduction
+to the retraining variants. The assignment is the one in issues #1–#7, and each member's work is
+on their own branch, merged here.
+
+| Member | Student ID | Model | Submission | Issue | Branch |
+|---|---|---|---|---|---|
+| Pham Cong Hoang | 202416698 | *lead; graph, estimator, LigUnity study* | — | — | — |
+| Dang Anh Tu | 202400118 | DrugCLIP | [`01-drugclip`](submissions/01-drugclip) | [#1](../../issues/1) | `sub/01-drugclip` |
+| Chu Duc Nam | 202400112 | HypSeek | [`02-hypseek`](submissions/02-hypseek) | [#2](../../issues/2) | `sub/02-hypseek` |
+| Nguyen Ngoc Tuan Anh | 202416658 | CausalBind | [`03-causalbind`](submissions/03-causalbind) | [#3](../../issues/3) | `sub/03-causalbind` |
+| Nguyen Van Gia Bach | 202416665 | ConGLUDe | — | [#4](../../issues/4) | — |
+| Truong Tue Minh | 202416719 | BindCLIP | [`05-bindclip`](submissions/05-bindclip) | [#5](../../issues/5) | `sub/05-bindclip` |
+| Truong Viet Hoang | 202400104 | DrugHash | [`06-drughash`](submissions/06-drughash) | [#6](../../issues/6) | `sub/06-drughash` |
+| Nguyen Hoang Khoi | 202416710 | SPRINT | [`07-sprint`](submissions/07-sprint) | [#7](../../issues/7) | `sub/07-sprint` |
+
+Each member also took one of the seven audit measurements of Chapter 4; the report's
+*Member Contributions* table lists those. Writing the report and the slides was shared.
 
 ## Three checkpoints, three reviews
 
-Training runs cost real money and GPU time, so work is reviewed at three points. Each checkpoint is
-one pull request. **A merged pull request is your approval to start the next checkpoint.**
+Training runs cost real money and GPU time, so work is gated at three points. Each checkpoint is
+one pull request, and a merged pull request is approval to start the next.
 
-| | checkpoint | what is in it | cost | why it is a gate |
+| | checkpoint | contents | cost | what it proves |
 |---|---|---|---|---|
-| **A** | environment + reproduce + smoke train | `A1_env/`, `A2_reproduce/`, `A3_smoke/` | **under 1 GPU-hour total** | proves you can run the thing, reproduces the paper, and tells us what the real runs will cost |
-| **B** | retrain on released data | `B_retrain_released/` | expensive | the baseline arm |
-| **C** | retrain on the supplied variants | `C_retrain_variants/<variant_id>/` | expensive | the measurement |
+| **A** | environment, reproduce, smoke train | `A1_env/`, `A2_reproduce/`, `A3_smoke/` | under 1 GPU-hour | the model runs, reproduces its paper, and the real runs can be costed |
+| **B** | retrain from the released corpus | `B_retrain_released/` | full run | the baseline every variant is compared against |
+| **C** | retrain on the supplied variants | `C_retrain_variants/` | full run | the measurement itself |
 
-Everything in checkpoint A is cheap on purpose. Submit all three A parts in **one** pull request.
+A step-C number means nothing without its step-B baseline, which is why B is a separate gate.
+The rules each submission must satisfy are in [`CONTRACT.md`](CONTRACT.md); the run-package
+format is in [`RUNPACK.md`](RUNPACK.md).
 
-**Do not start B or C before your previous pull request is merged.** If you are blocked waiting,
-say so in the PR rather than starting the expensive run.
+## Layout
 
-## Getting started
-
-```bash
-git clone https://github.com/kongwoang/Intro2DS.git
-cd Intro2DS
-cp -r submissions/_TEMPLATE submissions/<your-id>     # your id is at the top of your assignment
-git checkout -b sub/<your-id>
+```
+assignments/     one sheet per model: what to run, what to record, how it is judged
+splits/specs/    the exclusion-policy variants, as specifications rather than copied corpora
+submissions/     one directory per member, following _TEMPLATE/
+tools/           apply_variant.py, verify_spec.py — turn a spec into a training corpus
+scripts/         submission validation, arm comparison, and their tests
+report/          the report and slides, with LaTeX source
 ```
 
-Read these three, in order, before you touch a GPU:
+Variants ship as **specifications**, not as copied training data: a spec records which records to
+drop and the checksum of the result, so a 7 GB corpus never enters the repository and a reviewer
+can still verify that two people built the same thing. `tools/apply_variant.py` turns a spec into
+the corpus; `tools/verify_spec.py` checks the result against the recorded checksum.
 
-1. your assignment in [`assignments/`](assignments/README.md) — what model, which files, exact deliverables
-2. [`CONTRACT.md`](CONTRACT.md) — the rules; short, and every one exists because breaking it has cost time
-3. [`report_schema.json`](report_schema.json) — the shape of each `summary.json`
+## Reproducing a number
 
-## If you cannot run it yourself
+Every submission carries a `summary.json` validated against
+[`report_schema.json`](report_schema.json) by CI. To check one:
 
-Several of you do not have the hardware for your own training, or even your own evaluation. There is
-one machine here and one operator, and runs on it go through a queue, one at a time.
+```bash
+python scripts/validate_submission.py submissions/03-causalbind
+python scripts/compare_arms.py submissions/03-causalbind/C_retrain_variants
+```
 
-The way you get a run on it is a **run package**: read [`RUNPACK.md`](RUNPACK.md). It is the
-difference between a run that executes unattended and comes back as evidence, and a run that stops at
-minute 50 on a path that was never yours. Two packages have worked; the rules are what they had in
-common and what broke anyway.
+The report's own statistics are recomputed from per-target scores by
+`report/src/scripts/`, which depend on nothing outside the Python standard library.
 
-Do not wait for the queue to start writing one. The package is mostly the work you would do anyway to
-re-run your own experiment in three months.
+## Status
 
-## Questions, problems, and timing
-
-**Open a GitHub issue in this repository.** That is the channel — not DM, not email — so that an
-answer one person needs is visible to everyone else who will hit the same thing. Tag it with your
-id (`01-drugclip`, and so on) in the title.
-
-There is **no fixed deadline**, and we would rather have a correct checkpoint A than a fast one.
-What matters is the order: finish A and get it merged before you start B, and B before C, because
-the expensive runs are approved from what A tells us. If you are blocked, say so in an issue rather
-than guessing or starting the next stage.
-
-If a checkpoint-A reproduction fails the gate, that is where your work stops and it is a complete,
-useful result. Say so and we will take it from there.
-
-## When something is broken upstream
-
-**Say so in an issue and stop.** Do not patch around it, do not guess, do not "make it work".
-
-A documented "this does not reproduce, here is the evidence" is a genuine result of this study and
-costs you nothing. A silently patched pipeline produces a number nobody can use, after spending the
-GPU budget to get it.
+Six of the seven models reached checkpoint A. ConGLUDe (04) was assigned but not submitted.
+CausalBind went furthest and is the second model family reported in Section 6.5 of the report,
+under one policy and marked preliminary there.

@@ -1,0 +1,305 @@
+\chapter{Experimental Design}
+\label{ch:design}
+
+The graph records pathways between training records and benchmark targets, but their existence
+alone cannot establish whether a model uses them. Settling that requires taking a published model
+whose training data, training code and released weights are all available, constructing training
+sets under successively stricter exclusion policies, retraining, and reporting the change in the
+metric the model is assessed on. This chapter states that design, the quantity it estimates, the
+runs that were performed, and the protocol for a second learning problem --- predicting the
+measured effect from the graph.
+
+\section{Two learning problems}
+\label{sec:two-learning}
+
+Two learning problems arise, and the evidence each produces is of a different kind. The first is
+the one the published models solve and which we re-solve: given a protein target and a library
+of molecules, rank the library. We do not design it: the recipe, the architecture and the
+objective are the authors'. We change exactly one thing about its training corpus and measure
+the consequence. The second is ours: given what the graph records about a target's
+neighbourhood, predict how much that target's score depended on the records related to it. The
+first is where the compute goes; the second is where generalisation lives.
+
+\begin{table}[H]
+\centering
+\caption{The two learning problems of this report, stated as task, performance measure and
+experience.}
+\label{tab:tpe}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.11\textwidth}%
+                              >{\raggedright\arraybackslash}p{0.30\textwidth}%
+                              >{\raggedright\arraybackslash}p{0.24\textwidth}X@{}}
+\toprule
+ & \textbf{Task} & \textbf{Performance measure} & \textbf{Experience} \\
+\midrule
+\textbf{The screening model} &
+rank a library of molecules for one protein target &
+EF@1\,\%, AUROC and BEDROC, per benchmark target &
+810{,}319 affinity records over 26{,}748 assays --- or the same corpus with one policy's records
+removed \\
+\addlinespace
+\textbf{The $\Lambda$ predictor} &
+predict the measured effect $\Lambda_R(T)$ for a target nobody has retrained on &
+Spearman correlation and mean absolute error against a null, on held-out targets &
+183 targets whose $\Lambda$ is known, each with 17 features read from the graph \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+For the first, the quantity of interest is not the model's accuracy but the \emph{difference}
+between two of its training runs. The second is an ordinary supervised regression, designed here,
+and Section~\ref{sec:predictor} sets it out in the order such a problem is built.
+
+\section{Design criteria}
+\label{sec:criteria}
+
+Three properties of the design determine whether its outcome can be interpreted at all. Each was
+met rather than approximated, and each corresponds to a way the measurement could otherwise have
+been wrong.
+
+\begin{itemize}
+    \item \textbf{The benchmark is held fixed.} Every arm is scored by the same code on the same
+          targets, so the only difference between two arms is the training corpus. Without that,
+          a change in score cannot be attributed to the intervention.
+          Section~\ref{sec:families} reports a nondeterminism in the released evaluation code
+          that had to be pinned before this criterion actually held.
+    \item \textbf{Each policy arm is paired with a volume-matched random control.} A strict
+          policy removes a large fraction of the training records, and reduced training-set size
+          lowers performance independently of \emph{which} records were removed. The control
+          removes an equal quantity at random, matched additionally on the groupings the model's
+          objective consumes: the objective here is a within-assay ranking loss, so the number of
+          assays is part of the training signal and is matched as well, not only the record
+          count.
+    \item \textbf{Each split ships with its removal certificate}, enumerating every removed
+          record and the pathway responsible, so an arm can be rebuilt --- and the comparison
+          repeated --- without access to this graph.
+\end{itemize}
+
+An outcome in which the policy arms were statistically indistinguishable from their controls
+would be as informative as a large effect, and we report one such outcome in
+Section~\ref{sec:ml-effects}.
+
+\section{Estimator and matched control}
+\label{sec:lambda}
+
+For a benchmark target $T$ and an exclusion policy $R$, write $m(T \mid A)$ for the metric the
+model obtains on $T$ after training on corpus $A$, and $N_R(T)$ for the records of $A$ that $R$
+relates to $T$. The quantity of interest is
+
+\begin{equation}
+\Lambda_R(T) \;=\;
+\underbrace{\big[m(T \mid A) - m(T \mid A \setminus N_R(T))\big]}_{\text{policy drop}}
+\;-\;
+\underbrace{\big[m(T \mid A) - m(T \mid A \setminus C_R)\big]}_{\text{control drop}},
+\label{eq:lambda}
+\end{equation}
+
+where $C_R$ is a random set matched to $N_R(T)$ in volume \emph{at the point the split is
+generated}. The subtraction is the whole point. A policy arm removes relations \emph{and} data,
+and removing data lowers performance whatever the data were; the control arm removes the same
+amount chosen by lottery, so the difference is the effect of removing \emph{those} records
+rather than \emph{that many}. The qualifier matters: the model's own published filter is then
+applied on top of both arms and takes different amounts from each, so the match is exact in the
+certificate and not in the corpus the optimiser finally sees. Section~\ref{sec:arms} measures
+that residual imbalance and Appendix~\ref{sec:sizegap} signs and bounds it; it is reduced and
+accounted for, not eliminated.
+
+Two consequences of the algebra are worth stating, because the experimental design depends on
+them. The baseline term cancels between the two brackets, so $\Lambda_R(T) = m(T \mid A \setminus
+C_R) - m(T \mid A \setminus N_R(T))$: a replicate seed needs only the policy arm and its own
+control, not a third baseline run, and each seed is compared against its own arms so that
+baseline noise never enters the difference. And because $\Lambda$ is a difference of two
+differences, it is not bounded by the policy drop: where random removal happens to help,
+$\Lambda$ exceeds the policy's own drop, which is what Section~\ref{sec:ml-effects} observes for
+one arm.
+
+\section{Five exclusion policies of increasing strictness}
+\label{sec:policy}
+
+A split is never clean in the abstract: it is clean with respect to a stated set of pathways at
+stated thresholds. Table~\ref{tab:policy} makes the relativity concrete by applying five policies
+to one model's released training corpus. These are the policies retrained in
+Chapter~\ref{ch:results}, and the names in the first column are used consistently from here on.
+
+\begin{table}[H]
+\centering
+\caption{The five exclusion policies, applied to the same released training corpus of 810{,}319
+(molecule, protein, affinity) records over 26{,}748 assays. Counts are verified by replaying each
+selection against the corpus. Every policy has a volume-matched random control; the last row is
+the one belonging to \textsc{All}, and at this stage the match is exact in both records and
+assays, for all five.}
+\label{tab:policy}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+\textbf{Policy} & \textbf{Pathways excluded} & \textbf{Records kept} & \textbf{Removed} & \textbf{Assays kept} \\
+\midrule
+\textsc{Time}           & records attested from 2019 onwards & 512{,}714 & 36.7\,\% & 20{,}280 \\
+\textsc{Ligand}         & ligand, analogue, scaffold & 509{,}436 & 37.1\,\% & 20{,}136 \\
+\textsc{Protein}        & protein at 30\,\% identity & 388{,}620 & 52.0\,\% & 10{,}799 \\
+\textsc{Protein+pocket} & and binding-site similarity & 320{,}437 & 60.5\,\% & \ 9{,}025 \\
+\textsc{All}            & all seven pathways of Table~\ref{tab:pathways} & 206{,}720 & 74.5\,\% & \ 7{,}456 \\
+\midrule
+\emph{control for} \textsc{All} & \emph{none; equal volume removed at random} & 206{,}720 & 74.5\,\% & \ 7{,}456 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three points follow. The quantity of data a policy removes varies by more than a factor of two
+across these five, so a reported score obtained under one policy is not comparable with a score
+obtained under another unless both are stated. The strictest policy removes almost three-quarters
+of the corpus, which is why the control in the final row is a requirement rather than a
+refinement. And \textsc{Time} is the one policy that needs no similarity threshold --- a record
+is either older than the cut or it is not --- which is why it is reported separately throughout
+and not folded into the others.
+
+\section{Training runs}
+\label{sec:arms}
+
+The model retrained throughout is LigUnity~\cite{feng2025ligunity}, a contrastive ranking model
+of 98 million parameters, chosen because its training corpus, its training code and its released
+weights are all public and its published exclusion is stated precisely enough to be reapplied.
+Each arm is trained for fifty epochs from the released corpus of 810{,}319 affinity records and
+scored on DUD-E (102 targets) and DEKOIS~2.0 (81 targets).
+
+Twenty arms were trained: nine policy/control pairs and two baselines. Seeds were added in order
+of how much a result depended on them, so the policy whose effect is smallest has the most
+replicates --- three for \textsc{Ligand}, two for \textsc{Protein+pocket} and \textsc{All}, one
+for \textsc{Protein} and \textsc{Time}.
+
+\begin{table}[htbp]
+\centering
+\caption{The training runs behind Chapter~\ref{ch:results}, with the corpus each arm actually
+trained on. \emph{Certificate} is the split as generated, where policy and control match exactly.
+\emph{After the published filter} is what remains once the model's own accession-based exclusion
+is applied on top, which is the corpus the optimiser sees. The two differ because the published
+filter and the policy remove overlapping sets of records: a policy arm has already removed most
+of what the filter would take, while the control has not, so the filter bites harder on the
+control.}
+\label{tab:arms}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{\textbf{certificate}} & \multicolumn{3}{c}{\textbf{after the published filter}} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}
+\textbf{Policy} & \textbf{seeds} & \textbf{records} & \textbf{assays}
+ & \textbf{policy} & \textbf{control} & \textbf{gap} \\
+\midrule
+\emph{baseline}         & 2 & 810{,}319 & 26{,}748 & \multicolumn{2}{c}{581{,}024} & --- \\
+\textsc{Time}           & 1 & 512{,}714 & 20{,}280 & 338{,}394 & 349{,}039 & $+3.1\,\%$ \\
+\textsc{Ligand}         & 3 & 509{,}436 & 20{,}136 & 377{,}302 & 346{,}101 & $-8.3\,\%$ \\
+\textsc{Protein}        & 1 & 388{,}620 & 10{,}799 & 388{,}052 & 273{,}139 & $-29.6\,\%$ \\
+\textsc{Protein+pocket} & 2 & 320{,}437 & \ 9{,}025 & 319{,}869 & 226{,}694 & $-29.1\,\%$ \\
+\textsc{All}            & 2 & 206{,}720 & \ 7{,}456 & 206{,}516 & 141{,}182 & $-31.6\,\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{A residual size gap survives the matching.} The matching is exact where we perform it
+--- zero records and zero assays apart in the certificate --- and the published filter then
+undoes part of it, leaving four of the five controls training on fewer records than their
+policy and the \textsc{Time} control on 3.1 per cent more. A control trained on less data
+should score lower, and $\Lambda$ is the control minus the policy, so for those four the gap
+plausibly makes $\Lambda$ too \emph{small} rather than too large.
+Appendix~\ref{sec:sizegap} estimates how much, by reading the control arms themselves as a
+dose--response curve for random removal. We report the uncorrected values as the result and the
+corrected ones as an estimate conditional on that curve, not as a bound: the direction follows
+from a fitted relationship between corpus size and score rather than from the design itself.
+
+\section{Design of the temporal test set}
+\label{sec:design-time}
+
+Every policy but one depends on our own definition of a related record, and therefore on a
+threshold a reader may dispute. \textsc{Time} does not. Section~\ref{sec:chronology} shows that
+structures predating each benchmark exist in essentially every benchmark pocket, which makes the
+date the one axis on which exclusion can be assessed without agreeing on what ``similar'' means.
+
+Applying it to the standard benchmark alone would waste it, because DUD-E's actives were
+themselves published before the cut, so a model trained without post-2019 records has lost
+nothing that those actives could reveal. The design therefore pairs the policy with a test set of
+the same age as the removed data. For the 71 DUD-E targets with at least 30 suitable compounds,
+the actives are replaced by compounds first reported in ChEMBL in 2019 or later, keeping the
+target's pocket and its decoys unchanged. Three arms --- baseline, \textsc{Time} and its matched
+control --- are then scored twice, on the original actives and on the new ones. The comparison of
+interest is the difference between those two differences: if removing records from a period helps
+only on actives from that period, the standard benchmark will show nothing and the temporal one
+will.
+
+\section{Design of the graph-based predictor}
+\label{sec:predictor}
+
+The measured per-target effects raise a question that requires no further retraining: does the
+shape of a target's neighbourhood in the graph predict how much that target loses? If it does,
+the graph can rank targets for audit without retraining anything, which is the only form in which
+a result like this is usable by someone else.
+
+\paragraph{Task, measure and experience.} Given a benchmark target, predict $\Lambda_R$, the loss
+of EF@1\,\% attributable to removing the training records related to it under policy $R$. The
+output is a real number, so this is regression: the function to be learned has the form $f:
+\mathcal{X} \rightarrow \mathbb{R}$ over a seventeen-dimensional feature space. Performance is
+Spearman correlation between predicted and measured values on targets held out of fitting,
+together with mean absolute error against a null model that predicts the training mean.
+Correlation alone is not enough: with around a hundred points a flattering correlation can
+coexist with no reduction in error at all. The experience is the 183 targets whose $\Lambda$ has
+been measured by retraining.
+
+\paragraph{Features.} Each example is one (target, policy) pair for which a measured $\Lambda$
+exists: 102 DUD-E targets and 81 DEKOIS targets, under three policies. The features describe the
+neighbourhood the graph places that target in, together with target-level summaries of that
+benchmark's known actives. The latter are legitimate inputs here because the intended use is
+auditing a benchmark whose labels are already published; they are summaries at the level of the
+target, not of the individual molecule.
+\emph{Volume} features count training records, assays, distinct ligands and structural entries
+for the target's own accession and for its sequence-identity clusters at 90 and 30 per cent.
+\emph{Pocket} features count the pockets the target has in the structural record and its degree
+in the pocket-similarity graph of Section~\ref{sec:crossfamily}. \emph{Ligand exposure} features
+count how many of the target's benchmark actives appear in the training corpus, before and after
+the published filter, as a count and as a fraction. Counts enter as $\log(1+x)$, because corpus
+volume spans four orders of magnitude across targets and an untransformed count would let a
+handful of well-studied proteins determine the fit; the design matrix is standardised before
+fitting.
+
+The confounding reported in Section~\ref{sec:pathways} is what constrains the feature set: a
+predictor allowed to use features expressing the presence of provenance for an individual
+benchmark molecule would recover that molecule's label and report it as a result. No feature
+above does so --- the provenance counts that appear are counted on the target's protein, which
+exists for every target irrespective of any molecule's label. The active counts are a different
+matter: the number of a target's actives is not the quantity being predicted, and knowing it
+does not disclose $\Lambda$.
+
+\paragraph{Hypothesis class and fitting.} With seventeen features against roughly a hundred
+examples, the choice of representation is constrained rather than free. A random forest would
+fit this data comfortably and would also be free to carve the feature space into regions
+supported by two or three targets each, which nothing in the data could distinguish from
+signal. A linear function is the most restrictive form that can still express what the
+hypothesis predicts --- that exposure and volume push $\Lambda$ up monotonically --- and its
+coefficients can be read. The algorithm is ridge regression, with the intercept excluded from
+the penalty; ordinary least squares is the wrong choice here, for the overfitting behaviour
+examined in Appendix~\ref{sec:predictor-overfit}.
+
+\textbf{The penalty is chosen without the target it will be judged on.} The selection is an
+inner leave-one-out over a six-value grid, and the nesting is the part that matters. In the
+within-benchmark protocol the penalty is re-selected inside every outer leave-one-target-out
+fold, over that fold's training targets only, so the held-out target contributes neither to the
+coefficients nor to the hyperparameter; the penalty chosen therefore varies from fold to fold,
+and Table~\ref{tab:predictor} records the range. In the cross-benchmark protocol it is chosen
+on the training benchmark alone.
+
+The distinction is not pedantry at this sample size. Selecting one penalty over all hundred-odd
+targets and holding it fixed across the folds --- the cheaper arrangement, and a common one ---
+lets the evaluated target influence the model that predicts it, and on this data it is enough
+to move two of the six within-benchmark rows from beating their null to not beating it. A study
+whose subject is leakage cannot afford that in its own method, so every figure reported here is
+the nested one.
+
+\paragraph{Evaluation protocol.} The within-benchmark protocol is leave-one-target-out, because
+discarding a fifth of a hundred-point sample for a test set would leave both halves too small to
+say anything. It is not sufficient on its own: targets within one benchmark share construction
+conventions, so a model can exploit a regularity of DUD-E rather than a property of the graph.
+The test that distinguishes the two is to fit on one benchmark and predict the other, and it is
+reported alongside. This training set is small, 81 to 102 examples per benchmark, and it is not a sample from a
+larger pool but the whole of what has been measured. Its examples are also not independent
+observations in the usual sense: one policy--control pair of checkpoints supplies the measured
+$\Lambda$ for every target of a benchmark at once, so all the examples from one benchmark and
+policy share two training runs.

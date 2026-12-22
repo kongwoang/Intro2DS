@@ -1,0 +1,516 @@
+\chapter{Results}
+\label{ch:results}
+
+This chapter reports the measured effects of the five exclusion policies, the attempt to predict
+them from the graph, and the reproduction of seven published models that precedes extending the
+measurement beyond one. Reported throughout is EF@1\,\% (Equation~\ref{eq:ef}), averaged over
+benchmark targets. The bundled scripts recompute the main LigUnity policy contrasts, the
+temporal comparison and the size-sensitivity estimate directly from the per-target scores:
+\texttt{scripts/stats\_pure.py} prints the figures of
+Sections~\ref{sec:ml-effects}--\ref{sec:temporal} and \texttt{scripts/sizecurve\_pure.py}
+those of Appendix~\ref{sec:sizegap}. The predictor output behind
+Section~\ref{sec:predictor-results} is recorded in \texttt{data/predictor\_protocol.txt}, and
+the CausalBind arm and the seven reproductions have their own sources.
+
+\textbf{What the intervals cover, stated once.} Intervals are a percentile bootstrap over
+targets with 10{,}000 resamples. They quantify target-level variation \emph{conditional on} the
+arms that were trained and the one random draw each control took: they do not include the
+training seed, which Section~\ref{sec:seeds} treats separately, nor the choice of which records
+the control lottery removed, nor the dependence between targets of the same protein family
+(Section~\ref{sec:overlap}). They are therefore a lower bound on the uncertainty rather than the
+whole of it, and the phrase ``the interval excludes zero'' below should be read in that scope.
+
+\section{Removing related records costs more than removing as many at random}
+\label{sec:ml-effects}
+
+Table~\ref{tab:decomp} gives the decomposition for all five policies and Figure~\ref{fig:decomp}
+shows it. The table reports the first seed of each policy, because that is the one seed every
+policy has; Section~\ref{sec:seeds} reports the replicates.
+
+\begin{table}[H]
+\centering
+\caption{Retraining under the five exclusion policies, EF@1\,\% averaged over benchmark targets,
+first seed. \emph{Policy} and \emph{control} are the scores of the two retrained arms; the drops
+are measured from the baseline arm of the same seed, which scores 40.92 on DUD-E and 24.82 on
+DEKOIS; $\Lambda$ is the difference between the two drops, as in Equation~\ref{eq:lambda}.
+\emph{neg} is the number of targets at which $\Lambda$ is negative, that is, at which removing
+the related records \emph{helped}.}
+\label{tab:decomp}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llrrrrlr@{}}
+\toprule
+\textbf{Benchmark} & \textbf{Policy} & \textbf{policy} & \textbf{control}
+ & \textbf{drop} & \textbf{ctl.\ drop} & \textbf{$\Lambda$ \small[95\,\% CI]} & \textbf{neg} \\
+\midrule
+DUD-E (102)
+ & \textsc{Time}           & 41.41 & 42.79 & $-0.50$ & $-1.87$ & \ \ 1.37 \small[$-$1.20, 4.48] & 47 \\
+ & \textsc{Ligand}         & 34.55 & 43.50 &  6.36 & $-2.58$ & \ \ 8.95 \small[5.96, 12.15] & 27 \\
+ & \textsc{Protein}        & 25.84 & 38.80 & 15.08 &   2.12  & 12.96 \small[8.42, 17.66] & 25 \\
+ & \textsc{Prot.+pocket}   & 17.10 & 37.39 & 23.82 &   3.53  & 20.29 \small[16.27, 24.51] & 16 \\
+ & \textsc{All}            & 13.90 & 34.86 & 27.02 &   6.06  & 20.96 \small[16.40, 25.53] & \ 9 \\
+\addlinespace
+DEKOIS (81)
+ & \textsc{Time}           & 24.17 & 24.11 &  0.65 &   0.71  & $-0.06$ \small[$-$0.90, 0.70] & 19 \\
+ & \textsc{Ligand}         & 21.67 & 24.38 &  3.16 &   0.44  & \ \ 2.72 \small[1.60, 3.90] & 13 \\
+ & \textsc{Protein}        & 17.72 & 23.56 &  7.10 &   1.26  & \ \ 5.84 \small[3.65, 8.14] & 17 \\
+ & \textsc{Prot.+pocket}   & 14.65 & 22.93 & 10.17 &   1.89  & \ \ 8.28 \small[6.24, 10.46] & \ 8 \\
+ & \textsc{All}            & 14.16 & 22.33 & 10.67 &   2.49  & \ \ 8.18 \small[6.12, 10.36] & 14 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\scriptsize, x=2.75mm, y=0.80mm]
+\def\rowsep{10}
+\foreach \y/\lab/\dpol/\dctl/\lam in {%
+   0/{\textsc{All}}/27.02/6.06/20.96,
+   1/{\textsc{Prot.+pocket}}/23.82/3.53/20.29,
+   2/{\textsc{Protein}}/15.08/2.12/12.96,
+   3/{\textsc{Ligand}}/6.36/-2.58/8.95,
+   4/{\textsc{Time}}/-0.50/-1.87/1.37}
+  { \node[anchor=east] at (-3.0,{-\y*\rowsep-2.4}) {\lab};
+    \fill[blue!55!black] (0,{-\y*\rowsep-0.4}) rectangle (\dpol,{-\y*\rowsep-2.4});
+    \fill[blue!22]       (0,{-\y*\rowsep-2.8}) rectangle (\dctl,{-\y*\rowsep-4.8});
+    \node[anchor=west, font=\tiny] at ({max(\dpol,0)+0.3},{-\y*\rowsep-1.4}) {\dpol};
+    \node[anchor=west, font=\tiny] at ({max(\dctl,0)+0.3},{-\y*\rowsep-3.8}) {\dctl};
+    \node[anchor=west] at (29.5,{-\y*\rowsep-2.4}) {$\Lambda=\lam$}; }
+\node[anchor=east, font=\bfseries] at (-3.0,4) {DUD-E};
+\draw[gray] (0,2) -- (0,-46);
+\foreach \t in {0,5,10,15,20,25} { \draw[gray] (\t,-46) -- (\t,-47.6) node[below, font=\tiny] {\t}; }
+\draw[gray] (0,-46) -- (27,-46);
+\begin{scope}[yshift=-50mm]
+\foreach \y/\lab/\dpol/\dctl/\lam in {%
+   0/{\textsc{All}}/10.67/2.49/8.18,
+   1/{\textsc{Prot.+pocket}}/10.17/1.89/8.28,
+   2/{\textsc{Protein}}/7.10/1.26/5.84,
+   3/{\textsc{Ligand}}/3.16/0.44/2.72,
+   4/{\textsc{Time}}/0.65/0.71/-0.06}
+  { \node[anchor=east] at (-3.0,{-\y*\rowsep-2.4}) {\lab};
+    \fill[orange!70!black] (0,{-\y*\rowsep-0.4}) rectangle (\dpol,{-\y*\rowsep-2.4});
+    \fill[orange!25]       (0,{-\y*\rowsep-2.8}) rectangle (\dctl,{-\y*\rowsep-4.8});
+    \node[anchor=west, font=\tiny] at ({max(\dpol,0)+0.3},{-\y*\rowsep-1.4}) {\dpol};
+    \node[anchor=west, font=\tiny] at ({max(\dctl,0)+0.3},{-\y*\rowsep-3.8}) {\dctl};
+    \node[anchor=west] at (29.5,{-\y*\rowsep-2.4}) {$\Lambda=\lam$}; }
+\node[anchor=east, font=\bfseries] at (-3.0,4) {DEKOIS};
+\draw[gray] (0,2) -- (0,-46);
+\foreach \t in {0,5,10,15,20,25} { \draw[gray] (\t,-46) -- (\t,-47.6) node[below, font=\tiny] {\t}; }
+\draw[gray] (0,-46) -- (27,-46);
+\node[anchor=north] at (13.5,-52) {loss in EF@1\,\% from the baseline arm};
+\end{scope}
+\end{tikzpicture}
+\caption{What each policy costs, and how much of that cost is the data rather than the relations.
+The dark bar is the policy drop, the pale bar beneath it the drop of its volume-matched random
+control, and $\Lambda$ is the gap. For \textsc{All} on DUD-E, 6.06 of the 27.02 points lost are
+explained by having less data; the remaining 20.96 are explained by which data. The two panels
+share an axis, so the smaller DEKOIS effects are directly comparable with the DUD-E ones.}
+\label{fig:decomp}
+\end{figure}
+
+Four features of Table~\ref{tab:decomp} deserve comment.
+
+\textbf{The control is not a formality.} On DUD-E it accounts for 6.06 of the 27.02 points that
+the strictest policy costs, which is twenty-two per cent of the raw drop, and a study that
+reported the raw drop would overstate the effect by that much. For \textsc{Protein} the control
+accounts for 2.12 of 15.08 points, and for \textsc{Time} it accounts for more than the whole
+drop.
+
+\textbf{A control drop can come out negative.} Random removal of 300{,}883 of the 810{,}319
+certificate records --- 40 per cent of those that survive the published filter --- left the model
+very slightly \emph{better off} on DUD-E in the first seed, so the \textsc{Ligand} policy's
+effect exceeds its own drop. Averaged over the three seeds of that pair the cost of the random
+removal is $+0.13$ points [$-$1.81, 2.03] on DUD-E and $+0.73$ [0.03, 1.43] on DEKOIS: at this
+volume, random removal is close to free, and essentially all of the policy's drop is attributable
+to which records went. Appendix~\ref{sec:sizegap} makes that statement quantitative.
+
+\textbf{The protein side is larger than the ligand side, and is an upper bound.} Removing the
+target's own protein and its 30\,\% family costs 12.96 points beyond the control, and adding
+pocket similarity or all seven pathways takes it to about 20 --- half the baseline score. We read
+these as upper bounds on the effect of overlap rather than as estimates of it. A model may
+legitimately learn about a target from measurements on its relatives, and these policies remove
+that information along with everything else. Separating the two would require targets with no
+records of their own, and only five DUD-E and four DEKOIS targets qualify, which is too few to
+settle it.
+
+\textbf{One policy produces no measurable effect.} \textsc{Time} removes as many records as
+\textsc{Ligand} and produces no effect we can distinguish from zero: $1.37$ points on DUD-E
+with an interval spanning zero, and
+$-0.06$ on DEKOIS. An outcome of that kind is reported here because it was pre-committed as
+informative (Section~\ref{sec:criteria}), and because it is not the end of the matter ---
+Section~\ref{sec:temporal} shows that the same policy has a clear effect on a test set
+contemporary with the records it removes. The null is therefore a property of the benchmark, not
+of the policy.
+
+The same measurement on BEDROC and AUROC is given in Appendix~\ref{app:metrics}: all twelve
+intervals exclude zero and the ordering of the policies is preserved, so the effect is not an
+artefact of where EF@1\,\% cuts the ranking.
+
+The per-target spread is wide and is not symmetric about the mean. On DUD-E,
+$\Lambda_{\textsc{All}}$ ranges from $-33.6$ to $+98.0$ across the 102 targets with a median of
+$16.6$, against a mean of $20.96$; on DEKOIS the range is $-7.1$ to $+31.0$. The \emph{neg}
+column makes the same point from the other side: under \textsc{Ligand}, removing the related
+records improved the score at 27 of 102 DUD-E targets. Two readings of this are available and
+they differ in what they license. It may be that the affected targets are identifiable, in which
+case a mean understates the problem for some targets and overstates it for others, and the graph
+should be able to say which is which; or the per-target values may be dominated by training
+noise, in which case only the mean is interpretable at all.
+Section~\ref{sec:predictor-results} tests the first reading directly, and
+Section~\ref{sec:seeds} bounds the second.
+
+\section{The ligand and protein effects are only weakly correlated}
+\label{sec:orthogonal}
+
+If the ligand and pocket policies removed essentially the same records, their separate effects
+would be redundant and only the aggregate would be worth reporting. They do not.
+Figure~\ref{fig:orth} plots the two per-target effects against each other on DUD-E. The
+correlation is $+0.24$ (and $+0.23$ on DEKOIS), against $+0.52$ and $+0.74$ between the aggregate
+policy and the pocket policy on the two benchmarks. Correlations between per-target effects are
+Pearson throughout this section; the rank correlations are $+0.23$ and $+0.21$ for the first
+pair and $+0.58$ and $+0.66$ for the second, so nothing here depends on that choice. The
+magnitudes, in other words, are only weakly related: a target that loses heavily to one policy
+is not thereby a target that loses heavily to the other.
+
+\input{fig2_data}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\scriptsize, x=0.75mm, y=0.55mm]
+\draw[gray!55] (-30,0) -- (70,0);
+\draw[gray!55] (0,-20) -- (0,82);
+\foreach \t in {-20,0,20,40,60} { \draw[gray!55] (\t,0) -- (\t,-2.5) node[below, font=\tiny] {\t}; }
+\foreach \t in {-20,0,20,40,60,80} { \draw[gray!55] (0,\t) -- (-2.5,\t) node[left, font=\tiny] {\t}; }
+\foreach \a/\b in \dudescatter
+  { \fill[blue!60!black, opacity=0.55] (\a,\b) circle (0.9mm); }
+\node[anchor=north] at (20,-26) {$\Lambda_{\textsc{Ligand}}$ (EF@1\,\%)};
+\node[rotate=90, anchor=south] at (-36,31) {$\Lambda_{\textsc{Prot.+pocket}}$ (EF@1\,\%)};
+\node[anchor=west, font=\small] at (36,8) {$r = +0.24$, $n = 102$};
+\end{tikzpicture}
+\caption{The magnitudes of the two effects are weakly correlated across DUD-E targets. Each
+point is one target, placed by what it loses to the ligand policy (horizontal) and to the
+pocket policy (vertical), both net of their matched controls. Classifying the first seed by
+sign, both effects are positive at 56 of the 102 targets, only the ligand effect at 12, only
+the pocket effect at 22, and neither at 12; the two therefore overlap substantially while
+ordering the targets differently. This is a classification by sign and not a per-target test.}
+\label{fig:orth}
+\end{figure}
+
+This is the result that makes per-policy attribution worth the compute. It also bears on current
+practice: exclusion filters in released pipelines act on protein identity, which is the pocket
+side of this plot, and the population along the horizontal axis is not addressed by them at all.
+The two protein-side policies behave as one would expect of two descriptions of the same thing
+--- the per-target effects of \textsc{Protein} and \textsc{Prot.+pocket} correlate at $+0.58$ and
+$+0.65$ --- which is the contrast that makes the low ligand/pocket correlation meaningful rather
+than a property of noisy per-target estimates in general.
+
+\section{The sign replicates across seeds; the per-target values do not}
+\label{sec:seeds}
+
+A retraining experiment has a second source of uncertainty that a bootstrap over targets does not
+capture: the training seed. Because the baseline cancels in Equation~\ref{eq:lambda}, a replicate
+costs two arms rather than three, and replicates were run for the three policies whose effect the
+report's claims rest on. Each seed is compared against its own-seed arms, so baseline noise does
+not enter the difference.
+
+\begin{table}[H]
+\centering
+\caption{The same quantity measured with different training seeds. The sign and rough magnitude
+replicate everywhere, and all fourteen intervals exclude zero. The relative stability does not:
+the \textsc{Ligand} policy moves by a quarter to a third between seeds, the other two by one to
+seven per cent. \textsc{Protein} and \textsc{Time} have a single seed and are omitted.}
+\label{tab:seeds}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llllrr@{}}
+\toprule
+\textbf{Benchmark} & \textbf{Policy} & \textbf{seed 1} & \textbf{seed 2} & \textbf{seed 3}
+ & \textbf{mean (SD)} \\
+\midrule
+DUD-E  & \textsc{Ligand}       & \ \ 8.95 \small[5.96, 12.15] & \ \ 6.84 \small[4.40, 9.33]
+       & \ \ 6.00 \small[3.23, 8.94] & \ \ 7.26 (1.52) \\
+       & \textsc{Prot.+pocket} & 20.29 \small[16.27, 24.51]   & 20.54 \small[16.11, 25.18]
+       & ---                         & 20.41 (0.18) \\
+       & \textsc{All}          & 20.96 \small[16.40, 25.53]   & 20.14 \small[16.09, 24.45]
+       & ---                         & 20.55 (0.58) \\
+\addlinespace
+DEKOIS & \textsc{Ligand}       & \ \ 2.72 \small[1.60, 3.90]  & \ \ 1.74 \small[0.56, 2.95]
+       & \ \ 1.86 \small[0.60, 3.18] & \ \ 2.11 (0.53) \\
+       & \textsc{Prot.+pocket} & \ \ 8.28 \small[6.24, 10.46] & \ \ 7.77 \small[5.80, 9.84]
+       & ---                         & \ \ 8.03 (0.36) \\
+       & \textsc{All}          & \ \ 8.18 \small[6.12, 10.36] & \ \ 7.60 \small[5.66, 9.68]
+       & ---                         & \ \ 7.89 (0.41) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The reading we take from this is deliberately cautious. Every interval excludes zero in every
+seed and on both benchmarks, which is the test that matters: the effects are not artefacts of one
+draw of the initialisation. But the policy with the most scientific content is also the least
+stable, and the third seed makes that worse rather than better. Across seeds the standard
+deviation of $\Lambda_{\textsc{Ligand}}$ is 1.52 on DUD-E against 0.18 for \textsc{Prot.+pocket}
+and 0.58 for \textsc{All} --- 21 per cent of its own mean, against 1 and 3 per cent. The ligand
+effect is therefore noisier in absolute terms as well as relative ones, and not merely smaller.
+Where a single number is wanted for it we quote the three-seed mean, 7.3 points on DUD-E and 2.1
+on DEKOIS, with the seed standard deviation beside it, 1.5 and 0.5, and we treat a bootstrap
+interval over targets as a lower bound on the uncertainty rather than the whole of it.
+
+The three seeds also bound what can be said per target, which is the question
+Section~\ref{sec:ml-effects} left open. The seed-averaged $\Lambda_{\textsc{Ligand}}$ is positive
+at 79 of 102 DUD-E targets and 53 of 81 DEKOIS targets, but the sign agrees across all three
+seeds at only 44 and 22 of them. A per-target value from one seed is therefore not evidence about
+that target, and no claim in this report rests on one. We use the per-target values to rank
+targets, and not to make claims about individual ones.
+
+\section{A benchmark can conceal an effect entirely}
+\label{sec:temporal}
+
+Section~\ref{sec:ml-effects} found no effect for \textsc{Time} on either benchmark.
+Section~\ref{sec:design-time} predicted that result and gives the reason: DUD-E's actives predate
+the cut, so a model deprived of post-2019 records has lost nothing those actives could reveal.
+The test of that explanation is to score the same three arms on actives that \emph{are}
+contemporary with the removed records.
+
+\begin{table}[H]
+\centering
+\caption{The temporal test set: the same 71 DUD-E targets, the same pockets and the same decoys,
+with the actives replaced by compounds first reported from 2019 onwards. \textsc{Time} and its
+control discard the same number of training records. The last column is the quantity of interest:
+on the original actives the policy and its control are indistinguishable, and on the new actives
+they are not.}
+\label{tab:timecut}
+\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+ & \textbf{original actives} & \textbf{post-2019 actives} & \textbf{control $-$ policy} \\
+\midrule
+baseline                & 42.36 & 34.83 & --- \\
+\textsc{Time}           & 44.05 & 30.19 & \\
+control for \textsc{Time} & 43.96 & 33.84 & \\
+\addlinespace
+\multicolumn{3}{@{}l}{on the original actives}
+  & $-0.09$ \small[$-$2.11, 1.99] \\
+\multicolumn{3}{@{}l}{on the post-2019 actives}
+  & $+3.65$ \small[0.45, 7.39] \\
+\multicolumn{3}{@{}l}{\textbf{difference between the two}}
+  & $\mathbf{+3.73}$ \small[0.63, 7.01] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On the original actives the time cut and random removal of the same volume give the same score,
+to within a tenth of a point. On the post-2019 actives the time-cut model is 3.65 points of
+EF@1\,\% below its control, and the difference between those two differences is $+3.73$ [0.63,
+7.01]. The same contrast appears on BEDROC, $+0.041$ [0.003, 0.080], and on AUROC, $+0.020$
+[0.004, 0.038]. Records from the period in which the new actives were published therefore help on
+those actives, and the standard benchmark gives no indication that anything was removed. The
+effect is uneven: 33 of the 71 targets score lower under \textsc{Time} on the new actives, and
+the rest are unchanged or higher.
+
+Two cautions belong with this result. All three arms score lower on the new actives than on the
+original ones --- the baseline falls from 42.36 to 34.83, a drop of 7.53 points [2.70, 12.14] ---
+and we do not attribute that fall to overlap, because compounds reported more recently may be
+harder to rank for reasons of their own. And the result rests on one seed, where
+Section~\ref{sec:seeds} shows that a single seed of a small effect is not reliable; what it
+establishes is that a benchmark can conceal an effect entirely, which is a statement about
+benchmarks rather than a measurement of the effect's size.
+
+\section{A second model family, where the control absorbs seven-eighths of the drop}
+\label{sec:causalbind}
+
+Every number above comes from one model, and the cheapest test of whether that matters is a
+second one. CausalBind, one of the seven reproduced in Section~\ref{sec:families}, trains on the
+same released corpus and was put through the same \textsc{Ligand} intervention: policy arm,
+matched control, two seeds, scored by its own frozen evaluation code.
+
+\begin{table}[H]
+\centering
+\caption{The \textsc{Ligand} policy applied to CausalBind, EF@1\,\% averaged over targets. The
+design is that of Section~\ref{sec:lambda}: $\Lambda$ is the control arm minus the policy arm,
+with a bootstrap interval over targets.}
+\label{tab:causalbind}
+\small
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+\textbf{Benchmark} & \textbf{seed} & \textbf{policy} & \textbf{control} & \textbf{$\Lambda$ \small[95\,\% CI]} \\
+\midrule
+DUD-E (102)  & 1 & 36.72 & 37.72 & 1.00 \small[$-$1.05, 3.12] \\
+             & 2 & 34.34 & 38.51 & 4.17 \small[2.08, 6.51] \\
+\addlinespace
+DEKOIS (81)  & 1 & 20.13 & 21.13 & 1.00 \small[$-$0.30, 2.35] \\
+             & 2 & 20.07 & 21.54 & 1.47 \small[0.15, 2.88] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The sign agrees with LigUnity on both benchmarks and in both seeds, and the size is smaller: 2.59
+and 1.24 points averaged over the two seeds, against 7.26 and 2.11. Two cautions keep this from
+being a comparison between the two models. On DUD-E each seed's point estimate falls outside
+the other's interval ($1.00$ [$-$1.05, 3.12] against $4.17$ [2.08, 6.51]), although the intervals
+themselves overlap; two seeds are too few here. And we trained CausalBind with fewer in-batch negatives
+than its authors used, which plausibly raises its sensitivity to the amount of data; the quantity
+that changes between our arms is therefore not quite the quantity that changes between theirs.
+
+What this arm does establish is the value of the control, and it establishes it more sharply than
+LigUnity did. In the first seed EF@1\,\% falls by 9.0 points after removal by ligand --- and by
+8.0 points after random removal of the same volume. A study reporting the raw drop would have
+attributed the whole 9.0 to overlap. Here the control absorbs seven-eighths of it, and $\Lambda$
+is the remaining 1.00, with an interval that includes zero.
+
+\section{The effect can be ranked from the graph, but not predicted}
+\label{sec:predictor-results}
+
+Retraining is not available to most people who would want this measurement: it cost the better
+part of two hundred GPU-hours for one model and five policies. The question of this section is
+whether the measurement can be replaced by a query --- whether the shape of a target's
+neighbourhood in the graph predicts how much that target loses. Section~\ref{sec:predictor}
+states the design; this section reports what it produced. The target variable is the per-target
+$\Lambda$ of the first seed, and Section~\ref{sec:seeds} has already shown that a single seed's
+per-target value is noisy. That places a ceiling on what any predictor of it can achieve and is
+the reason this section ends up claiming a ranking rather than a prediction.
+
+\begin{table}[H]
+\centering
+\caption{Predicting the per-target effect, all twelve protocol/policy combinations. Top:
+leave-one-target-out within a benchmark, with the ridge penalty re-selected inside each fold.
+Bottom: trained on one benchmark and tested on the other, which tests whether the relationship
+is a property of the graph rather than of the corpus --- though only partially, since 47 of
+DEKOIS's 80 target proteins also occur in DUD-E (Section~\ref{sec:overlap}), so the two
+populations overlap rather than being disjoint. A tick marks a mean absolute error below the
+appropriate null: the leave-one-out mean on the top, the training median on the bottom.}
+\label{tab:predictor}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+\textbf{Protocol} & \textbf{Policy} & \textbf{Spearman} & \textbf{$p$} & \textbf{MAE vs.\ null} \\
+\midrule
+leave-one-out, DUD-E  & \textsc{All}          & $+0.324$ & $8.8\times10^{-4}$ & 17.62 vs.\ 19.43 \ \checkmark \\
+leave-one-out, DEKOIS & \textsc{All}          & $+0.107$ & $0.34$             & \ 8.33 vs.\ \ 8.07 \\
+leave-one-out, DUD-E  & \textsc{Prot.+pocket} & $+0.168$ & $0.091$            & 19.22 vs.\ 18.54 \\
+leave-one-out, DEKOIS & \textsc{Prot.+pocket} & $+0.234$ & $3.5\times10^{-2}$ & \ 7.73 vs.\ \ 8.12 \ \checkmark \\
+leave-one-out, DUD-E  & \textsc{Ligand}       & $-0.017$ & $0.86$             & 12.22 vs.\ 12.22 \\
+leave-one-out, DEKOIS & \textsc{Ligand}       & $-0.120$ & $0.28$             & \ 3.88 vs.\ \ 3.80 \\
+\addlinespace
+DEKOIS $\to$ DUD-E    & \textsc{All}          & $+0.268$ & $6.5\times10^{-3}$ & 18.63 vs.\ 20.53 \ \checkmark \\
+DUD-E $\to$ DEKOIS    & \textsc{All}          & $+0.204$ & $0.068$            & \ 9.86 vs.\ 11.14 \ \checkmark \\
+DEKOIS $\to$ DUD-E    & \textsc{Prot.+pocket} & $+0.116$ & $0.25$             & \textbf{344.87} vs.\ 20.14 \\
+DUD-E $\to$ DEKOIS    & \textsc{Prot.+pocket} & $+0.195$ & $0.082$            & 11.70 vs.\ 11.30 \\
+DEKOIS $\to$ DUD-E    & \textsc{Ligand}       & $+0.212$ & $3.2\times10^{-2}$ & 31.14 vs.\ 11.79 \\
+DUD-E $\to$ DEKOIS    & \textsc{Ligand}       & $+0.038$ & $0.74$             & \ 9.19 vs.\ \ 4.41 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Four of the twelve rows beat their null, and they do not form a tidy pattern: the aggregate
+policy works within DUD-E and transfers in both directions, the pocket policy works within
+DEKOIS, and nothing works for \textsc{Ligand} anywhere. Taken as a point predictor the method
+fails more often than it succeeds, and the failures are not marginal.
+
+The 344.87 is worth putting on a scale. That arm is fitted on DEKOIS and evaluated on DUD-E,
+where the training-median baseline costs 20.14 and the per-target effect being predicted
+averages 20.29 in the seed the predictor uses; the fitted model is wrong by about seventeen
+times either figure. Its Spearman correlation on the same row is $+0.116$ with $p = 0.25$, so
+the ordering is no better than chance there either. We report the failure and do not claim to
+have identified its cause: the effects the model learned from are smaller --- the seed-one
+DEKOIS mean is 8.28 against 20.29 on DUD-E --- which is consistent with a linear model
+extrapolating past its fitted range, but we have not ruled out other explanations.
+
+A separate experiment uses the predictions only as an ordering, and in the other direction.
+Fitted on DUD-E and asked for the most affected fifth of the DEKOIS targets, the aggregate
+model returns 7 of the true top 16 against a chance expectation of 3.2, with a mean effect of
+14.60 inside its selection against 8.18 over all targets; the pocket policy returns 5 of 16 and
+the ligand policy 1 of 16 on the same test. Two of those three beat chance and one does not,
+on a single pair of benchmarks, so we treat the ranking as an exploratory signal. It is the
+only use of the predictor this report is willing to suggest, and the point predictions are not
+one.
+
+Across the two protein-side policies the method is at least sometimes useful; on \textsc{Ligand}
+it never is. Those rows are not weak but absent: negative correlations within each benchmark,
+and a mean absolute error that matches the null to two decimal places. No choice of penalty
+rescues them, because the failure is not one of capacity --- it is that these features carry no
+information about that quantity. The one \textsc{Ligand} row with a nominally significant
+correlation, DEKOIS $\to$ DUD-E at $+0.212$, has a mean absolute error nearly three times its
+null, so it orders targets slightly better than chance while predicting their values badly.
+
+That contrast is informative. The aggregate and pocket effects correlate with the target's own
+baseline score ($+0.29$ to $+0.38$) and with corpus volume, while the \textsc{Ligand} effect
+correlates with neither. The predictable part of the effect is largely \emph{how much a target
+had to lose} rather than \emph{how much it leaked} --- and the \textsc{Ligand} effect's
+resistance to prediction from volume is what an estimate with both confounds subtracted out ought
+to look like. The single strongest feature points the same way: it is the number of the target's
+actives remaining in the corpus \emph{after} the published filter ($+0.40$, and $+0.35$
+controlling for the number of actives), which dominates the same count before the filter ($+0.40$
+against $+0.16$, whose partial correlation collapses to $-0.03$). What predicts the effect is the
+exposure that survived the filter, which is the exposure the model actually sees.
+
+\section{Reproduction of seven published models}
+\label{sec:families}
+
+Every retraining and prediction result above is obtained with one screening model, apart from the
+single CausalBind arm of Section~\ref{sec:causalbind}. Whether the ordering of the policies is a
+property of relatedness or of LigUnity is the largest open question in the report, and the last
+two things we can say about it are how far the programme that answers it has got, and what it
+costs.
+
+The measurement is being repeated across seven published models --- DrugCLIP, HypSeek,
+CausalBind, ConGLUDe, BindCLIP, DrugHash and SPRINT --- each reproduced, retrained on its own
+released corpus, and retrained again on variants of that corpus built by the same policy
+machinery. The precondition is reproduction: an effect measured on a model we cannot reproduce
+would mean nothing. The gate is pre-registered --- the metric is read from the paper before any
+scoring, and a gap beyond ten per cent counts as a failure --- so it cannot be chosen after the
+fact to accommodate a result.
+
+\begin{table}[H]
+\centering
+\caption{Reproduction of seven released checkpoints, on the metric each paper leads with for the
+benchmark named, scored independently from the released weights. All seven fall inside two and a
+half per cent, well within the ten per cent gate.}
+\label{tab:repro}
+\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+\textbf{Model} & \textbf{Benchmark (targets), metric} & \textbf{ours} & \textbf{published} & \textbf{gap} \\
+\midrule
+DrugCLIP   & DUD-E (102), AUROC     & 0.8069  & 0.807  & $<0.05\,\%$ \\
+HypSeek    & DUD-E (102), EF@1\,\%  & 51.416  & 51.44  & $-0.05\,\%$ \\
+CausalBind & DUD-E (102), EF@1\,\%  & 47.688  & 47.69  & $\approx 0\,\%$ \\
+ConGLUDe   & LIT-PCBA (15), AUROC   & 0.6565  & 0.6406 & $+2.48\,\%$ \\
+BindCLIP   & DUD-E (102), AUROC     & 0.78504 & 0.8014 & $-2.04\,\%$ \\
+DrugHash   & DUD-E (102), BEDROC    & 0.58365 & 0.5716 & $+2.11\,\%$ \\
+SPRINT     & LIT-PCBA (15), AUROC   & 0.72515 & 0.734  & $-1.21\,\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Of the seven, only CausalBind has so far been retrained, under one policy
+(Section~\ref{sec:causalbind}). For the other six what this stage establishes is that retraining
+\emph{can} begin.
+
+Attempting the reproductions surfaced three defects that bear directly on the subject of this
+report, none of which is visible without running the released code. First, the benchmark index
+file that one pipeline uses to \emph{exclude} training data misassigns a target:
+\texttt{dude.json} maps CSF1R to UniProt P11362, which is FGFR1, where CSF1R is P07333. An error
+in an exclusion list is a leakage pathway inside the filter that is supposed to prevent one.
+Second, LIT-PCBA overlaps its own split: 120 molecules listed as inactive carry a SMILES string
+that also appears among the actives, and the released evaluators resolve the collision silently
+in favour of ``active''. Third, and most consequential for anyone comparing two arms, the
+released evaluation is not deterministic between processes. A pocket with more than 256 heavy
+atoms is cropped to a random subset seeded from \texttt{hash((seed, epoch, index))}, and at
+inference time \texttt{epoch} is \texttt{None}; \texttt{hash(None)} derives from an object
+address in CPython before 3.12, so \texttt{PYTHONHASHSEED} cannot fix it, and two processes
+scoring the same checkpoint crop the same large pocket differently. Any paired comparison of two
+arms scored in separate processes therefore carries a nondeterminism that training did not
+cause, and our own comparisons pin it.
+
+\section{Computational cost}
+\label{sec:cost}
+
+What an exclusion policy costs to apply is part of what this report set out to measure, and the
+figure is large enough to shape the design of the remaining work. One arm is seven to twelve
+hours on an RTX A5000 and scoring it eleven to fifteen minutes on DUD-E, so a policy and its
+control are about a day and the twenty arms behind this chapter roughly two hundred GPU-hours. The published models are more
+expensive: one epoch of SPRINT on its full corpus of 80.7 million negative rows takes 11 hours 22
+minutes, and its released recipe trains for fifteen epochs, so a single arm is about 170
+GPU-hours and the three arms needed for one policy about 510 --- three weeks of one GPU for one
+model and one policy. That figure is why the seven-model study is staged, with a cheap
+reproduction gate before any retraining is authorised, and why per-epoch cost is measured on
+each model before its budget is approved rather than extrapolated from a smoke run.

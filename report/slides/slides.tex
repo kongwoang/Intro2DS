@@ -1,0 +1,681 @@
+\documentclass[aspectratio=169,xcolor=dvipsnames]{beamer}
+\usetheme{SimplePlus}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta, fit, backgrounds, calc, shapes.geometric}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\setbeamertemplate{caption}{\insertcaption}
+\newcommand{\sm}{\footnotesize}
+\newcommand{\lead}[1]{\vspace{2mm}{\centering\small #1\par}}
+\definecolor{Pol}{rgb}{0.15,0.25,0.55}
+\definecolor{Ctl}{rgb}{0.72,0.76,0.90}
+\definecolor{Acc}{rgb}{0.85,0.45,0.10}
+\definecolor{Soft}{rgb}{0.93,0.94,0.97}
+
+\newcommand{\bignum}[2]{%
+  \begin{minipage}[t]{0.185\textwidth}\centering
+  {\color{MediumBlue}\textbf{\Large #1}}\\[1pt]{\scriptsize #2}
+  \end{minipage}}
+
+\title{VS-LeaKG}
+\subtitle{A knowledge graph of virtual-screening benchmarks and model training sets}
+\author{\normalsize
+\mbox{Pham Cong Hoang} \hfill \mbox{Nguyen Ngoc Tuan Anh} \hfill \mbox{Truong Tue Minh}\\[7pt]
+\mbox{Nguyen Van Gia Bach} \hfill \mbox{Nguyen Hoang Khoi} \hfill \mbox{Dang Anh Tu}\\[7pt]
+\mbox{Truong Viet Hoang} \hfill \mbox{Chu Duc Nam}}
+\institute{Introduction to Data Science --- IT4142E}
+\date{December 2026}
+
+\begin{document}
+
+% ------------------------------------------------------------------ 1
+\begin{frame}
+    \titlepage
+\end{frame}
+
+% ------------------------------------------------------------------ 2
+\begin{frame}{Overview}
+    \tableofcontents
+\end{frame}
+
+\section{The question}
+
+% ------------------------------------------------------------------ why VS
+\begin{frame}{Virtual screening and the top of the ranking}
+\centering
+\begin{tikzpicture}[font=\small, x=1mm, y=1mm]
+% the library
+\fill[MutedBlue, draw=MediumBlue] (0,0) rectangle (62,26);
+\foreach \i in {0,...,19}{\foreach \j in {0,...,7}
+  {\fill[MediumBlue!35] ({2+\i*3.1},{2+\j*3}) circle (0.7);}}
+\foreach \p in {(5,8),(14,20),(27,5),(39,23),(52,11),(21,14),(45,2),(58,17),(33,17),(8,23)}
+  {\fill[MediumRed] \p circle (1.1);}
+\node[anchor=south, font=\small] at (31,27) {a purchasable library};
+\node[anchor=north, font=\scriptsize, text=black!60] at (31,-1)
+  {\textbf{26{,}693} molecules for one DUD-E target \ --- \
+   {\color{MediumRed}\textbf{453}} of them actually bind};
+
+% ranking
+\draw[-{Latex[length=3mm]}, very thick, MediumBlue] (66,13) -- (80,13);
+\node[anchor=south, font=\scriptsize, text=MediumBlue] at (73,15) {model ranks};
+
+% the slice that is ever tested
+\fill[gray!15, draw=gray!50] (86,0) rectangle (100,26);
+\fill[MediumRed!25, draw=MediumRed, very thick] (86,21.4) rectangle (100,26);
+\node[anchor=west, font=\scriptsize, text=MediumRed] at (102,23.7) {\textbf{top 1\,\%} --- 267 slots};
+\node[anchor=west, font=\scriptsize, text=black!55] at (102,10) {the rest is never tested};
+\node[anchor=north, font=\scriptsize, text=black!60] at (93,-1) {ranked};
+\end{tikzpicture}
+
+\vspace{4mm}
+\begin{tikzpicture}[font=\small, x=1mm, y=1mm]
+\node[anchor=west, font=\small] at (0,0)
+  {$\mathrm{EF}@1\% = \dfrac{\text{actives in the top }1\%\,/\,267}{453\,/\,26{,}693}$};
+\node[anchor=west, font=\small] at (62,4)  {a random 1\,\% would hold {\color{black!60}\textbf{4.5}} actives};
+\node[anchor=west, font=\small] at (62,-4) {an $\mathrm{EF}@1\%$ of 40 means {\color{MediumRed}\textbf{181}} of them};
+\end{tikzpicture}
+\end{frame}
+
+% ------------------------------------------------------------------ 3
+\begin{frame}{Training and evaluation draw on the same sources}
+\centering
+\vspace{3mm}
+\begin{tikzpicture}[font=\small]
+\begin{scope}
+\fill[MediumBlue, opacity=0.20] (-1.6,0) ellipse (3.3cm and 2.1cm);
+\fill[MediumRed,  opacity=0.20] ( 1.6,0) ellipse (3.3cm and 2.1cm);
+\end{scope}
+\node[text=MediumBlue, font=\bfseries] at (-3.6,1.5) {Training corpus};
+\node[text=MediumRed,  font=\bfseries] at ( 3.6,1.5) {Benchmark};
+\node[align=center, font=\small] at (0,0.3)
+  {\textbf{ChEMBL}\\\textbf{BindingDB}\\\textbf{Protein Data Bank}};
+\node[align=center, font=\scriptsize, text=black!60] at (0,-1.4) {the same public sources};
+\end{tikzpicture}
+
+\vspace{3mm}
+{\centering\small Exclusion is typically reported as \emph{``benchmark targets were
+excluded''}.\par}
+\vspace{1mm}
+{\centering\large\bfseries\color{MediumRed} What does that actually remove?\par}
+\end{frame}
+
+% ------------------------------------------------------------------ 4
+\begin{frame}{The structural and the assay protein carry different accessions}
+\centering
+\vspace{1mm}
+\begin{tikzpicture}[font=\small,
+  b/.style={draw, rounded corners=2pt, align=center, minimum height=11mm, inner sep=4pt},
+  ar/.style={-{Latex[length=2.4mm]}, thick, gray!70!black}]
+
+\node[b, fill=MutedBlue, text width=3.5cm] (bench) at (0,1.8)
+   {\textbf{DUD-E} \texttt{aces}\\[2pt]\sm ships \texttt{P04058}\\\sm \emph{Torpedo} ray};
+\node[b, fill=MutedGreen, text width=3.5cm] (meas) at (0,-1.8)
+   {\textbf{its 453 actives}\\[2pt]\sm measured on \texttt{P22303}\\\sm \emph{human}};
+
+\node[b, fill=MutedBlack, text width=3.6cm] (filt) at (5.7,1.8)
+   {\textbf{the filter}\\\sm removes accessions in\\ the target list};
+\node[b, fill=MutedRed, text width=3.6cm, very thick, draw=MediumRed] (left) at (5.7,-1.8)
+   {{\color{MediumRed}\textbf{\Large 6{,}739}}\\\sm molecules under \texttt{P22303}\\\textbf{untouched}};
+
+\draw[ar] (bench) -- node[above, font=\scriptsize\itshape, text=gray!50!black] {acts here} (filt);
+\draw[ar, MediumRed, very thick] (meas)
+     -- node[above, font=\scriptsize\itshape, text=MediumRed] {measured on} (left);
+\node[b, fill=white, draw=MediumBlue, very thick, text width=3.4cm] (c) at (11.1,0)
+   {{\color{MediumBlue}\textbf{\Large $\sim$20}}\\\sm DUD-E targets split\\ the same way};
+\draw[ar, MediumBlue] (filt) -- (c);
+\draw[ar, MediumBlue] (left) -- (c);
+\end{tikzpicture}
+
+\lead{An accession-only filter removes the \textbf{wrong protein}.}
+\end{frame}
+
+
+% ------------------------------------------------------------------ pipeline
+\begin{frame}{From overlap detection to controlled retraining}
+\centering
+\begin{tikzpicture}[font=\footnotesize, scale=0.82, every node/.style={transform shape},
+  bx/.style={draw, rounded corners=2pt, align=center, minimum height=9mm, inner sep=3pt},
+  data/.style={bx, fill=MutedBlue, text width=22mm},
+  kg/.style={bx, fill=MutedGreen, text width=31mm, draw=MediumGreen, very thick},
+  pol/.style={bx, fill=orange!14, text width=23mm},
+  art/.style={bx, fill=gray!10, text width=25mm},
+  ar/.style={-{Latex[length=2mm]}, thick, gray!65!black},
+  zone/.style={rounded corners=4pt, inner sep=3mm},
+  zt/.style={font=\scriptsize\bfseries}]
+
+\node[data] (bench) at (0,1.0)   {\textbf{Benchmarks}};
+\node[data] (train) at (0,-1.0)  {\textbf{Training data}};
+\node[kg]   (kg)    at (4.3,0)   {\textbf{VS-LeaKG}\\{\tiny ligand, scaffold, protein, pocket,}\\{\tiny provenance, source, time}};
+\node[pol]  (p)     at (8.5,0)   {\textbf{Exclusion policy}\\{\tiny pathways + thresholds}};
+\node[art]  (f)     at (12.2,1.0){\textbf{Filtered set}\\{\tiny + certificate}};
+\node[art]  (c)     at (12.2,-1.0){\textbf{Matched control}\\{\tiny equal volume}};
+\node[pol]  (r)     at (8.5,-3.2) {\textbf{Retraining}\\{\tiny same model, same benchmark}};
+\node[bx, fill=white, draw=MediumRed, very thick, text width=27mm] (d) at (3.6,-3.2)
+      {$\boldsymbol{\Lambda}$ \textbf{per pathway}\\{\tiny change in score}};
+
+\draw[ar] (bench) -- (kg);  \draw[ar] (train) -- (kg);
+\draw[ar] (kg) -- (p);      \draw[ar] (p) -- (f);  \draw[ar] (p) -- (c);
+\draw[ar] (f.east) -- ++(0.35,0) |- ($(r.east)+(0,0.16)$);
+\draw[ar] (c.south) -- ++(0,-0.5) -| ($(r.north)+(0.5,0)$);
+\draw[ar, MediumRed, thick] (r) -- (d);
+
+\begin{scope}[on background layer]
+  \node[zone, draw=MediumGreen, dashed, fit=(bench)(train)(kg)(p)(f)(c)] (z1) {};
+  \node[zone, draw=MediumRed, dash dot, fit=(r)(d)] (z2) {};
+\end{scope}
+\node[zt, text=MediumGreen, anchor=south west] at (z1.north west) {what the data shows};
+\node[zt, text=MediumRed, anchor=north west] at (z2.south west) {what it costs a trained model};
+\end{tikzpicture}
+
+\lead{The graph establishes that a relation \emph{exists}; only retraining establishes
+whether it \textbf{affects the score}.}
+\end{frame}
+
+\section{Building the graph}
+
+% ------------------------------------------------------------------ 5
+\begin{frame}{VS-LeaKG}
+\centering
+\vspace{1mm}
+\bignum{11.9\,M}{nodes}\hfill
+\bignum{180\,M}{edges}\hfill
+\bignum{7.38\,M}{examples}\hfill
+\bignum{1{,}465}{targets}\hfill
+\bignum{467\,k}{PDB sites}
+
+\vspace{2mm}
+\begin{tikzpicture}[font=\scriptsize, x=1mm, y=1mm]
+% \v is the example count in thousands; 2652 -> 92 mm
+\foreach \y/\lab/\v/\n in {0/LIT-PCBA/2652/2{,}651{,}977, 1/WelQrate/1976/1{,}975{,}904,
+                           2/DUD-E/1434/1{,}433{,}790, 3/BigBind/583/582{,}920,
+                           4/BayesBind/261/260{,}876, 5/MUV/250/249{,}886,
+                           6/DUDE-Z/133/132{,}782, 7/DEKOIS 2.0/96/95{,}604}
+  { \node[anchor=east, font=\scriptsize] at (-2,{-\y*4.7-1.6}) {\lab};
+    \fill[MediumBlue] (0,{-\y*4.7}) rectangle ({\v*0.0347},{-\y*4.7-3.2});
+    \node[anchor=west, font=\tiny, text=black!55] at (97,{-\y*4.7-1.6}) {\n}; }
+\node[anchor=west, font=\scriptsize\bfseries, text=MediumBlue] at (0,4) {examples per corpus};
+\end{tikzpicture}
+
+
+\end{frame}
+
+% ------------------------------------------------------------------ 6
+\begin{frame}{Protein identifier resolution across databases}
+\centering
+\vspace{2mm}
+\begin{tikzpicture}[font=\small,
+  s/.style={draw, rounded corners=2pt, fill=Soft, text width=3.9cm, minimum height=8mm,
+            align=center, font=\scriptsize, inner sep=4pt},
+  ar/.style={-{Latex[length=2mm]}, gray!65!black}]
+\node[s] (a) at (0,2.2)   {\textbf{DUD-E}\\abbreviation $+$ PDB structure};
+\node[s] (b) at (0,0.75)  {\textbf{LIT-PCBA}\\UniProt name, many templates};
+\node[s] (c) at (0,-0.75) {\textbf{ChEMBL}\\target id $\to$ one \emph{or many}};
+\node[s] (d) at (0,-2.1)  {\textbf{BindingDB}\\UniProt accession};
+
+\node[draw, rounded corners, fill=MediumBlue, text=white, minimum width=2.8cm,
+      minimum height=2.6cm, align=center, font=\small] (res) at (5.2,0)
+      {\textbf{Entity}\\\textbf{resolution}};
+\foreach \n in {a,b,c,d} { \draw[ar] (\n.east) -- (res.west); }
+
+\node[s, fill=MutedGreen, text width=4.3cm] (o1) at (9.7,1.8)
+  {\textbf{24{,}254} publications merged};
+\node[s, fill=MutedGreen, text width=4.3cm] (o2) at (9.7,0.6)
+  {\textbf{9{,}524} PDB ligands \emph{are} benchmark molecules};
+\node[s, fill=MutedGreen, text width=4.3cm] (o3) at (9.7,-0.6)
+  {\textbf{28{,}190} proteins at 30/50/90\,\%};
+\node[s, fill=MutedRed, text width=4.3cm, draw=MediumRed, very thick] (o4) at (9.7,-1.9)
+  {\textbf{both} the structure's \emph{and} the measured protein};
+\foreach \n in {o1,o2,o3,o4} { \draw[ar] (res.east) -- (\n.west); }
+\end{tikzpicture}
+
+\lead{Collapsing them into a single entity renders the gap of slide~5 unmeasurable.}
+\end{frame}
+
+
+% ------------------------------------------------------------------ what a pocket is
+\begin{frame}{Binding-pocket definition}
+\centering
+\vspace{-1mm}
+\includegraphics[width=0.87\textwidth]{pocket_1e66}
+
+\vspace{1mm}
+{\centering\normalsize The structure is PDB \textbf{1E66}, the receptor DUD-E distributes
+for target \texttt{aces}.\par}
+\end{frame}
+
+% ------------------------------------------------------------------ 7
+\begin{frame}{Seven relations between benchmark and training records}
+\centering
+\begin{tikzpicture}[font=\scriptsize,
+  e/.style={draw, rounded corners=2pt, align=center, minimum height=5.6mm, inner sep=2pt,
+            text width=16mm},
+  ex/.style={e, fill=gray!8, draw=gray!45, text=gray!55, text width=13mm},
+  chem/.style={e, fill=MutedBlue}, bio/.style={e, fill=MutedGreen},
+  prov/.style={e, fill=orange!14}, meta/.style={e, fill=purple!10},
+  prov2/.style={prov, minimum height=4.6mm},
+  ar/.style={-{Latex[length=1.5mm]}, gray!65!black},
+  lp/.style={font=\tiny\itshape, text=black!55, fill=white, inner sep=0.6pt},
+  nm/.style={font=\scriptsize\bfseries, anchor=east}]
+\def\rs{-0.88}
+\foreach \y/\name/\cov/\col in {0/ligand/100/MediumGreen, 1/scaffold/100/MediumGreen,
+                                2/protein/100/MediumGreen, 3/pocket/80.4/MediumBlue,
+                                4/provenance/74.5/MediumBlue, 5/source/100/MediumGreen,
+                                6/time/6.9/MediumRed}
+  { \node[nm] at (-0.3,{\y*\rs}) {\name};
+    \node[ex] (E\y) at (0.9,{\y*\rs}) {Example};
+    \fill[\col] (10.0,{\y*\rs-0.17}) rectangle ({10.0+\cov*0.016},{\y*\rs+0.17});
+    \node[anchor=west, font=\tiny, text=\col] at (11.75,{\y*\rs}) {\cov\,\%}; }
+\node[chem] (l0) at (3.2,0) {Ligand};
+\draw[ar] (E0) -- (l0);
+\draw[ar] (l0) to[loop above, looseness=6, min distance=3mm, out=120, in=60]
+     node[lp, above=0.2mm]{Tanimoto} (l0);
+\node[chem] (l1) at (3.2,{1*\rs}) {Ligand}; \node[chem] (s1) at (6.3,{1*\rs}) {Scaffold};
+\draw[ar] (E1) -- (l1); \draw[ar] (l1) -- (s1);
+\node[bio] (p2) at (3.2,{2*\rs}) {Protein}; \node[bio] (c2) at (6.3,{2*\rs}) {Seq.\ cluster};
+\draw[ar] (E2) -- (p2); \draw[ar] (p2) -- node[lp]{30/50/90} (c2);
+\node[bio] (t3) at (3.2,{3*\rs}) {Target}; \node[bio] (k3) at (6.3,{3*\rs}) {Pocket};
+\node[bio] (x3) at (8.9,{3*\rs}) {PDB site};
+\draw[ar] (E3) -- (t3); \draw[ar] (t3) -- (k3); \draw[ar] (k3) -- (x3);
+\node[prov2] (a4) at (3.2,{4*\rs+0.27}) {Assay};
+\node[prov2] (b4) at (3.2,{4*\rs-0.27}) {Publication};
+\draw[ar] (E4.east) -- (a4.west); \draw[ar] (E4.east) -- (b4.west);
+\node[meta] (d5) at (3.2,{5*\rs}) {Corpus}; \node[meta] (y5) at (6.3,{5*\rs}) {Decoy protocol};
+\draw[ar] (E5) -- (d5); \draw[ar] (d5) -- (y5);
+\node[prov] (t6) at (3.2,{6*\rs}) {Year}; \node[bio] (e6) at (6.3,{6*\rs}) {PDB entry};
+\draw[ar] (E6) -- (t6); \draw[ar] (e6) -- (t6);
+\node[font=\scriptsize\bfseries, text=black!70, anchor=west] at (10.0,0.72) {coverage};
+\end{tikzpicture}
+
+\lead{Each relation is stored as a \textbf{measured quantity}, not as a binary judgement.}
+\end{frame}
+
+\section{What the audit found}
+
+% ------------------------------------------------------------------ 8
+\begin{frame}{Residual molecular overlap after the published filter}
+\centering
+\vspace{3mm}
+\begin{tikzpicture}[font=\small, x=1mm, y=1mm]
+\fill[MutedBlue, draw=MediumBlue] (0,20) rectangle (82,32);
+\node at (41,26) {810{,}319 training records};
+\draw[-{Latex[length=2.4mm]}, thick] (41,19) -- (41,13);
+\node[anchor=west, font=\scriptsize, text=gray!45!black] at (60,16) {$-229{,}295$};
+\fill[MutedGreen, draw=MediumGreen] (0,0) rectangle (58.8,12);
+\node at (29,6) {581{,}024 survive the filter};
+\fill[MediumRed] (0,0) rectangle (4.6,12);
+\draw[MediumRed, thick] (2.3,0) -- (2.3,-6);
+\draw[MediumRed, thick] (2.3,-6) -- (9,-6);
+\node[anchor=west, font=\small] at (10,-6)
+  {{\color{MediumRed}\textbf{45{,}552}} of them still contain a \textbf{benchmark active}};
+
+\node[anchor=west, font=\Huge\bfseries, text=MediumRed] at (100,22) {22\,\%};
+\node[anchor=west, font=\scriptsize] at (101,12) {of DUD-E actives exposed};
+\node[anchor=west, font=\Huge\bfseries, text=MediumRed] at (100,-4) {25\,\%};
+\node[anchor=west, font=\scriptsize] at (101,-14) {of DEKOIS actives};
+\end{tikzpicture}
+
+\lead{A stricter \emph{protein} rule removes \textbf{186{,}484} further records and still
+leaves 8.4\,\% exposed. A \emph{ligand} rule removes \textbf{45{,}552} and leaves none.}
+\end{frame}
+
+% ------------------------------------------------------------------ 9
+\begin{frame}{Sources of the residual overlap}
+\centering
+\vspace{6mm}
+\begin{tikzpicture}[font=\small]
+\def\w{11.6}
+\fill[MediumGreen] (0,0)         rectangle ({0.06*\w},1.4);
+\fill[MediumBlue]  ({0.06*\w},0) rectangle ({0.27*\w},1.4);
+\fill[MediumRed]   ({0.27*\w},0) rectangle (\w,1.4);
+\draw[gray!50] (0,0) rectangle (\w,1.4);
+\node[white, font=\scriptsize] at ({0.03*\w},0.7) {6\%};
+\node[white, font=\Large\bfseries] at ({0.165*\w},0.7) {21\,\%};
+\node[white, font=\LARGE\bfseries] at ({0.635*\w},0.7) {74\,\%};
+
+\fill[MediumGreen] (0,-0.75) rectangle (0.3,-0.45);
+\node[anchor=west, font=\small, text=MediumGreen] at (0.42,-0.6) {the target itself};
+\fill[MediumBlue] (3.1,-0.75) rectangle (3.4,-0.45);
+\node[anchor=west, font=\small, text=MediumBlue] at (3.52,-0.6) {its 30\,\% family};
+\fill[MediumRed] (6.4,-0.75) rectangle (6.7,-0.45);
+\node[anchor=west, font=\small, text=MediumRed] at (6.82,-0.6)
+  {\textbf{a protein outside that cluster}};
+
+\node[anchor=north, font=\small, align=center] at ({0.12*\w},-2.4)
+  {\textbf{22{,}803} records\\ wrong key\\{\color{MediumGreen}repairable}};
+\node[anchor=north, font=\small, align=center] at ({0.40*\w},-2.4)
+  {\textbf{4{,}489} complexes\\ wrong scope\\{\color{MediumGreen}repairable}};
+\node[anchor=north, font=\small, align=center] at ({0.76*\w},-2.4)
+  {identical molecules, reached\\ through a related protein\\
+   {\color{MediumRed}\textbf{no protein list reaches it}}};
+\end{tikzpicture}
+\end{frame}
+
+% ------------------------------------------------------------------ 10
+\begin{frame}{Binding-site similarity across sequence clusters}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=6.9cm, height=4.3cm, ybar stacked, bar width=20pt,
+  ymin=0, ymax=40000, symbolic x coords={0.5,0.7,0.9}, xtick=data,
+  xlabel={minimum pocket coverage required on both sides}, ylabel={pocket pairs},
+  yticklabel style={/pgf/number format/fixed, /pgf/number format/1000 sep={,}},
+  legend style={at={(0.5,-0.42)}, anchor=north, draw=none, font=\small,
+                legend columns=2, column sep=6pt},
+  legend cell align=left, enlarge x limits=0.3,
+  tick label style={font=\small}, label style={font=\small},
+  axis lines=left, ymajorgrids, grid style={gray!20}]
+\addplot+[fill=Acc, draw=Acc!80!black] coordinates {(0.5,34076) (0.7,18213) (0.9,2572)};
+\addplot+[fill=MutedBlue, draw=MediumBlue] coordinates {(0.5,2378) (0.7,1807) (0.9,652)};
+\legend{no shared sequence family, shares a family}
+\end{axis}
+\node[anchor=west, align=left] at (5.9,3.3)
+  {{\color{Acc}\textbf{\fontsize{30}{32}\selectfont 18{,}213}}};
+\node[anchor=west, align=left, font=\small] at (5.9,2.25)
+  {of 20{,}020 pocket pairs at 0.7 coverage join proteins\\
+   that \textbf{no sequence criterion} would associate};
+\node[anchor=west, align=left, font=\small] at (5.9,0.95)
+  {{\color{MediumBlue}\textbf{\large 8{,}490}} of them cross benchmarks};
+\node[anchor=west, align=left, font=\small] at (5.9,0.1)
+  {median fold score {\color{MediumBlue}\textbf{0.806}} --- they \emph{are} related};
+\end{tikzpicture}
+
+\lead{DUD-E's FKBP12 and LIT-PCBA's MTORC1 share an \textbf{identical} pocket, yet they
+share no sequence family at 30\,\% identity.}
+\end{frame}
+
+% ------------------------------------------------------------------ 11
+\begin{frame}{Temporal precedence requires no similarity threshold}
+\centering
+\vspace{4mm}
+\begin{tikzpicture}[font=\small, x=1mm, y=1mm]
+\foreach \y/\lab/\yr/\pc/\n in {0/DUD-E/2012/43.6/{95 / 95}, 1/DEKOIS 2.0/2013/53.8/{79 / 79},
+                                2/LIT-PCBA/2020/64.5/{115 / 115}, 3/BigBind/2024/97.6/{989 / 989},
+                                4/BayesBind/2024/97.9/{21 / 21}}
+  { \node[anchor=east, font=\small] at (-2,{-\y*9.4}) {\lab};
+    \node[anchor=east, font=\scriptsize, text=black!55] at (20,{-\y*9.4}) {\yr};
+    \fill[gray!18] (24,{-\y*9.4-3.0}) rectangle (94,{-\y*9.4+3.0});
+    \fill[MediumBlue] (24,{-\y*9.4-3.0}) rectangle ({24+\pc*0.7},{-\y*9.4+3.0});
+    \node[anchor=west, font=\scriptsize, text=white] at (26,{-\y*9.4}) {\pc\,\%};
+    \node[anchor=west, font=\small\bfseries, text=MediumGreen] at (99,{-\y*9.4}) {\n}; }
+\node[anchor=west, font=\scriptsize\bfseries, text=black!70] at (24,9)
+  {structures already deposited};
+\node[anchor=west, font=\scriptsize\bfseries, text=MediumGreen] at (99,9) {pockets with one};
+\end{tikzpicture}
+
+\vspace{4mm}
+{\centering\small All \textbf{1{,}299} benchmark pockets contain a structure that was
+\textbf{deposited before the benchmark was published}. This holds even for BayesBind, which was
+built to be structurally novel.\par}
+\end{frame}
+
+% ------------------------------------------------------------------ 12
+\begin{frame}{Target overlap between benchmarks}
+\centering
+\begin{tikzpicture}[font=\small, x=8.6mm, y=5.6mm]
+\foreach \j/\lab/\n in {0/BigBind/1173, 1/DUD-E/102, 2/DEKOIS/80, 3/DUDE-Z/43,
+                        4/BayesBind/25, 5/MUV/15, 6/LIT-PCBA/14, 7/WelQrate/8}
+  { \node[anchor=east, font=\scriptsize] at (-0.5,{-\j}) {\lab\ (\n)};
+    \node[rotate=55, anchor=west, font=\scriptsize] at ({\j-0.15},0.45) {\lab}; }
+\foreach \c/\r/\s/\pc in {
+   0/1/77/76, 0/2/63/79, 0/3/29/67, 0/4/25/100, 0/5/10/67, 0/6/13/93, 0/7/2/25,
+   1/2/47/59, 1/3/41/95, 1/4/3/12,  1/5/4/27,  1/6/5/36,
+   2/3/22/51, 2/4/4/16,  2/5/2/13,  2/6/3/21,
+   3/4/1/4,   3/6/3/21,  4/5/1/7,   4/6/7/50,  4/7/1/13,
+   5/6/1/7,   5/7/1/13}
+  { \fill[orange!\pc!white, draw=gray!40] ({\c-0.44},{-\r-0.33}) rectangle ({\c+0.44},{-\r+0.33});
+    \node[font=\scriptsize] at ({\c},{-\r}) {\s}; }
+\foreach \d in {0,...,7}
+  { \fill[gray!18, draw=gray!40] ({\d-0.44},{-\d-0.33}) rectangle ({\d+0.44},{-\d+0.33}); }
+\draw[MediumRed, very thick, rounded corners=2pt] (0.52,-1.4) rectangle (1.46,-2.6);
+\node[anchor=west, align=left, font=\small, text=MediumRed, text width=4.3cm] at (8.1,-1.3)
+  {\textbf{47 of DEKOIS's 80} target proteins are in DUD-E};
+\node[anchor=west, align=left, font=\scriptsize, text=black!65, text width=4.7cm] at (8.1,-3.4)
+  {\hyphenpenalty=10000 a result reported on both is evidence about a target set
+   that is \textbf{59\,\% shared}};
+\end{tikzpicture}
+\end{frame}
+
+% ------------------------------------------------------------------ 13
+\begin{frame}{Performance of a target-specific lookup baseline}
+\centering
+\vspace{1mm}
+\begin{tikzpicture}[font=\scriptsize, x=1mm, y=1mm]
+\foreach \y/\lab/\a/\b in {0/DUD-E/0.954/0.784, 1/DEKOIS/0.980/0.669, 2/DUDE-Z/0.832/0.243,
+                           3/BayesBind/0.396/0.018, 4/LIT-PCBA/0.095/0.031, 5/MUV/0.029/0.032}
+  { \node[anchor=east, font=\small] at (-2,{-\y*7.8-3.4}) {\lab};
+    \fill[MediumBlue] (0,{-\y*7.8}) rectangle ({\a*66},{-\y*7.8-2.9});
+    \node[anchor=west, font=\tiny, text=MediumBlue] at ({\a*66+1.5},{-\y*7.8-1.45}) {\a};
+    \fill[Ctl] (0,{-\y*7.8-3.4}) rectangle ({\b*66},{-\y*7.8-6.3});
+    \node[anchor=west, font=\tiny, text=black!50] at ({\b*66+1.5},{-\y*7.8-4.85}) {\b}; }
+\draw[gray!60] (0,3) -- (0,-46);
+\foreach \t/\l in {0/0, 16.5/0.25, 33/0.5, 49.5/0.75, 66/1.0}
+  { \draw[gray!50] (\t,-46) -- (\t,-48.5) node[below, font=\tiny] {\l}; }
+\node[anchor=north, font=\scriptsize] at (33,-53)
+  {nEF@1\,\% --- fraction of the attainable enrichment};
+\fill[MediumBlue] (80,-1) rectangle (86,-3.6);
+\node[anchor=west, font=\tiny] at (87,-2.3) {on-target lookup};
+\fill[Ctl] (80,-7) rectangle (86,-9.6);
+\node[anchor=west, font=\tiny] at (87,-8.3) {any active};
+\node[anchor=west, align=left, font=\small, text=MediumRed] at (80,-22)
+  {\textbf{95\,\%} and \textbf{98\,\%}\\ of the ceiling, on the two\\ most-used benchmarks};
+\end{tikzpicture}
+
+\lead{A lookup baseline does not measure the effect on a \emph{trained} model.}
+\end{frame}
+
+\section{The experiment}
+
+% ------------------------------------------------------------------ 14
+\begin{frame}{Experimental design: exclusion policies and matched controls}
+\centering
+\begin{tikzpicture}[font=\small, scale=0.70, every node/.style={transform shape},
+  b/.style={draw, rounded corners=2pt, align=center, minimum height=12mm, inner sep=4pt},
+  ar/.style={-{Latex[length=2.4mm]}, thick, gray!70!black}]
+\node[b, fill=MutedBlack, text width=2.7cm] (corp) at (0,0)
+     {\textbf{Training corpus}\\\sm 810{,}319};
+\node[b, fill=MutedRed, text width=3.4cm] (pol) at (4.7,1.5)
+     {\textbf{Policy arm}\\\sm drop the \emph{related} records};
+\node[b, fill=MutedBlue, text width=3.4cm] (ctl) at (4.7,-1.5)
+     {\textbf{Control arm}\\\sm drop \emph{as many}, at random};
+\node[b, fill=MutedGreen, text width=1.9cm] (s1) at (8.9,1.5) {score};
+\node[b, fill=MutedGreen, text width=1.9cm] (s2) at (8.9,-1.5) {score};
+\node[b, fill=white, draw=MediumBlue, very thick, text width=3.0cm] (lam) at (12.3,0)
+     {{\color{MediumBlue}\textbf{\Large $\Lambda$}}\\[1pt]\sm control $-$ policy};
+\draw[ar] (corp) -- (pol); \draw[ar] (corp) -- (ctl);
+\draw[ar] (pol) -- (s1);   \draw[ar] (ctl) -- (s2);
+\draw[ar, MediumBlue] (s1) -- (lam); \draw[ar, MediumBlue] (s2) -- (lam);
+\end{tikzpicture}
+
+\vspace{1mm}
+\begin{tikzpicture}[font=\scriptsize, x=1mm, y=1mm]
+% \keep is thousands of records; 810.3 -> 88 mm
+\foreach \y/\lab/\keep/\rm in {0/\textsc{Time}/512.7/36.7, 1/\textsc{Ligand}/509.4/37.1,
+                               2/\textsc{Protein}/388.6/52.0, 3/\textsc{Prot.+pocket}/320.4/60.5,
+                               4/\textsc{All}/206.7/74.5}
+  { \node[anchor=east, font=\scriptsize] at (-2,{-\y*5.4-1.4}) {\lab};
+    \fill[gray!18] (0,{-\y*5.4}) rectangle (88,{-\y*5.4-2.8});
+    \fill[MediumBlue] (0,{-\y*5.4}) rectangle ({\keep*0.1086},{-\y*5.4-2.8});
+    \node[anchor=west, font=\tiny, text=black!55] at (91,{-\y*5.4-1.4}) {$-$\rm\,\%}; }
+\node[anchor=west, font=\scriptsize\bfseries, text=MediumBlue] at (0,4.5)
+  {records kept, of 810{,}319};
+\end{tikzpicture}
+
+{\centering\small The experiment comprises \textbf{20 runs}: nine policy--control pairs and
+two baselines, at roughly 200 GPU-hours.\par}
+\end{frame}
+
+\section{Results}
+
+% ------------------------------------------------------------------ 15
+\begin{frame}{Performance change under each exclusion policy}
+\centering
+\begin{tikzpicture}[font=\scriptsize, x=3.3mm, y=1.0mm]
+\def\rowsep{9}
+\foreach \y/\lab/\dpol/\dctl/\lam in {%
+   0/{\textsc{All}}/27.02/6.06/20.96, 1/{\textsc{Prot.+pocket}}/23.82/3.53/20.29,
+   2/{\textsc{Protein}}/15.08/2.12/12.96, 3/{\textsc{Ligand}}/6.36/-2.58/8.95,
+   4/{\textsc{Time}}/-0.50/-1.87/1.37}
+  { \node[anchor=east] at (-2.6,{-\y*\rowsep-2.2}) {\lab};
+    \fill[Pol] (0,{-\y*\rowsep-0.4}) rectangle (\dpol,{-\y*\rowsep-2.2});
+    \fill[Ctl] (0,{-\y*\rowsep-2.6}) rectangle (\dctl,{-\y*\rowsep-4.4});
+    \node[anchor=west, font=\tiny] at ({max(\dpol,0)+0.3},{-\y*\rowsep-1.3}) {\dpol};
+    \node[anchor=west, font=\tiny] at ({max(\dctl,0)+0.3},{-\y*\rowsep-3.5}) {\dctl};
+    \node[anchor=west, text=MediumBlue, font=\small] at (29.5,{-\y*\rowsep-2.2}) {$\Lambda=\lam$}; }
+\draw[gray] (0,1.5) -- (0,-42);
+\foreach \t in {0,5,10,15,20,25} { \draw[gray] (\t,-42) -- (\t,-43.6) node[below, font=\tiny] {\t}; }
+\draw[gray] (0,-42) -- (27,-42);
+\node[anchor=north, font=\scriptsize] at (12,-47) {loss in EF@1\,\% from the baseline (DUD-E)};
+\fill[Pol] (0,-51.5) rectangle (1.5,-53.2);
+\node[anchor=west, font=\tiny] at (1.9,-52.3) {policy arm};
+\fill[Ctl] (8.5,-51.5) rectangle (10,-53.2);
+\node[anchor=west, font=\tiny] at (10.4,-52.3) {volume-matched random control};
+\end{tikzpicture}
+
+\vspace{1mm}
+{\centering\small The figures are from the first seed. The lighter bars show the change under
+random removal of the same volume.\par}
+\end{frame}
+
+% ------------------------------------------------------------------ 16
+\begin{frame}{Ligand and protein--pocket effects are weakly correlated}
+\centering
+\input{fig2_data}
+\begin{tikzpicture}[font=\scriptsize, x=0.50mm, y=0.36mm]
+\draw[gray!55] (-32,0) -- (72,0);
+\draw[gray!55] (0,-24) -- (0,92);
+\foreach \t in {-20,20,40,60} { \draw[gray!55] (\t,0) -- (\t,-3.5) node[below, font=\tiny] {\t}; }
+\foreach \t in {20,40,60,80} { \draw[gray!55] (0,\t) -- (-3.5,\t) node[left, font=\tiny] {\t}; }
+\foreach \a/\b in \dudescatter { \fill[Pol, opacity=0.55] (\a,\b) circle (1.0mm); }
+\node[anchor=north, font=\small] at (22,-32) {$\Lambda_{\textsc{Ligand}}$};
+\node[rotate=90, anchor=south, font=\small] at (-48,40) {$\Lambda_{\textsc{Prot.+pocket}}$};
+\node[anchor=east, font=\small, text=MediumBlue] at (70,90) {$r = +0.24$, $n = 102$};
+
+\node[anchor=west, align=left, font=\small] at (90,86)
+  {\textbf{102 DUD-E targets}, by the sign of each effect\\
+   {\scriptsize\color{black!55} first seed; positive means $\Lambda > 0$}};
+\foreach \y/\lab/\n/\col in {0/{both positive}/56/MediumBlue, 1/{only Ligand}/12/MediumRed,
+                             2/{only Prot.+pocket}/22/MediumGreen, 3/{neither}/12/gray}
+  { \fill[\col] (90,{56-\y*17}) rectangle ({90+\n*0.85},{48-\y*17});
+    \node[anchor=west] at ({90+\n*0.85+4},{52-\y*17})
+      {{\color{\col}\textbf{\large \n}} {\small \lab}}; }
+\node[anchor=west, align=left, font=\small, text=MediumRed] at (90,-34)
+  {Published filters act on the\\ \textbf{vertical} axis only.};
+\end{tikzpicture}
+\end{frame}
+
+% ------------------------------------------------------------------ 17
+\begin{frame}{The standard benchmark does not reveal the temporal effect}
+\centering
+\begin{tikzpicture}[font=\small, x=1mm, y=1mm]
+\node[font=\scriptsize\bfseries, anchor=south] at (23,32) {original actives};
+\node[font=\scriptsize\bfseries, anchor=south, text=MediumRed] at (80,32)
+  {post-2019 actives};
+\foreach \y/\lab/\a/\b in {0/baseline/42.36/34.83, 1/\textsc{Time}/44.05/30.19,
+                           2/{control for \textsc{Time}}/43.96/33.84}
+  { \node[anchor=east, font=\scriptsize] at (-2,{-\y*9+26}) {\lab};
+    \fill[Ctl] (0,{-\y*9+23}) rectangle ({\a*0.95},{-\y*9+29});
+    \node[anchor=west, font=\tiny] at ({\a*0.95+2},{-\y*9+26}) {\a};
+    \fill[MutedRed, draw=MediumRed] (62,{-\y*9+23}) rectangle ({62+\b*0.95},{-\y*9+29});
+    \node[anchor=west, font=\tiny] at ({62+\b*0.95+2},{-\y*9+26}) {\b}; }
+\draw[gray!55] (0,22) -- (0,6); \draw[gray!55] (62,22) -- (62,6);
+
+\node[anchor=west, font=\small] at (0,-2)
+  {control $-$ policy, \textbf{original} actives: \ {\color{black!55}$-0.09$, indistinguishable}};
+\node[anchor=west, font=\small] at (0,-12)
+  {control $-$ policy, \textbf{post-2019} actives: \ {\color{MediumRed}\textbf{$+3.65$}}};
+\draw[MediumRed, very thick, rounded corners] (-3,-17) rectangle (105,-7);
+\end{tikzpicture}
+
+{\centering\small The test set holds the same 71 DUD-E targets with their actives replaced
+by compounds first reported from 2019. The difference between the two differences is
+\textbf{$+3.73$} [0.63, 7.01], from one seed.\par}
+\end{frame}
+
+% ------------------------------------------------------------------ 18
+\begin{frame}{A second model family: CausalBind (preliminary)}
+\centering
+\vspace{2mm}
+\begin{tikzpicture}[font=\small, x=1mm, y=1mm]
+\fill[Pol] (0,20) rectangle (90,32);
+\node[white, anchor=west, font=\small] at (3,26) {raw drop after removing by ligand};
+\node[anchor=west, font=\large\bfseries, text=Pol] at (94,26) {9.0};
+\fill[Ctl] (0,2) rectangle (80,14);
+\node[anchor=west, font=\small] at (3,8) {drop after removing \emph{as many} at random};
+\node[anchor=west, font=\large\bfseries, text=black!55] at (94,8) {8.0};
+\fill[MediumRed] (0,-16) rectangle (10,-4);
+\node[anchor=west, font=\small] at (13,-10) {estimated effect: $\Lambda$};
+\node[anchor=west, font=\large\bfseries, text=MediumRed] at (94,-10) {1.00};
+\draw[MediumRed, very thick, rounded corners] (-3,-19) rectangle (112,-1);
+\end{tikzpicture}
+
+\vspace{3mm}
+{\centering\small This is CausalBind under the \textsc{Ligand} policy only. On DUD-E the two
+seeds give $\Lambda = 1.00$ [$-$1.05, 3.12] and $\Lambda = 4.17$ [2.08, 6.51].\par}
+\end{frame}
+
+% ------------------------------------------------------------------ 19
+\begin{frame}{Reproduction of seven published checkpoints}
+\centering
+\begin{tikzpicture}[font=\scriptsize, x=4.6mm, y=1mm]
+\fill[MutedGreen, opacity=0.5] (-10,4) rectangle (10,-34);
+\draw[gray!55, dashed] (-10,4) -- (-10,-34);
+\draw[gray!55, dashed] (10,4) -- (10,-34);
+\draw[gray!75] (0,4) -- (0,-34);
+\foreach \y/\lab/\g in {0/DrugCLIP/0.05, 1/HypSeek/-0.05, 2/CausalBind/0.0,
+                        3/ConGLUDe/2.48, 4/BindCLIP/-2.04, 5/DrugHash/2.11, 6/SPRINT/-1.21}
+  { \node[anchor=east, font=\small] at (-11.2,{-\y*5.1}) {\lab};
+    \fill[MediumBlue] (\g,{-\y*5.1}) circle (1.1mm);
+    \node[anchor=west, font=\tiny, text=black!55] at (11,{-\y*5.1}) {\g\,\%}; }
+\foreach \t in {-10,-5,0,5,10}
+  { \draw[gray!70] (\t,-34) -- (\t,-37) node[below, font=\tiny] {\t\,\%}; }
+\node[anchor=north, font=\scriptsize] at (0,-42) {gap from the published figure};
+\node[anchor=south, font=\scriptsize, text=MediumGreen] at (0,5.5)
+  {pre-registered gate: $\pm10\,\%$};
+\end{tikzpicture}
+
+\lead{Reproduction is a precondition for retraining, not a result about the models.
+\textbf{LigUnity} has the full five-policy study, \textbf{CausalBind} one preliminary policy,
+and the other six stop at this stage.}
+\end{frame}
+
+% ------------------------------------------------------------------ 20
+\begin{frame}{Data and evaluation issues in the released pipelines}
+\centering
+\vspace{6mm}
+\begin{tikzpicture}[font=\small,
+  c/.style={draw, rounded corners=3pt, fill=MutedRed, draw=MediumRed, text width=3.5cm,
+            align=center, minimum height=3.0cm, inner sep=5pt}]
+\node[c] (a) at (0,0)
+  {{\color{MediumRed}\textbf{\Large CSF1R}}\\[4pt]
+   \texttt{\scriptsize dude.json} maps it to\\ \texttt{\scriptsize P11362}, which is
+   \textbf{FGFR1}\\[5pt]
+   {\scriptsize a typo \emph{inside} an exclusion list}};
+\node[c] (b) at (4.9,0)
+  {{\color{MediumRed}\textbf{\Large 120}}\\[4pt]
+   LIT-PCBA molecules listed\\ \textbf{inactive} \emph{and} \textbf{active}\\[5pt]
+   {\scriptsize evaluators resolve it silently}};
+\node[c] (d) at (9.8,0)
+  {{\color{MediumRed}\texttt{\large hash(None)}}\\[4pt]
+   seeds the pocket crop ---\\ an \textbf{object address}\\[5pt]
+   {\scriptsize two processes score differently}};
+\end{tikzpicture}
+
+\end{frame}
+
+
+
+% ------------------------------------------------------------------ 23
+\begin{frame}
+\centering
+\vspace{1.5cm}
+{\Huge\textbf{Thank you}}\\[9mm]
+{\large Questions?}\\[14mm]
+
+\end{frame}
+
+\end{document}

@@ -1,0 +1,468 @@
+\chapter{Audit of Exclusion Practice}
+\label{ch:audit}
+
+The graph passes its audits: forty structural invariants hold without exception, and the
+hand-written truth table of fifty-two target resolutions agrees with the graph in every case
+(Appendix~\ref{app:verification}). What follows is what the graph then shows about the exclusion
+practice described in Section~\ref{sec:limits}.
+
+Seven measurements are reported. Four of them are ways a relation survives a filter of the kind
+the literature uses: the residual overlap a published filter leaves in its own corpus
+(Section~\ref{sec:residual}), binding sites shared between proteins no sequence criterion relates
+(Section~\ref{sec:crossfamily}), structures that predate the benchmark they sit inside
+(Section~\ref{sec:chronology}), and targets shared between benchmarks reported as independent
+(Section~\ref{sec:overlap}). Section~\ref{sec:carriers} is a methodological precondition for the
+pocket measurements rather than a finding about benchmarks, and is reported before them. The last
+two ask how far the question can be answered without retraining anything, and conclude that it
+cannot (Sections~\ref{sec:memorisation} and~\ref{sec:published-correlation}).
+
+Each section closes by stating what it does \emph{not} establish. None of them shows that a
+published score is affected; that question is the subject of
+Chapters~\ref{ch:design}~and~\ref{ch:results}.
+
+\section{What the published filter leaves behind}
+\label{sec:residual}
+
+The most direct question the graph can answer is how much of a benchmark remains inside a model's
+training set \emph{after} that model's own exclusion has been applied. We apply the published
+LigUnity filter to the LigUnity training corpus, exactly as its code applies it. The filter lists
+149 UniProt accessions and removes 229{,}295 of the 810{,}319 activity records. The number of
+\emph{exposed} records --- records whose molecule is an active of one of the three benchmarks ---
+falls from 75{,}053 to 45{,}552. It does not fall to zero, and the records that survive have
+three distinct causes.
+
+\paragraph{Different accessions for one target.} The list is built from the protein named in each
+benchmark structure, whereas an activity record carries the protein that was assayed. The two
+differ for 29 of the 198 targets, mostly orthologues (mouse cyclooxygenase-2 and sheep
+cyclooxygenase-1 standing in for the human enzymes) and in a few cases different strains or
+subunits. For 20 targets the assayed protein is not on the list at all, and \textbf{22{,}803
+records on 17 proteins} remain. This is the mechanism of Section~\ref{sec:limits}, now counted
+rather than illustrated. Replacing accessions with sequence clusters recovers 7 of those targets
+at 90\,\% identity and 13 at 30\,\%.
+
+\paragraph{Tables outside the filter's scope.} The structure table uses the same accessions as
+the list, so a comparison would match --- but in the default configuration it is not filtered:
+the code filters the activity table on every run and the structure table only when the name of
+the output directory contains a particular string. It therefore retains \textbf{4{,}489 of
+16{,}744 complexes} on 126 of the 149 listed proteins. For 51 DEKOIS targets the PDB entry that
+\emph{defines} the benchmark pocket is itself a training example. The same 16{,}744 entries
+appear in the released data of six of the models surveyed in Table~\ref{tab:relmodels}, so this
+is a property of a shared resource rather than of one code base. This cause is sharper than the
+first, because no argument about entity resolution is available: the accessions match exactly,
+and the filter simply does not reach that table.
+
+\paragraph{Compounds assayed on other proteins.} The first two causes can be repaired by
+correcting the list or widening its scope. The third cannot. Of the 45{,}552 exposed records that
+survive in the activity table, 6\,\% concern the benchmark target itself, 21\,\% a protein in its
+30\,\% identity cluster, and \textbf{74\,\% a protein outside that cluster}. Compounds are
+routinely tested against related proteins and selectivity panels, and every such measurement
+places a benchmark active in the training set under a different protein. DUD-E's carbonic
+anhydrase~II is the clearest case: its human records are removed, and 75\,\% of its actives
+remain, mostly through assays on carbonic anhydrases~I and~IX.
+
+\subsection{Tightening the protein criterion buys less than it costs}
+
+\begin{table}[H]
+\centering
+\caption{Exposure of each benchmark's actives to the LigUnity training corpus under filters of
+increasing strictness. \emph{Rows kept} is the training corpus that survives the filter;
+\emph{exposed} is the number of surviving records that contain a benchmark active; the
+per-benchmark columns give the percentage of that benchmark's actives with at least one surviving
+record. The last row is a ligand-based criterion rather than a protein-based one.}
+\label{tab:ladder}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Filter} & \textbf{proteins} & \textbf{rows kept} & \textbf{exposed}
+ & \textbf{DUD-E} & \textbf{DEKOIS} & \textbf{LIT-PCBA} \\
+\midrule
+none                                & \ \ 0 & 810{,}319 & 75{,}053 & 55.0\,\% & 61.1\,\% & 24.9\,\% \\
+published list                      &  137 & 581{,}024 & 45{,}552 & 22.0\,\% & 25.1\,\% & 24.4\,\% \\
+\;\;+ the assayed accessions        &  154 & 558{,}221 & 42{,}191 & 18.3\,\% & 21.2\,\% & 24.3\,\% \\
+90\,\% identity clusters            &  230 & 551{,}855 & 41{,}487 & 17.2\,\% & 20.6\,\% & 24.3\,\% \\
+50\,\% identity clusters            &  455 & 453{,}589 & 29{,}955 & 10.2\,\% & 14.2\,\% & 24.1\,\% \\
+30\,\% identity clusters            &  642 & 394{,}540 & 23{,}368 & \ 8.4\,\% & 11.9\,\% & 23.9\,\% \\
+\midrule
+published list + ligand identity    &  137 & 535{,}472 & 0 & 0\,\% & 0\,\% & 0\,\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+After the published filter, 22.0\,\% of DUD-E actives, 25.1\,\% of DEKOIS actives and 24.4\,\% of
+LIT-PCBA actives remain exposed, and 191 of the 198 targets have at least one exposed record.
+Three readings follow from Table~\ref{tab:ladder}.
+
+Tightening the protein criterion buys less than it costs. Going from the published list to 30\,\%
+identity clusters removes a further 186{,}484 training records --- 23\,\% of the full corpus
+--- and still leaves 8.4\,\% of DUD-E actives exposed and 178 targets affected. On LIT-PCBA no
+protein-based filter has any visible effect at all, because almost all of its exposed actives
+were measured on unrelated proteins.
+
+A ligand-based criterion is more economical than any of them. Dropping the 45{,}552 exposed
+records in addition to the published list removes every identical molecule and costs 45{,}552
+records, 7.8\,\% of the 581{,}024 the published filter leaves (5.6\,\% of the full corpus). This is the asymmetry that Section~\ref{sec:orthogonal} later confirms from the
+other direction: the ligand pathway is cheap to filter and is the one nobody filters.
+
+Counting only identical molecules understates the overlap. Counting a benchmark active as exposed
+when the training set holds a molecule at Tanimoto similarity $\tau$ or above, the shares rise
+monotonically and without a knee: on DUD-E from 22.0\,\% at $\tau = 1$ to 24.9\,\% at $0.8$,
+30.5\,\% at $0.7$, 40.9\,\% at $0.6$ and 57.8\,\% at $0.5$; on DEKOIS to 57.1\,\% and on LIT-PCBA
+to 78.6\,\% at the same floor. There is no threshold at which the curve suggests its own cut-off,
+which is why this report stores similarity as a value and never as a verdict.
+
+\subsection{The overlap is a property of the pair, not of the benchmark}
+
+\begin{table}[H]
+\centering
+\caption{Percentage of each benchmark's actives present as an identical molecule in each released
+training corpus. \emph{LigUnity (filtered)} is the same corpus after its own published exclusion.}
+\label{tab:pools}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Training corpus} & \textbf{train ligands} & \textbf{DUD-E} & \textbf{DEKOIS} & \textbf{LIT-PCBA} \\
+\midrule
+LigUnity              & 428{,}767 & 55.0\,\% & 61.1\,\% & 24.9\,\% \\
+LigUnity (filtered)   & 331{,}979 & 22.0\,\% & 25.1\,\% & 24.4\,\% \\
+ConGLUDe              & 276{,}324 & \ 3.3\,\% & \ 7.0\,\% & 40.9\,\% \\
+SPRINT                & 238{,}970 & \ 1.7\,\% & \ 3.6\,\% & 39.1\,\% \\
+DrugCLIP / BindCLIP   & \ 12{,}657 & \ 1.9\,\% & \ 6.6\,\% & \ 0.8\,\% \\
+PDBbind 2020 general  & \ 12{,}410 & \ 3.8\,\% & \ 7.0\,\% & \ 0.9\,\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+No pair in Table~\ref{tab:pools} is free of overlap, and the amount differs by more than an order
+of magnitude across pairs. The ligand-based corpora of ConGLUDe and SPRINT contain few DUD-E
+actives and about 40\,\% of the LIT-PCBA actives; the PDBbind-derived sets contain under 8\,\% of
+any benchmark's actives, but those still involve 84 to 98 of DUD-E's 102 targets. A statement of
+the form ``this benchmark is clean'' is therefore not well formed: the quantity is a property of
+the benchmark \emph{and} the corpus, and it has to be reported for each pair.
+
+\textbf{What this does not establish.} Everything above is counting, not inference. It
+establishes that the assurance ``the benchmark was excluded'' leaves a measurable residue, that
+the residue has three separable causes of which two are repairable, and that its size depends on
+a pair of artefacts rather than on either alone. Whether the residue changes a reported score is
+the subject of Chapters~\ref{ch:design} and~\ref{ch:results}.
+
+\section{A precondition for the pocket measurements: crystallisation carriers}
+\label{sec:carriers}
+
+A binding pocket is defined here as the protein residues lying within six {\aa}ngstr{\"o}ms of a
+co-crystallised ligand in a structure the benchmark supplies. That definition says nothing about
+\emph{whose} residues they are --- and proteins are routinely fused to a carrier protein to make
+them crystallise at all. The standard partners are maltose-binding protein, cytochrome b562 and
+T4 lysozyme; the latter two are how most G-protein-coupled receptor structures exist.
+
+Whether a pocket sits on its target can be measured. Each pocket's chain is aligned against every
+protein sequence in the graph, and the question asked is which protein the pocket \emph{residues}
+fall inside. Because an orthologue is a legitimate choice of structure while a carrier is not,
+membership of the target's thirty-percent sequence-identity family counts as on-target and exact
+identity to anything outside it does not. This is the correct test rather than an identity
+threshold: \emph{Torpedo} acetylcholinesterase is roughly sixty percent identical to the human
+enzyme, so a ninety-percent criterion would mark fifty-eight of DUD-E's hundred and two pockets
+as having no on-target residues although their structures are sound.
+
+On that test \textbf{1{,}303 of 1{,}346} pockets lie entirely on the protein their benchmark
+names; 43 have any residue elsewhere and 9 have at least half. The pocket layer is therefore
+sound in aggregate. What makes the exceptions consequential is not their number but their
+connectivity: a pocket that sits on a carrier matches every structure of that carrier in the
+Protein Data Bank, and carriers are abundant there precisely because they are used so widely.
+One BigBind pocket is maltose-binding protein itself, and none of its residues lie on the protein
+the entry names; that single pocket accounts for \textbf{5{,}708} pocket-to-structure relations
+spanning \textbf{104 unrelated proteins}, which is \textbf{31\,\%} of every cross-family pocket
+relation in the graph. Forty-three pockets, 3.2\,\% of the total, account for \textbf{57.5\,\%}
+of them. Three unrelated targets --- amylin, huntingtin and $\alpha$-synuclein --- are joined to
+one another in the graph not by shared biology but because all three were crystallised as fusions
+with the same carrier.
+
+Each pocket therefore carries its measured on-target fraction, and an analysis of cross-family
+pocket similarity can require that fraction to be one; discarding the forty-three pockets
+outright would remove real targets on the grounds of a crystallographic accident, so the choice
+is left downstream. A pocket-based audit or exclusion rule that does not test this property would
+treat a carrier match as a target match, and a single such pocket contributes relations on a
+scale comparable to hundreds of genuine ones. This says nothing about whether pocket relations
+influence reported performance; it says that a pocket-based criterion needs this check before its
+counts can be interpreted, and the measurements of
+Sections~\ref{sec:crossfamily}~and~\ref{sec:chronology} are restricted accordingly.
+
+\section{Binding sites recur on proteins that sequence clustering separates}
+\label{sec:crossfamily}
+
+The pocket pathway exists to capture something the protein pathway cannot: two proteins with no
+detectable sequence kinship can present the same binding site. Of 119{,}715 pocket pairs with
+measurable geometric overlap, \textbf{18{,}213} at a coverage of 0.7 or above join proteins that
+share no family at any of the three identity levels, and \textbf{8{,}490} of those cross
+benchmark boundaries.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.82\textwidth, height=5.0cm,
+  ybar stacked, bar width=15pt,
+  ymin=0, ymax=40000,
+  symbolic x coords={0.5,0.7,0.9},
+  xtick=data,
+  xlabel={minimum pocket coverage required on both sides},
+  ylabel={pocket pairs},
+  yticklabel style={/pgf/number format/fixed, /pgf/number format/1000 sep={,}},
+  legend style={at={(0.98,0.97)}, anchor=north east, draw=none, fill=white,
+                font=\footnotesize},
+  legend cell align=left,
+  enlarge x limits=0.35,
+  tick label style={font=\footnotesize},
+  label style={font=\footnotesize},
+  axis lines=left,
+  ymajorgrids, grid style={gray!20},
+]
+\addplot+[fill=orange!65, draw=orange!80!black] coordinates {(0.5,34076) (0.7,18213) (0.9,2572)};
+\addplot+[fill=blue!25, draw=blue!50!black]    coordinates {(0.5,2378)  (0.7,1807)  (0.9,652)};
+\legend{no shared sequence family at any level, shares a sequence family}
+\end{axis}
+\end{tikzpicture}
+\caption{Pocket pairs with measurable geometric overlap, partitioned by whether the two proteins
+share a sequence family at any of the three clustering thresholds. At a coverage requirement of
+0.7 on both sides, 18{,}213 of 20{,}020 pairs join proteins that no sequence-identity criterion
+would associate.}
+\label{fig:pocketvis}
+\end{figure}
+
+Two concrete cases show the phenomenon is real. DUD-E's FKBP12 target and LIT-PCBA's MTORC1
+target share an identical pocket, because the structure LIT-PCBA supplies for MTORC1 is a ternary
+complex in which the ligand binds at an interface involving FKBP12; the two targets nevertheless
+resolve to proteins sharing no family even at thirty percent identity. Separately, kinase ATP
+sites recur across kinase families that the clustering separates, with complete pocket coverage
+but only forty-five to sixty percent identity over the pocket residues --- a similarity every
+medicinal chemist would recognise and no sequence filter records.
+
+\subsection{Recurrence across the structural record}
+\label{sec:pdbrecurrence}
+
+The figures above are measured between pockets that benchmarks supply. Whether a benchmark pocket
+also recurs on proteins the benchmarks never mention is a separate question, and it can only be
+asked if both sides are defined by the same geometric rule. A first attempt compared the
+6\,\AA{} ligand-neighbourhood pocket used throughout this graph against a curated binding-residue
+list; the two have systematically different sizes, so one coverage measure was bounded by the
+size ratio rather than by geometry and the figures it produced measured arithmetic. Recomputing
+the binding site under the same 6\,\AA{} rule from the deposited coordinates gives two sides of
+comparable extent, a median of 25 residues against 28, so each coverage is free to reach
+one.
+
+Candidates were restricted to protein pairs that share no sequence cluster at any of the three
+identity levels and then prefiltered structurally, leaving 85{,}128 pairs, of which 84{,}998
+could be superposed and scored. Requiring at least 0.7 coverage on \emph{both} sides leaves
+\textbf{13{,}423} pairs, in which \textbf{673} distinct benchmark pockets coincide with sites on
+\textbf{1{,}705} proteins across \textbf{3{,}078} Protein Data Bank entries; at a requirement of
+0.5 the counts are 41{,}708 pairs over 940 pockets and 3{,}365 proteins, and at 0.9 they fall to
+211 pairs over 91 pockets. BigBind contributes 10{,}079 of the surviving pairs, DEKOIS 1{,}194,
+DUD-E 1{,}002, LIT-PCBA 927 and BayesBind 221.
+
+\textbf{These proteins are not unrelated; they are related in a way sequence clustering does not
+record.} Across the pairs surviving the 0.7 requirement the median template-modelling score
+between the two proteins is \textbf{0.806}, well above the 0.5 conventionally taken to indicate a
+shared fold. The appropriate reading is therefore narrower than ``the same pocket appears on
+unrelated proteins'': these are proteins that sequence clustering separates and structural
+superposition unites.
+
+\textbf{What this does not establish.} The candidate set was itself prefiltered for structural
+similarity, so the score distribution describes the candidates and not all cross-family pairs;
+what the measurement establishes is that the coincidence of binding sites is common within that
+set, and that a sequence-identity criterion does not see any of it. Published exclusion criteria
+are expressed over protein identity or sequence similarity
+(Table~\ref{tab:relmodels}), so relations of this kind lie outside what such a criterion can
+address whatever threshold it uses. Whether that exposure changes a score is a separate question,
+addressed only by retraining.
+
+\section{Temporal precedence, the one pathway needing no threshold}
+\label{sec:chronology}
+
+All of the relations above argue from resemblance, and therefore from a threshold that somebody
+can dispute. One relation does not. A protein--ligand structure deposited \emph{after} a
+benchmark was published cannot have been trained on before it; one deposited earlier may have
+been. Deposition is the conservative side of this test: PDB entries may be held for up to a year
+after deposition, so a predating deposition is a necessary, not a sufficient, condition for
+availability. The only inputs are two dates.
+
+Deposition dates were obtained for \textbf{110{,}368 of the 110{,}411} structures the graph
+references. The measurement is taken per benchmark pocket and is restricted to pockets lying
+entirely on their target protein, so the carrier artefact of Section~\ref{sec:carriers} cannot
+contribute; 1{,}299 of the 1{,}303 such pockets carry at least one dated structural link.
+
+\begin{table}[H]
+\centering
+\caption{Protein--ligand structures coinciding with a benchmark's own pockets that were publicly
+available at the time the benchmark was published. The unit of the last column is the benchmark
+\emph{pocket}, not the benchmark target: LIT-PCBA supplies several structural templates per
+target, so its 15 targets contribute 115 pockets.}
+\label{tab:chronology}
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+\textbf{Corpus} & \textbf{Published} & \textbf{Entries} & \textbf{\% predating} & \textbf{Pockets with one} \\
+\midrule
+DUD-E      & 2012 & 9{,}184  & 43.6 & \textbf{95 / 95} \\
+DEKOIS 2.0 & 2013 & 5{,}651  & 53.8 & \textbf{79 / 79} \\
+LIT-PCBA   & 2020 & 1{,}417  & 64.5 & \textbf{115 / 115} \\
+BigBind    & 2024 & 27{,}410 & 97.6 & \textbf{989 / 989} \\
+BayesBind  & 2024 & 1{,}572  & 97.9 & \textbf{21 / 21} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Every one of the 1{,}299 benchmark pockets measured here contains a protein--ligand
+structure deposited before its benchmark was published.} The proportion of entries that predate
+rises with the benchmark's date, as one would expect from a growing archive, but the per-pocket
+figure is complete in all five corpora.
+
+BayesBind deserves separate comment, because it is the benchmark explicitly designed to avoid
+this situation: it selects targets structurally dissimilar to its own training set. Of the
+structures in its pockets, 97.9\,\% predate it. The dissimilarity it achieves is relative to the
+particular training set it was built against, not to the structural record as a whole --- which
+is the distinction a structure-based model actually experiences.
+
+\textbf{What this does not establish.} Temporal precedence cannot be adjusted away by choosing a
+different criterion: either a structure had been deposited or it had not. It therefore provides a
+check on exclusion practice that is independent of how similarity is defined, and it applies even
+to benchmarks constructed to be structurally novel. It does not by itself show that a model used
+those structures.
+
+\section{Benchmarks share more targets than their names suggest}
+\label{sec:overlap}
+
+Reporting a model on several benchmarks is ordinarily read as evidence that a result is not
+specific to one evaluation set. The graph resolves every corpus's targets into one protein
+vocabulary, which makes the premise of that reading checkable rather than assumed.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\scriptsize, x=12.5mm, y=7.0mm]
+\foreach \j/\lab/\n in {0/BigBind/1173, 1/DUD-E/102, 2/DEKOIS/80, 3/DUDE-Z/43,
+                        4/BayesBind/25, 5/MUV/15, 6/LIT-PCBA/14, 7/WelQrate/8}
+  { \node[anchor=east, font=\scriptsize] at (-0.58,{-\j}) {\lab\ {\tiny(\n)}};
+    \node[rotate=55, anchor=west, font=\scriptsize] at ({\j},0.55) {\lab}; }
+\foreach \c/\r/\s/\pc in {
+   0/1/77/76, 0/2/63/79, 0/3/29/67, 0/4/25/100, 0/5/10/67, 0/6/13/93, 0/7/2/25,
+   1/2/47/59, 1/3/41/95, 1/4/3/12,  1/5/4/27,  1/6/5/36,
+   2/3/22/51, 2/4/4/16,  2/5/2/13,  2/6/3/21,
+   3/4/1/4,   3/6/3/21,
+   4/5/1/7,   4/6/7/50,  4/7/1/13,
+   5/6/1/7,   5/7/1/13}
+  { \fill[orange!\pc!white, draw=gray!40] ({\c-0.44},{-\r-0.34}) rectangle ({\c+0.44},{-\r+0.34});
+    \node[font=\tiny] at ({\c},{-\r}) {\s}; }
+\foreach \d in {0,...,7}
+  { \fill[gray!18, draw=gray!40] ({\d-0.44},{-\d-0.34}) rectangle ({\d+0.44},{-\d+0.34}); }
+\end{tikzpicture}
+\caption{Target proteins shared between benchmark corpora. Each cell gives the number of proteins
+common to the two corpora; shading is that number as a fraction of the smaller corpus.
+Parenthesised figures are the number of distinct target proteins in each corpus. Across the eight
+corpora, 156 of 1{,}214 distinct target proteins occur in more than one.}
+\label{fig:overlap}
+\end{figure}
+
+Two of the overlaps are expected from construction: all 25 BayesBind targets occur in BigBind,
+from which BayesBind is drawn, and 41 of 43 DUDE-Z targets occur in DUD-E, whose targets DUDE-Z
+re-uses by design. The DEKOIS--DUD-E overlap is not of that kind, and it is substantial: 47 of
+DEKOIS's 80 target proteins also occur in DUD-E, so a result reported on both is evidence about a target
+set that is 59\,\% shared, not about two independent ones. The sharing is also distributed across
+many small families rather than concentrated in a few large ones: 629 of the 1{,}465 targets lie
+in a family containing a target from another corpus, and the largest such family holds 19.
+
+\textbf{What this does not establish.} The figure does not show that any reported result is
+affected. It shows that the degree of independence between benchmarks is a measurable quantity
+rather than something to be inferred from the fact that two names differ, and it bears directly
+on the intervals of Chapter~\ref{ch:results}, which resample targets as though they were
+independent.
+
+\section{What a parameter-free lookup achieves}
+\label{sec:memorisation}
+
+The overlap counted in Section~\ref{sec:residual} raises a question that costs no training at
+all: how much of a benchmark's score is reachable by looking the answer up? The model used here
+is one line. A molecule's score is its maximum ECFP4 Tanimoto similarity to a reference set;
+nothing is learned and no threshold is applied. Two reference sets answer two different
+questions.
+
+\begin{table}[H]
+\centering
+\caption{A parameter-free nearest-neighbour lookup into the released LigUnity corpus.
+\textsc{On-target} scores each molecule by its similarity to training ligands measured on that
+target's own protein or its 90\,\% identity cluster; \textsc{Any-active} ignores the target and
+uses every active in the corpus. nEF@1\,\% divides EF@1\,\% by the best value attainable for that
+target's active fraction, so the benchmarks are comparable.}
+\label{tab:lookup}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{\textsc{On-target}} & \multicolumn{2}{c}{\textsc{Any-active}} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+\textbf{Benchmark} & \textbf{targets} & \textbf{EF@1\,\%} & \textbf{nEF@1\,\%}
+ & \textbf{EF@1\,\%} & \textbf{nEF@1\,\%} \\
+\midrule
+DUD-E      & 100 & 59.4 & \textbf{0.954} & 48.6 & 0.784 \\
+DEKOIS     & \ 79 & 28.9 & \textbf{0.980} & 19.6 & 0.669 \\
+DUDE-Z     & \ 41 & 51.4 & 0.832 & 14.3 & 0.243 \\
+BayesBind  & \ 22 & 20.7 & 0.396 & \ 0.8 & 0.018 \\
+LIT-PCBA   & \ 13 & \ 8.6 & 0.095 & \ 2.5 & 0.031 \\
+MUV        & \ 17 & \ 2.9 & 0.029 & \ 3.2 & 0.032 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On DUD-E the lookup reaches 95\,\% of the attainable enrichment and on DEKOIS 98\,\%, at EF@1\,\%
+values inside the range structure-based models report for the same benchmarks. On LIT-PCBA, MUV
+and WelQrate it collapses to a few per cent of the ceiling. The contrast is informative in both
+directions: two of the benchmarks most used to rank screening models can be very largely solved
+by retrieval from a public corpus, and the three built from measured inactives cannot.
+
+\textbf{What this does not establish.} It is tempting to read the first row as ``a lookup beats
+the published model'', and the comparison that would support it is not available here, because
+the lookup uses the unfiltered corpus while the published model was trained on the filtered one.
+Run symmetrically --- the lookup restricted to the corpus after the model's own exclusion --- the
+ordering reverses: on the 47 DUD-E targets the filter actually touches, the lookup scores 45.93
+against the published ensemble's 49.67, and on DEKOIS 23.36 against 29.71. The defensible
+statement is the narrower one: \emph{on exactly those targets that an identifier-keyed exclusion
+fails to reach, a lookup into a median of 41 reference ligands recovers 92\,\% of a four-stage
+pipeline's score.}
+
+\section{Observational evidence, and why it is not enough}
+\label{sec:published-correlation}
+
+A cheaper question still: do published scores run higher on the targets we measure as more
+exposed? The LigUnity authors release per-target scores for 26 published methods on DUD-E, DEKOIS
+and LIT-PCBA, which makes the correlation computable without running anything. The list also
+contains its own control. Five of the 26 --- Vina, Glide~SP, GOLD, Surflex and FlexX --- are
+docking or shape-matching methods that consume no activity data whatsoever. Whatever correlation
+\emph{they} show with the contents of a training corpus can only be target difficulty. That is
+the floor.
+
+\begin{table}[H]
+\centering
+\caption{Median Spearman correlation between a method's published per-target score and that
+target's measured exposure. Methods that use no activity data cannot be affected by overlap, so
+their correlation is the difficulty floor; the excess above it is what remains to be explained.}
+\label{tab:obscorr}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Group} & \textbf{methods} & \textbf{EF@1\,\%} & \textbf{BEDROC} & \textbf{AUROC} \\
+\midrule
+no activity data (the floor) & \ 5 & 0.156 & 0.215 & 0.126 \\
+trained on PDBbind           & 12 & 0.114 & 0.168 & --- \\
+trained on activity data     & \ 9 & 0.200 & 0.319 & 0.309 \\
+\midrule
+\textbf{excess over the floor} & & \textbf{+0.044} & \textbf{+0.104} & \textbf{+0.183} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On EF@1\,\%, the metric this literature leads with, the excess over the floor is $+0.044$: the
+control absorbs almost all of the raw correlation. Individual cases blur it further ---
+Glide~SP, which is not trained at all, correlates at $0.285$, above LigUnity's $0.122$.
+
+\textbf{This is a weak result, and that is why it is reported.} It is the strongest conclusion
+that observation alone supports, and it is not strong enough to attribute anything: exposure and
+difficulty are confounded in the published record, and no amount of care in computing the
+correlation separates them. Only an intervention does --- changing the training corpus and
+holding everything else fixed. That is the experiment of the next two chapters, and this section
+is the argument for its cost.

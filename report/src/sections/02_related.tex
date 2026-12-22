@@ -1,0 +1,66 @@
+\chapter{Related Work}
+\label{ch:related}
+
+\section{Contrastive screening models and the filters they publish}
+
+The models of Section~\ref{sec:two-problems} share a formulation and differ in what they encode.
+All train a protein representation and a ligand representation into a common space with a
+contrastive objective, and all draw their supervision from the same three public sources.
+Table~\ref{tab:relmodels} summarises what each consumes, since that determines which pathways
+its training data can carry, and what each publishes as an exclusion rule.
+
+\begin{table}[H]
+\centering
+\caption{Representative screening models, their training sources, and the exclusion criterion
+each publishes. Entries marked as unspecified indicate that the paper states benchmark targets
+are excluded without giving the criterion.}
+\label{tab:relmodels}
+\small
+\begin{tabularx}{\textwidth}{@{}lXX@{}}
+\toprule
+\textbf{Model} & \textbf{Training sources} & \textbf{Published exclusion} \\
+\midrule
+DrugCLIP \cite{gao2023drugclip} & PDB-derived pocket--ligand pairs & benchmark targets, criterion not specified \\
+LigUnity \cite{feng2025ligunity} & ChEMBL and BindingDB affinities; PDB pockets & assays whose accession is in the benchmark target list \\
+HypSeek \cite{wang2025hypseek} & as LigUnity, with sequence in addition to pocket & accession-based, as LigUnity \\
+S\textsuperscript{2}Drug \cite{s2drug2026} & ChEMBL sequence--ligand pairs; PDBbind pockets & benchmark targets \\
+ConGLUDe \cite{schneckenreiter2026conglude} & structure- and ligand-based batches; whole-protein encoder & proteins above a sequence-identity threshold to a test protein \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Every criterion in the right-hand column is expressed over protein identity or protein sequence
+similarity. We did not find, among these publications, a criterion expressed over ligand
+scaffolds, assays, publications or binding-site geometry. This is the coverage limitation of
+Section~\ref{sec:limits}, and it is shared across the methods surveyed rather than particular to
+one of them.
+
+\section{Benchmark construction, bias and relatedness}
+
+A substantial literature examines benchmark-internal bias. Analyses of DUD-E established that
+its property-matched decoys are separable from actives on ligand features alone
+\cite{chen2019hiddenbias,sieg2019bias}, which motivated benchmarks selecting negatives by other
+means: MUV \cite{rohrer2009muv} uses spatial statistics over confirmed inactives; LIT-PCBA
+\cite{trannguyen2020litpcba} applies explicit debiasing to PubChem screens; DUDE-Z
+\cite{stein2021dudez} varies the decoy protocol deliberately; WelQrate \cite{liu2024welqrate}
+re-curates PubChem campaigns with confirmatory screens.
+
+Two benchmarks address relatedness rather than internal bias, and are the closest prior work to
+this report. BigBind \cite{brocidiacono2024bigbind} scales structure-based screening data to over
+a thousand targets from non-structural sources. BayesBind
+\cite{brocidiacono2024metric} selects targets structurally dissimilar to its own training set and
+proposes an enrichment estimator that accounts for unlabelled actives among the negatives. Both
+operate by constructing a benchmark whose targets are distant from a \emph{particular} training
+set. Neither provides a representation in which an arbitrary benchmark can be compared against an
+arbitrary model's training corpus across several pathways at once, which is the function VS-LeaKG
+is intended to serve.
+
+\section{Data splitting under relatedness}
+
+Methods for constructing splits under distributional constraints are well developed outside
+screening: scaffold splits \cite{bemis1996murcko} as popularised by MoleculeNet
+\cite{wu2018moleculenet} are standard in molecular property prediction. Those methods partition a
+single dataset. The problem addressed here differs in that the training corpus and the evaluation
+set are distinct artefacts produced by different groups, so the relation to be controlled runs
+between two datasets whose entities must first be reconciled --- which is why entity resolution
+occupies a section of Chapter~\ref{ch:data} rather than being assumed.

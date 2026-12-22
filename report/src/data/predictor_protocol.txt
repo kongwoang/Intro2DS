@@ -1,0 +1,32 @@
+Predictor protocol, as reported in Table 6.5.
+
+Produced by VSLeaKG/tools/lambda_predict.py against outputs/lambda_features.parquet
+(29,574 bytes).
+
+Within-benchmark: leave-one-target-out. The ridge penalty is re-selected by an inner
+leave-one-out inside each outer fold, over that fold's training targets only, from the grid
+(1, 3, 10, 30, 100, 300). The penalty therefore varies across folds and the table records its
+range. The null is the leave-one-out mean.
+
+  DEKOIS  all        n= 81 alpha=  3-300  spearman +0.107 (p=3.4e-01)  MAE  8.33 vs null  8.07  no better
+  DEKOIS  ligandish  n= 81 alpha=    300  spearman -0.120 (p=2.8e-01)  MAE  3.88 vs null  3.80  no better
+  DEKOIS  pocket     n= 81 alpha= 10-300  spearman +0.234 (p=3.5e-02)  MAE  7.73 vs null  8.12  BETTER
+  DUDE    all        n=102 alpha=  1-100  spearman +0.324 (p=8.8e-04)  MAE 17.62 vs null 19.43  BETTER
+  DUDE    ligandish  n=102 alpha=    300  spearman -0.017 (p=8.6e-01)  MAE 12.22 vs null 12.22  no better
+  DUDE    pocket     n=102 alpha= 30-300  spearman +0.168 (p=9.1e-02)  MAE 19.22 vs null 18.54  no better
+
+Cross-benchmark: fit every target of one benchmark, predict every target of the other. The
+penalty is selected on the training benchmark alone. The null is the training median.
+
+  all        DUDE   -> DEKOIS  n= 81  spearman +0.204 (p=6.8e-02)  MAE  9.86 vs train-median 11.14  BETTER
+  all        DEKOIS -> DUDE    n=102  spearman +0.268 (p=6.5e-03)  MAE 18.63 vs train-median 20.53  BETTER
+  pocket     DUDE   -> DEKOIS  n= 81  spearman +0.195 (p=8.2e-02)  MAE 11.70 vs train-median 11.30  NO BETTER
+  pocket     DEKOIS -> DUDE    n=102  spearman +0.116 (p=2.5e-01)  MAE 344.87 vs train-median 20.14  NO BETTER
+  ligandish  DUDE   -> DEKOIS  n= 81  spearman +0.038 (p=7.4e-01)  MAE  9.19 vs train-median  4.41  NO BETTER
+  ligandish  DEKOIS -> DUDE    n=102  spearman +0.212 (p=3.2e-02)  MAE 31.14 vs train-median 11.79  NO BETTER
+
+Rank-only use, fitted on DUD-E and asked for the most affected fifth of the DEKOIS targets.
+
+  all        top-16 overlap 7/16 (chance 3.2)   mean Lambda in predicted top-16: +14.60  vs overall  +8.18
+  pocket     top-16 overlap 5/16 (chance 3.2)   mean Lambda in predicted top-16: +11.62  vs overall  +8.28
+  ligandish  top-16 overlap 1/16 (chance 3.2)   mean Lambda in predicted top-16:  +2.38  vs overall  +2.72

@@ -1,0 +1,208 @@
+\chapter{Introduction}
+\label{ch:intro}
+
+\section{Virtual screening and how it is scored}
+
+Structure-based virtual screening ranks a compound library against a protein target so that the
+few molecules worth testing experimentally appear near the top. Because only the top of the
+ranking is ever acted on, the quantity of interest is early enrichment rather than overall
+accuracy. The metric this literature leads with is the enrichment factor at one per cent: for a
+target whose library of $N$ molecules contains $A$ actives, of which $a$ appear in the
+highest-ranked one per cent,
+\begin{equation}
+\mathrm{EF}@1\% \;=\; \frac{a \,/\, 0.01N}{A \,/\, N},
+\label{eq:ef}
+\end{equation}
+the factor by which the top of the ranking is enriched in actives over a random draw. A value of
+1 is chance; the attainable ceiling is 100 where actives are rare enough, and lower where the top
+one per cent cannot hold them all. BEDROC and AUROC, used in places below, weight the ranking
+more smoothly and over its whole length respectively.
+
+Assessment rests on a small number of public benchmark sets. DUD-E \cite{mysinger2012dude}
+supplies 102 targets with property-matched computational decoys; DEKOIS~2.0
+\cite{bauer2013dekois} follows a comparable construction under a different decoy protocol;
+LIT-PCBA \cite{trannguyen2020litpcba} instead uses experimentally confirmed inactives from
+PubChem screens with an explicit debiasing step.
+
+Contrastive retrieval is the common formulation among recent methods. DrugCLIP
+\cite{gao2023drugclip} embeds protein pockets and molecules in a shared space with an InfoNCE
+objective, trained on protein--ligand complexes derived from the Protein Data Bank. LigUnity
+\cite{feng2025ligunity} optimises screening and lead optimisation jointly, training on a pooled
+affinity corpus assembled from ChEMBL and BindingDB together with PDB-derived pockets. HypSeek
+\cite{wang2025hypseek} embeds ligands, pockets and sequences in hyperbolic space.
+S\textsuperscript{2}Drug \cite{s2drug2026} pretrains on protein sequence--ligand pairs from
+ChEMBL before fine-tuning on PDBbind pockets. ConGLUDe \cite{schneckenreiter2026conglude}
+unifies structure- and ligand-based training in one contrastive model.
+
+Two features of this landscape matter for what follows. The training corpora are drawn from the
+same public repositories the benchmarks were assembled from --- ChEMBL, BindingDB and the
+Protein Data Bank --- and each model applies its own rule to separate training from evaluation
+data, with the rules differing in both criterion and scope.
+
+\section{Two distinct problems, and only one of them is ours}
+\label{sec:two-problems}
+
+The literature documents two difficulties with assessing screening models on these sets. They
+are frequently discussed together, but they are independent and call for different remedies.
+
+The first, \textbf{benchmark-internal bias}, concerns the construction of a benchmark in
+isolation. DUD-E's decoys are generated to match the actives on bulk physicochemical properties
+while being topologically dissimilar, and that construction leaves a separable signature: two
+independent studies showed that actives can be distinguished from decoys using ligand features
+alone, without reference to the protein \cite{chen2019hiddenbias,sieg2019bias}. MUV
+\cite{rohrer2009muv}, LIT-PCBA and DUDE-Z \cite{stein2021dudez} were each designed in part to
+address this. Internal bias is a property of one dataset, present whether or not any model has
+been trained, and it is not the subject of this report.
+
+The second, \textbf{training--benchmark relatedness}, is relational and involves two datasets at
+once. Because training corpora and benchmarks derive from a shared literature, a benchmark
+example and a training record may be connected without either appearing twice. The connection
+can run through a shared molecule, a close chemical analogue, a shared molecular scaffold, the
+same protein or a family member of it, a geometrically similar binding pocket, or a shared assay
+or publication.
+
+We call these \textbf{potential train--benchmark information pathways}, and the qualifier is
+deliberate. A pathway's existence is an observable property of the data; whether a model's
+reported performance depends on it is a separate empirical question that only controlled
+retraining can answer. Some pathways may be inconsequential, and some --- reliance on a protein
+family during lead optimisation, for instance --- may reflect exactly what a screening model is
+supposed to exploit. Treating enumeration as equivalent to contamination would be an inferential
+error, and this report does not make it.
+
+\section{What a published exclusion rule actually removes}
+\label{sec:limits}
+
+Each of the methods above applies some control for relatedness, and the controls we found share
+a common shape: filtering the training set on a single identifier. LigUnity and HypSeek remove
+training assays whose UniProt accession appears in a benchmark's target list; ConGLUDe removes
+proteins above a sequence-identity threshold to a test protein; DrugCLIP states that benchmark
+targets are excluded without specifying the criterion. Two limitations follow, and together they
+define the scope of this work.
+
+\paragraph{A filter is defined relative to an entity resolution.} A benchmark identifies its
+target partly by an internal abbreviation and partly by the receptor structure it distributes
+for docking, while training corpora drawn from ChEMBL and BindingDB are keyed by the protein a
+measurement was performed \emph{on}. These need not coincide. DUD-E's acetylcholinesterase
+target distributes a structure of the \emph{Torpedo californica} enzyme, accession
+\texttt{P04058}, whereas its actives were measured against the human orthologue,
+\texttt{P22303}; the reference databases index 6{,}739 molecules under the latter. An
+accession-matching filter applied in the structure's identifier space does not remove records
+indexed by the measured protein: the rule is correctly implemented and, for these targets,
+largely without effect. Roughly twenty DUD-E targets exhibit the same organism mismatch, among
+them murine against human COX-2 and bovine against human trypsin.
+
+The consequence for method is sharper than for any one target. Whether a filter's
+ineffectiveness is observable at all depends on how the audit itself resolves a target: a
+representation that adopts the benchmark's structural accession agrees with the filter by
+construction and can never detect the gap. Both resolutions have to be retained for the
+disagreement to be measurable --- which makes entity resolution a result of this work rather
+than infrastructure beneath it.
+
+\paragraph{Coverage is restricted to one pathway.} Published exclusions operate on protein
+identity or sequence similarity. We are not aware of a released model that additionally filters
+on shared scaffold, shared assay, shared publication, or binding-pocket similarity. Whether
+those pathways carry measurable influence is an open question, and answering it requires two
+things that do not currently exist: a representation in which the pathways are enumerable for a
+particular model's training corpus, and a controlled experiment that separates the effect of
+removing \emph{related} records from the effect of removing \emph{that many} records, since any
+model performs less well on less data.
+
+\begin{figure}[tbp]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=9mm, inner sep=3.5pt},
+  data/.style={box, fill=blue!7, text width=24mm},
+  kg/.style={box, fill=green!8, text width=36mm},
+  exp/.style={box, fill=orange!12, text width=25mm},
+  art/.style={box, fill=gray!8, text width=26mm},
+  ar/.style={-{Latex[length=2mm]}, thick, gray!65!black},
+  zone/.style={rounded corners=4pt, inner sep=3.5mm},
+  ztext/.style={font=\scriptsize\bfseries}
+]
+\node[data] (bench) at (0,1.05)    {\textbf{Benchmark examples}\\{\scriptsize 8 corpora, 1{,}465 targets}};
+\node[data] (train) at (0,-1.05)   {\textbf{Model training data}\\{\scriptsize released or reconstructible}};
+\node[kg]   (kg)    at (4.6,0)     {\textbf{VS-LeaKG}\\{\scriptsize ligand, scaffold, protein, pocket,}\\{\scriptsize provenance, source, time}};
+\node[exp]  (pol)   at (9.3,0)     {\textbf{Exclusion policy}\\{\scriptsize pathways and thresholds}};
+\node[art]  (filt)  at (13.3,1.05) {\textbf{Filtered training set}\\{\scriptsize + removal certificate}};
+\node[art]  (ctrl)  at (13.3,-1.05){\textbf{Matched random control}\\{\scriptsize equal volume and grouping}};
+\node[exp]  (retr)  at (9.3,-4.1)  {\textbf{Retraining}\\{\scriptsize same model, same benchmark}};
+\node[art, draw=orange!70!black, thick, text width=29mm] (delta) at (4.0,-4.1)
+      {\textbf{Performance change}\\{\scriptsize attributable per pathway}};
+
+\draw[ar] (bench) -- (kg);
+\draw[ar] (train) -- (kg);
+\draw[ar] (kg)  -- (pol);
+\draw[ar] (pol) -- (filt);
+\draw[ar] (pol) -- (ctrl);
+\draw[ar] (filt.east) -- ++(0.45,0) |- ($(retr.east)+(0,0.18)$);
+\draw[ar] (ctrl.south) -- ++(0,-0.6) -| ($(retr.north)+(0.6,0)$);
+\draw[ar] (retr) -- (delta);
+
+\begin{scope}[on background layer]
+  \node[zone, draw=green!45!black, dashed, fit=(bench)(train)(kg)(pol)(filt)(ctrl)] (zdone) {};
+  \node[zone, draw=orange!70!black, dash dot, fit=(retr)(delta)] (ztodo) {};
+\end{scope}
+\node[ztext, text=green!40!black, anchor=south west] at (zdone.north west)
+      {construction and audit (Chapters \ref{ch:data}--\ref{ch:audit})};
+\node[ztext, text=orange!65!black, anchor=north west] at (ztodo.south west)
+      {controlled retraining (Chapters \ref{ch:design}--\ref{ch:results})};
+\end{tikzpicture}}
+\caption{Role of VS-LeaKG in auditing a virtual-screening model. The graph reconciles benchmark
+examples and a model's training records under one entity resolution and records the relations
+between them. An exclusion policy selects which relations to act on and at which thresholds,
+yielding a filtered training set together with a volume-matched random control. Whether a
+relation affects reported performance is established only by the retraining step. VS-LeaKG is
+audit infrastructure; it is not itself a screening model.}
+\label{fig:overview}
+\end{figure}
+
+\section{Contributions}
+\label{sec:contrib}
+
+Figure~\ref{fig:overview} places the work in context. This report describes VS-LeaKG, a
+knowledge graph built to make the pathways enumerable, and the controlled retraining experiment
+that measures which of them matter.
+
+\begin{itemize}
+    \item \textbf{A unified data infrastructure} (Chapter~\ref{ch:data}). A heterogeneous graph
+          of \textbf{11{,}855{,}290 nodes} and \textbf{179{,}690{,}624 edges} integrating
+          \textbf{7{,}383{,}739} examples over \textbf{1{,}465} targets from eight benchmarks,
+          their experimental provenance in ChEMBL and BindingDB, and \textbf{467{,}350}
+          protein--ligand binding sites from the Protein Data Bank, under one entity resolution.
+          Each model's training corpus attaches as an overlay into the shared entity set, so the
+          same benchmark can be audited against several models' training data, and against the
+          same corpus with and without that model's own exclusion applied.
+    \item \textbf{An audit of what published exclusion practice leaves behind}
+          (Chapter~\ref{ch:audit}). Seven measurements on the assembled graph, of which the
+          sharpest is that applying one model's own filter to its own corpus leaves 22.0\,\% of
+          DUD-E and 25.1\,\% of DEKOIS actives in the training data, for three separable causes
+          of which only two can be repaired by correcting the protein list.
+    \item \textbf{A measurement, by controlled retraining, of how much a reported score depends
+          on these relations} (Chapters~\ref{ch:design}--\ref{ch:results}). Twenty training runs
+          of one published model --- nine policy/control pairs and two baselines --- separate
+          the effect of removing \emph{related} records from the effect of removing \emph{that
+          many}, and establish that the ligand and protein effects are only weakly correlated
+          across targets.
+    \item \textbf{A test of whether the effect can be predicted without retraining}
+          (Section~\ref{sec:predictor-results}). A ridge model over seventeen graph features
+          predicts the per-target effect well enough to rank targets for audit, transfers
+          between benchmarks as a ranking, and fails outright on one of the three policies. The
+          failure is reported, because what it excludes is itself informative.
+\end{itemize}
+
+One design principle governs the whole construction, and several later decisions follow from it:
+\emph{the graph records measurements and provenance, and does not record judgements about what
+constitutes leakage.} Thresholds are stored as recorded floors rather than applied as filters ---
+every ligand pair above a permissive similarity floor is retained with its value, protein
+clusters are stored at three identity levels simultaneously, and pocket similarity is stored as
+three separate coverage measures rather than one combined score. A downstream analysis may adopt
+a stricter criterion; it cannot recover relations that were never recorded. For the same reason
+\emph{clean}, throughout this report, is shorthand for \emph{clean with respect to a stated
+policy and threshold}, and is not a property a dataset possesses absolutely.
+
+
+The report has two halves, and the division is the one that matters for reading it: the first
+half, Chapters~\ref{ch:related}--\ref{ch:audit}, establishes what is \emph{observable}; the
+second, Chapters~\ref{ch:design}--\ref{ch:conclusion}, what is \emph{consequential}.

@@ -1,0 +1,122 @@
+\chapter{Discussion}
+\label{ch:discussion}
+
+\section{Scope of the claims}
+
+The claim this report makes is narrower than its subject matter invites, and the distinction is
+worth stating once in full.
+
+\textbf{It is not that any published score is wrong.} Every measurement here is made on released
+files --- released benchmarks, released training corpora, released checkpoints --- and on arms we
+trained ourselves. None of it establishes which records a published checkpoint was actually
+trained on, and no statement in this report should be read as a correction to any paper's
+reported number.
+
+\textbf{What the audit establishes is that the assurance is incomplete, and measurably so.} An
+exclusion filter is defined relative to an entity resolution and a scope, and in released
+pipelines neither is usually stated. Under one resolution the filter removes the records; under
+another, the one the benchmark's own actives were measured in, it does not.
+Chapter~\ref{ch:audit} quantifies four ways a relation survives a filter of the kind the
+literature uses --- residual overlap in the corpus (Section~\ref{sec:residual}), binding sites no
+sequence criterion relates (Section~\ref{sec:crossfamily}), structures deposited before the
+benchmark (Section~\ref{sec:chronology}), and targets shared between benchmarks
+(Section~\ref{sec:overlap}) --- of which one, the date, needs no threshold to assess.
+
+\textbf{What the retraining establishes is that the surviving relations are not inert}, and
+\textbf{what the temporal experiment establishes is about benchmarks rather than models.}
+Removing related records costs 7.3 points of EF@1\,\% on DUD-E for the ligand policy and about
+20 for the strictest, beyond what removing as many records at random costs, with intervals
+excluding zero in every seed on both benchmarks; because the policies remove legitimate
+information along with the questionable kind, the protein-side numbers are upper bounds rather
+than estimates. And the same removal that a standard benchmark cannot distinguish from zero costs 3.65
+points on a test set contemporary with the removed records, so a benchmark can be insensitive to
+an exclusion failure by construction --- an argument for reporting a temporal or low-similarity
+subset alongside the standard score rather than instead of it.
+
+\section{Implications for practice}
+
+Three changes follow from the evidence above, and each is cheap relative to what it prevents.
+
+\begin{enumerate}
+    \item \textbf{State the filter, not the fact of filtering.} A paper that reports ``benchmark
+          targets were excluded'' is not reporting a reproducible procedure. The identifier
+          space, the threshold and the list of tables the filter touched take two sentences, and
+          Section~\ref{sec:residual} shows that all three change what the filter does.
+    \item \textbf{Filter on compounds as well as proteins.} Every published criterion we
+          surveyed acts on protein identity or sequence similarity, and
+          Section~\ref{sec:orthogonal} shows that the two effects are only weakly correlated in
+          magnitude, with 12 of 102 DUD-E targets losing to ligand relatedness while not losing
+          to protein relatedness at all. Dropping the records of a benchmark's own actives
+          removes far less data than tightening a sequence threshold, and removes all the
+          identical molecules.
+    \item \textbf{Report the overlap that remains after filtering}, which is a count needing no
+          retraining, \textbf{and report a score on a temporal subset beside the standard one.}
+          The same filter leaves very different residues on different benchmarks, and
+          Section~\ref{sec:temporal} shows that the standard benchmark can be blind to an effect
+          the temporal one detects.
+\end{enumerate}
+
+Whether a particular record \emph{should} be excluded depends on the use, and is not a question
+this report can settle. A project screening a well-studied kinase will have data on related
+kinases, and a benchmark score that reflects such data may be exactly what that project wants to
+know; a project on a novel target will not. A match on the benchmark target itself is a problem
+in both cases, since the compound's activity is already known. For everything else, reporting
+the overlap lets a reader judge the score for their own case.
+
+\section{Limitations}
+\label{sec:retrain-limits}
+
+Eight limitations bound the claims above, listed in descending order of how much they would
+change a conclusion.
+
+\begin{enumerate}
+    \item \textbf{Two models, and one of them only partly.} The five policies were run on
+          LigUnity; only the \textsc{Ligand} policy was run on a second family
+          (Section~\ref{sec:causalbind}), with two seeds that disagree by more than their
+          intervals. The remaining six of the seven models of Section~\ref{sec:families} have
+          passed the reproduction gate and have not been retrained, so the generality of the
+          \emph{ordering} of the policies is untested.
+    \item \textbf{The policies remove legitimate information.} The protein-side policies delete
+          a target's family along with its duplicates, so their effects are upper bounds;
+          isolating the two would need targets with no records of their own, and only five
+          DUD-E and four DEKOIS targets qualify.
+    \item \textbf{The pre-trained encoders are untouched.} Every arm starts from the same
+          pre-trained ligand and protein encoders, which no policy filters, so relations
+          carried by those weights are present in every arm including the controls and cancel
+          out of $\Lambda$ rather than being measured by it.
+    \item \textbf{The controls end up a different size from intended.} Policy and control are
+          matched exactly when the split is generated; the model's own filter, applied on top,
+          then leaves four of the five control arms 8 to 32 per cent \emph{short} of their
+          policy arms and the \textsc{Time} control 3.1 per cent \emph{longer}.
+          Appendix~\ref{sec:sizegap} estimates the resulting bias under an assumption about how
+          score varies with corpus size; for the four shortened pairs that estimate makes
+          $\Lambda$ too small, but the direction is an inference from that assumption rather
+          than a property guaranteed for every policy.
+    \item \textbf{Seeds are few and the random draw is single.} Three policies have two or three
+          seeds and two have one, and each control's random removal was drawn once, so the
+          seed-to-seed variation of Section~\ref{sec:seeds} reflects training noise only.
+    \item \textbf{Targets are treated as independent}, while Section~\ref{sec:overlap} shows
+          that benchmarks contain families of related proteins and that 47 of DEKOIS's 80
+          target proteins also occur in DUD-E, so the intervals are narrower than a fully independent
+          sample would give.
+    \item \textbf{The predictor is fitted near its capacity, and its two protocols are each
+          constrained.} Seventeen features against 81--102 points, a
+          cross-benchmark test with two folds, weak $p$-values of which one is 0.068, and a
+          target variable from a single seed. Only four of its twelve protocol/policy
+          combinations beat their null. The cross-benchmark rows are also not target-disjoint,
+          since 47 of DEKOIS's 80 target proteins also occur in DUD-E, so they test transfer
+          between overlapping populations and not prediction for a wholly novel protein. The
+          ranking transfer is the robust part of Section~\ref{sec:predictor-results}; the
+          correlations are not.
+    \item \textbf{Coverage.} Retraining covers DUD-E and DEKOIS~2.0 and not LIT-PCBA, the
+          temporal experiment covers DUD-E alone, and ligand similarity uses ECFP4
+          fingerprints, so counts below a threshold of one would change under another
+          representation.
+\end{enumerate}
+
+Four further limitations bound the audit rather than the experiment: one benchmark's published
+partition cannot be verified against its distributed files; one benchmark's structure files omit
+the chain identifiers needed to attribute a multi-protein complex's pocket residues; ninety-eight
+pockets take part in no pocket relation at all; and the intermittent write corruption described
+in Appendix~\ref{app:verification} has effective mitigations but no identified cause. Only the
+last is a risk rather than a bounded limitation, which is why verification runs on every build.

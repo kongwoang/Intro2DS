@@ -6,3 +6,13 @@ splits/*.json
 !splits/MANIFEST.json
 __pycache__/
 .DS_Store
+
+# LaTeX build artifacts under report/
+report/**/*.aux
+report/**/*.log
+report/**/*.out
+report/**/*.toc
+report/**/*.bbl
+report/**/*.blg
+report/**/*.nav
+report/**/*.snm

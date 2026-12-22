@@ -1,0 +1,31 @@
+\chapter*{Acknowledgements}
+\addcontentsline{toc}{chapter}{Acknowledgements}
+
+We would like to express our sincere gratitude to our lecturer, Dr.~Nguyen Duc Anh, for his
+guidance throughout this course and for trusting us with an unusual choice of project while
+holding us to the expectation that we could defend every number in it. His questions during the
+progress discussions were the most valuable feedback we received: several claims in this report
+are narrower, and better for it, than when we first wrote them. We are grateful as well to the
+research group whose shared machines carried the two hundred GPU-hours behind
+Chapter~\ref{ch:results}.
+
+The work was divided evenly and deliberately among all eight of us. Each member took one of the
+seven published models and carried it from reproduction through to the policy and control
+variants, and each took one of the seven audit measurements of Chapter~\ref{ch:audit}; the
+report and the presentation were written together. Coordinating eight people across a pipeline
+this long was a part of the project we had not anticipated, and we learned as much from
+agreeing on definitions and checking one another's numbers as from the measurements themselves.
+
+Everything here was conceived and carried out within this semester, for this course; no part of
+it predates the course. We intend to continue the work along the lines
+Chapter~\ref{ch:conclusion} sets out, and hope to submit it to KDD~2027 or to the NeurIPS
+Datasets and Benchmarks track, where the graph itself would be the contribution.
+
+Two closing notes. The defects we report were findable \emph{only} because the authors
+published their data and their code; work that is not released cannot be audited at all. And
+the hard part of this project was not the eleven million nodes, which are an engineering
+problem and therefore end. It was arranging each measurement so that its result could not have
+come from somewhere else --- a matched control for every removal, one benchmark held fixed
+across every arm, a hyperparameter chosen without seeing the target it would be judged on. None
+of those produces a number of its own; they only decide whether the numbers you already have
+mean anything.
