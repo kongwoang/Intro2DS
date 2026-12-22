@@ -1,0 +1,4 @@
+variant sprint_merged_ligandish  format tsv
+source verified: 574,754 rows, digest 9d4c46c7abc2b00fa2ce630733007042eab0f15ba3095b73822ba79c3aff0866
+
+--check-source only: your released file matches the input this variant was built from. Nothing was written. Record this digest in your checkpoint-A report.

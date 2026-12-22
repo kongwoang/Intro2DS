@@ -1,0 +1,40 @@
+diff --git a/pyproject.toml b/pyproject.toml
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -25,5 +25,6 @@ dependencies = [
+     "transformers==4.43.4",
+     "chromadb==0.5.5",
+     "gdown==5.2.0",
++    "lmdb==1.8.1",
+     "ml-pyxis @ git+https://github.com/vicolab/ml-pyxis.git@master",
+ ]
+diff --git a/ultrafast/featurizers.py b/ultrafast/featurizers.py
+--- a/ultrafast/featurizers.py
++++ b/ultrafast/featurizers.py
+@@ -204,7 +204,7 @@ class Featurizer:
+             torch.save(features,out_path)
+
+         elif str(out_path).endswith('.lmdb'):
+-            self.process_lmdb(seq_list)
++            self.process_lmdb(seq_list, seq_func=seq_func)
+
+     def _read_chunk(file_path, chunk):
+         result = {}
+@@ -282,14 +282,16 @@ class Featurizer:
+                 seq_data = results.numpy()[np.newaxis, ...]
+                 db.put_samples(seq, seq_data)
+
+-    def process_lmdb(self, seq_list: T.List[str]):
++    def process_lmdb(self, seq_list: T.List[str], seq_func=None):
+         """
+         This function is intended to featurize any dataset into a LMDB file
+         """
+         assert self.path.suffix == '.lmdb', "This function is only for LMDB files"
+         if os.path.exists(self._save_path):
+             print(f"File {self._save_path} exists, skipping processing smiles.")
+             return
++        if seq_func is not None:
++            seq_list = [seq_func(s) for s in seq_list]
+
+         if self.moltype == "target":
+             id_list = []

@@ -1,0 +1,119 @@
+{
+  "device": "cuda",
+  "A_B_per_target": {
+    "TP53": {
+      "n_lines": 4247,
+      "n_unique": 3420,
+      "seconds": 2.1,
+      "lmdb_disk_bytes": 42176512,
+      "lmdb_apparent_bytes": 42176512,
+      "disk_bytes_per_molecule": 12332.3,
+      "files": [
+        "2vuk_ligand.mol2",
+        "2vuk_protein.mol2",
+        "3zme_ligand.mol2",
+        "3zme_protein.mol2",
+        "4ago_ligand.mol2",
+        "4ago_protein.mol2",
+        "4agq_ligand.mol2",
+        "4agq_protein.mol2",
+        "5g4o_ligand.mol2",
+        "5g4o_protein.mol2",
+        "5o1i_ligand.mol2",
+        "5o1i_protein.mol2",
+        "Morgan_features.lmdb",
+        "Morgan_id_to_idx.npy",
+        "actives.smi",
+        "inactives.smi"
+      ]
+    },
+    "while_in_use__TP53_holders": {
+      "fds": [
+        "/content/probe/lit_pcba/TP53/Morgan_features.lmdb/data.mdb"
+      ],
+      "maps": [
+        "/content/probe/lit_pcba/TP53/Morgan_features.lmdb/data.mdb"
+      ]
+    },
+    "after_next_featurizer_created__TP53_holders": {
+      "fds": [],
+      "maps": []
+    },
+    "PPARG": {
+      "n_lines": 5238,
+      "n_unique": 4107,
+      "seconds": 2.6,
+      "lmdb_disk_bytes": 50638848,
+      "lmdb_apparent_bytes": 50638848,
+      "disk_bytes_per_molecule": 12329.9,
+      "files": [
+        "1zgy_ligand.mol2",
+        "1zgy_protein.mol2",
+        "2i4j_ligand.mol2",
+        "2i4j_protein.mol2",
+        "2p4y_ligand.mol2",
+        "2p4y_protein.mol2",
+        "2q5s_ligand.mol2",
+        "2q5s_protein.mol2",
+        "2yfe_ligand.mol2",
+        "2yfe_protein.mol2",
+        "3b1m_ligand.mol2",
+        "3b1m_protein.mol2",
+        "3hod_ligand.mol2",
+        "3hod_protein.mol2",
+        "3r8a_ligand.mol2",
+        "3r8a_protein.mol2",
+        "4ci5_ligand.mol2",
+        "4ci5_protein.mol2",
+        "4fgy_ligand.mol2",
+        "4fgy_protein.mol2",
+        "4prg_ligand.mol2",
+        "4prg_protein.mol2",
+        "5tto_ligand.mol2",
+        "5tto_protein.mol2",
+        "5two_ligand.mol2",
+        "5two_protein.mol2",
+        "5y2t_ligand.mol2",
+        "5y2t_protein.mol2",
+        "5z5s_ligand.mol2",
+        "5z5s_protein.mol2",
+        "Morgan_features.lmdb",
+        "Morgan_id_to_idx.npy",
+        "actives.smi",
+        "inactives.smi"
+      ]
+    },
+    "end_of_loop__TP53_holders": {
+      "fds": [],
+      "maps": []
+    },
+    "delete_TP53_freed_bytes": 44888064
+  },
+  "C_merged_morgan": {
+    "n_sample": 50000,
+    "seconds": 42.3,
+    "disk_bytes": 615903232,
+    "apparent_bytes": 615899136,
+    "disk_bytes_per_molecule": 12318.1,
+    "n_total": 3529822,
+    "extrapolated_total_GB": 43.5,
+    "extrapolated_hours": 0.83
+  },
+  "C_merged_saprot": {
+    "n_sample": 200,
+    "sample_residues": 109051,
+    "seconds": 253.3,
+    "model_load_seconds": 61.5,
+    "disk_bytes": 558895104,
+    "apparent_bytes": 558891008,
+    "disk_bytes_per_residue": 5125.1,
+    "n_total": 9394,
+    "total_residues": 4926970,
+    "extrapolated_total_GB": 25.3,
+    "extrapolated_hours": 3.18,
+    "saprot_weights_disk_bytes": 2606469120
+  },
+  "disk_free_GB_now": 57.6,
+  "du": "3.3G\t/root/.cache\n4.0K\t/usr/local/lib/python3.12/dist-packages\n19G\t/usr/local/lib/python3.13/dist-packages\n7.1G\t/content/venv\n",
+  "disk_free_GB_after_cleanup": 61.4
+}

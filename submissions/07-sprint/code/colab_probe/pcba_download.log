@@ -1,0 +1,23 @@
+--2026-10-27 08:11:28--  http://drugdesign.unistra.fr/LIT-PCBA/Files/full_data.tgz
+Resolving drugdesign.unistra.fr (drugdesign.unistra.fr)... 130.79.214.123
+Connecting to drugdesign.unistra.fr (drugdesign.unistra.fr)|130.79.214.123|:80... connected.
+HTTP request sent, awaiting response... 301 Moved Permanently
+Location: https://lab.drugdesign.unistra.fr/LIT-PCBA/Files/full_data.tgz [following]
+--2026-10-27 08:11:29--  https://lab.drugdesign.unistra.fr/LIT-PCBA/Files/full_data.tgz
+Resolving lab.drugdesign.unistra.fr (lab.drugdesign.unistra.fr)... 130.79.214.123
+Connecting to lab.drugdesign.unistra.fr (lab.drugdesign.unistra.fr)|130.79.214.123|:443... connected.
+HTTP request sent, awaiting response... 404 Not Found
+2026-10-27 08:11:31 ERROR 404: Not Found.
+
+
+gzip: stdin: unexpected end of file
+tar: Child returned status 1
+tar: Error is not recoverable: exiting now
+Download and extraction completed.
+Downloading...
+From: https://drive.google.com/uc?id=1_XtNSW5nYtMnA07ubhOAqBC4UnEkHrZ-
+To: /content/panspecies-dti/data/pcba_sequence_3di_tokens.zip
+  0%|          | 0.00/30.6k [00:00<?, ?B/s]100%|██████████| 30.6k/30.6k [00:00<00:00, 79.9MB/s]
+Archive:  pcba_sequence_3di_tokens.zip
+  inflating: lit_pcba/lit_pcba_sequence_dict.json  
+  inflating: lit_pcba/saprot_sequence_dict.json  
