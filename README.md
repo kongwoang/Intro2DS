@@ -52,7 +52,7 @@ directory, including `.gitkeep` placeholders.
 | [`01-drugclip`](submissions/01-drugclip) | 5 files | 6 | 3 | [#1](../../issues/1) | `sub/01-drugclip` |
 | [`02-hypseek`](submissions/02-hypseek) | 5 | 20 | 6 | [#2](../../issues/2) | `sub/02-hypseek` |
 | [`03-causalbind`](submissions/03-causalbind) | 6 | 9 | 8 | [#3](../../issues/3) | `sub/03-causalbind` |
-| [`04-conglude`](submissions/04-conglude) | 11 | 10 | 15 (incomplete) | [#4](../../issues/4) | `sub/04-conglude` |
+| [`04-conglude`](submissions/04-conglude) | 11 | 10 | 15 | [#4](../../issues/4) | `sub/04-conglude` |
 | [`05-bindclip`](submissions/05-bindclip) | 7 | 262 | 4 | [#5](../../issues/5) | `sub/05-bindclip` |
 | [`06-drughash`](submissions/06-drughash) | 4 | 6 | 9 | [#6](../../issues/6) | `sub/06-drughash` |
 | [`07-sprint`](submissions/07-sprint) | 8 | 1 | 1 | [#7](../../issues/7) | `sub/07-sprint` |
