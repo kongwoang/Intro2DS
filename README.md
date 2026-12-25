@@ -16,7 +16,7 @@ the same volume of random data costs.
 | **Report (56 pp.)** | [`report/VS-LeaKG_report.pdf`](report/VS-LeaKG_report.pdf) |
 | **Slides (24)** | [`report/VS-LeaKG_slides.pdf`](report/VS-LeaKG_slides.pdf) |
 | **Graph construction and audit code** | [`kongwoang/VS-LeakKG_v5`](https://github.com/kongwoang/VS-LeakKG_v5) — separate repository |
-| **This repository** | the eight-person study: one published model per member, reproduced and then retrained |
+| **This repository** | Seven model reproductions and the retraining experiments completed by the eight-person team |
 
 The two repositories split by role. `VS-LeakKG_v5` builds the graph and runs the audit of
 Chapter 4. This one takes the exclusion policies the graph produces, applies them to seven
@@ -24,9 +24,8 @@ published models, and records what each member found.
 
 ## Who did what
 
-Each member owns one published model and carried it from environment setup through to the
-reproduction of its published figure. The table gives each member's own reproduced number
-against the one in the paper — the result, not a link to it.
+Seven members each evaluated a released checkpoint against the corresponding paper.
+The project lead built the graph, developed the estimator and ran the LigUnity study.
 
 | Member | Student ID | Model | Metric reproduced | ours | published | gap |
 |---|---|---|---|---|---|---|
@@ -39,38 +38,42 @@ against the one in the paper — the result, not a link to it.
 | Truong Viet Hoang | 202400104 | DrugHash | DUD-E (102), BEDROC | 0.58365 | 0.5716 | **+2.11 %** |
 | Nguyen Hoang Khoi | 202416710 | SPRINT | LIT-PCBA (15), AUROC | 0.72515 | 0.734 | **−1.21 %** |
 
-All seven land inside the pre-registered ±10 % gate, so every released checkpoint reproduces.
-That is a precondition for the rest of the study, not a result about the models: a retraining
-number means nothing if the baseline cannot be recovered first.
+All seven models passed the A2 reproduction check. Each model's selected metric was within
+±10 % of the published value. Checkpoint A also requires a smoke training run (A3).
 
 Each member also took one of the seven audit measurements of Chapter 4, and writing the report
 and the slides was shared. The full split is in the report's *Member Contributions* table.
 
-**Evidence per member.** Environment capture, the reproduction run and a smoke train, under
-`submissions/`:
+**Evidence per member.** The counts below include all files tracked by Git in each stage
+directory, including `.gitkeep` placeholders.
 
 | Submission | A1 env | A2 reproduce | A3 smoke | Issue | Branch |
 |---|---|---|---|---|---|
 | [`01-drugclip`](submissions/01-drugclip) | 5 files | 6 | 3 | [#1](../../issues/1) | `sub/01-drugclip` |
 | [`02-hypseek`](submissions/02-hypseek) | 5 | 20 | 6 | [#2](../../issues/2) | `sub/02-hypseek` |
 | [`03-causalbind`](submissions/03-causalbind) | 6 | 9 | 8 | [#3](../../issues/3) | `sub/03-causalbind` |
-| `04-conglude` | — | — | — | [#4](../../issues/4) | — |
+| [`04-conglude`](submissions/04-conglude) | 11 | 10 | 15 (incomplete) | [#4](../../issues/4) | `sub/04-conglude` |
 | [`05-bindclip`](submissions/05-bindclip) | 7 | 262 | 4 | [#5](../../issues/5) | `sub/05-bindclip` |
 | [`06-drughash`](submissions/06-drughash) | 4 | 6 | 9 | [#6](../../issues/6) | `sub/06-drughash` |
 | [`07-sprint`](submissions/07-sprint) | 8 | 1 | 1 | [#7](../../issues/7) | `sub/07-sprint` |
 
-ConGLUDe and SPRINT were reproduced on the group's shared machine rather than through a
-submission directory, which is why their numbers are in the table above but their evidence
-folders are thin.
+**ConGLUDe.** Gia Bach completed A1 and A2. The [evaluation results](submissions/04-conglude/A2_reproduce/summary.json)
+give an AUROC of 0.6565 on LIT-PCBA (the selected benchmark) and 0.8185 on DUD-E.
+The [A3 run log](submissions/04-conglude/A3_smoke/operator_a5000_report.md) shows that the
+24 GB RTX A5000 ran out of GPU memory during training. The [submission report](submissions/04-conglude/REPORT.md)
+explains why the team kept the original batch sizes.
+
+**SPRINT.** The [submission report](submissions/07-sprint/REPORT.md) records the A2 and A3
+results. Each of those directories contains only a `.gitkeep` placeholder.
 
 ## Three checkpoints, three reviews
 
-Training runs cost real money and GPU time, so work is gated at three points. Each checkpoint is
-one pull request, and a merged pull request is approval to start the next.
+The team reviews each checkpoint in a pull request before committing GPU time to the next
+stage. [PR #16](../../pull/16) records the partial ConGLUDe submission with A3 still open.
 
 | | checkpoint | contents | cost | what it proves |
 |---|---|---|---|---|
-| **A** | environment, reproduce, smoke train | `A1_env/`, `A2_reproduce/`, `A3_smoke/` | under 1 GPU-hour | the model runs, reproduces its paper, and the real runs can be costed |
+| **A** | environment, reproduce, smoke train | `A1_env/`, `A2_reproduce/`, `A3_smoke/` | target of <1 GPU-hour | the model runs, reproduces its paper, and the real runs can be costed |
 | **B** | retrain from the released corpus | `B_retrain_released/` | full run | the baseline every variant is compared against |
 | **C** | retrain on the supplied variants | `C_retrain_variants/` | full run | the measurement itself |
 
@@ -109,7 +112,6 @@ exists. The report's own statistics are recomputed from per-target scores by
 
 ## Status
 
-All seven models reproduce inside the gate, which is where checkpoint A ends and where the
-semester ended for five of them. CausalBind went furthest: it is the second model family
-reported in Section 6.5 of the report, under one policy and marked preliminary there. The
-five-policy study is on LigUnity, run by the lead.
+Six of the seven models completed checkpoint A. ConGLUDe still needs a successful A3 run
+before retraining can begin. Section 6.5 of the report presents preliminary CausalBind
+results for one policy. The project lead evaluated all five policies on LigUnity.
