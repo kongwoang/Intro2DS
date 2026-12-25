@@ -11,9 +11,9 @@
     "source_digest_ok": "a6241dbbed25dacdc8952b4aa4d2b221f996420f4a218a1d29b90b50a0c09d08"
   },
   "code": {
-    "upstream_url": "https://github.com/microsoft/DrugCLIP",
-    "upstream_commit": "1234567890abcdef1234567890abcdef12345678",
-    "changes_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "upstream_url": "https://github.com/bowen-gao/DrugCLIP",
+    "upstream_commit": "7a3a3fa33673f8668c811790f2e4681c98af44ef",
+    "changes_diff_sha256": "9f1cc4fbc31e7e72e5909c19c00563d052ba528a74d22daa036dadfdead708e4",
     "changes_justified": true,
     "frozen_sha256_file": "ed2fc43ede53e40d1fc89ee65df1f63c85ba907f1a5fdda3077dac9a95d4d2f5"
   },

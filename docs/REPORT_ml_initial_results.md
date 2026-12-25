@@ -201,15 +201,18 @@ made against a measured per-epoch figure rather than a guess.
 
 ---
 
-## 6. Status and what comes next
+## 6. Final archive status
+
+The project archive is closed. The entries below describe what is present in this repository and
+what remains a stated limitation of the evidence, rather than an open task.
 
 | | |
 |---|---|
 | Reproduction (all 7 models) | **done**, all within 2.5 % |
 | Leakage measurement, 3 channels, 2 seeds | **done** |
-| Third seed for the headline channel | **training now** |
+| Third seed for the headline channel | **not included in this archive** |
 | Λ predictor (ridge, 17 features) | **done**, usable as a ranking |
-| Full retrains by the seven collaborators (checkpoints B and C) | **not started**; 2 of 7 submissions merged |
+| Full retrains by the seven collaborators (checkpoints B and C) | **not included in this archive** |
 | Reader for the retrained arms (`scripts/compare_arms.py`) | **done**, with its own test suite in CI |
 
 ### Reproducing what is in this report
@@ -230,5 +233,5 @@ python tools/compare_arms.py --baseline baseline --arms ligandish,ligandish_matc
    independent evidence of each other.
 4. Two seeds for most channels, three for one. The seed term is reported, not absorbed into the
    bootstrap interval.
-5. The large-scale retrains that the method is ultimately about have not run yet. Everything above
-   is measured on our own retrained arms and on seven reproduced checkpoints.
+5. The large-scale retrains that the method is ultimately about are outside this archive.
+   Everything above is measured on our own retrained arms and on seven reproduced checkpoints.

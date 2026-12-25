@@ -16,7 +16,7 @@ the same volume of random data costs.
 | **Report (56 pp.)** | [`report/VS-LeaKG_report.pdf`](report/VS-LeaKG_report.pdf) |
 | **Slides (24)** | [`report/VS-LeaKG_slides.pdf`](report/VS-LeaKG_slides.pdf) |
 | **Graph construction and audit code** | [`kongwoang/VS-LeakKG_v5`](https://github.com/kongwoang/VS-LeakKG_v5) — separate repository |
-| **This repository** | Seven model reproductions and the retraining experiments completed by the eight-person team |
+| **This repository** | Seven model reproductions, the completed audit, and the team's archived retraining evidence |
 
 The two repositories split by role. `VS-LeakKG_v5` builds the graph and runs the audit of
 Chapter 4. This one takes the exclusion policies the graph produces, applies them to seven
@@ -39,7 +39,8 @@ The project lead built the graph, developed the estimator and ran the LigUnity s
 | Nguyen Hoang Khoi | 202416710 | SPRINT | LIT-PCBA (15), AUROC | 0.72515 | 0.734 | **−1.21 %** |
 
 All seven models passed the A2 reproduction check. Each model's selected metric was within
-±10 % of the published value. Checkpoint A also requires a smoke training run (A3).
+±10 % of the published value. The repository is now closed as a final archive of the evidence
+produced by the team.
 
 Each member also took one of the seven audit measurements of Chapter 4, and writing the report
 and the slides was shared. The full split is in the report's *Member Contributions* table.
@@ -49,7 +50,7 @@ directory, including `.gitkeep` placeholders.
 
 | Submission | A1 env | A2 reproduce | A3 smoke | Issue | Branch |
 |---|---|---|---|---|---|
-| [`01-drugclip`](submissions/01-drugclip) | 5 files | 6 | 3 | [#1](../../issues/1) | `sub/01-drugclip` |
+| [`01-drugclip`](submissions/01-drugclip) | 5 files | 7 | 4 | [#1](../../issues/1) | `sub/01-drugclip` |
 | [`02-hypseek`](submissions/02-hypseek) | 5 | 20 | 6 | [#2](../../issues/2) | `sub/02-hypseek` |
 | [`03-causalbind`](submissions/03-causalbind) | 6 | 9 | 8 | [#3](../../issues/3) | `sub/03-causalbind` |
 | [`04-conglude`](submissions/04-conglude) | 11 | 10 | 15 | [#4](../../issues/4) | `sub/04-conglude` |
@@ -63,13 +64,15 @@ The [A3 run log](submissions/04-conglude/A3_smoke/operator_a5000_report.md) show
 24 GB RTX A5000 ran out of GPU memory during training. The [submission report](submissions/04-conglude/REPORT.md)
 explains why the team kept the original batch sizes.
 
-**SPRINT.** The [submission report](submissions/07-sprint/REPORT.md) records the A2 and A3
-results. Each of those directories contains only a `.gitkeep` placeholder.
+**SPRINT.** The [submission report](submissions/07-sprint/REPORT.md) records the A1 and A2
+review and the A3 cost analysis. Its A2 and A3 directories contain `.gitkeep` placeholders
+because the large run artifacts were not added to this repository.
 
 ## Three checkpoints, three reviews
 
-The team reviews each checkpoint in a pull request before committing GPU time to the next
-stage. [PR #16](../../pull/16) records the partial ConGLUDe submission with A3 still open.
+The team reviewed each checkpoint in a pull request. The project is closed at the final
+submitted evidence state. [PR #16](../../pull/16) records the ConGLUDe review and its archived
+hardware result.
 
 | | checkpoint | contents | cost | what it proves |
 |---|---|---|---|---|
@@ -112,6 +115,9 @@ exists. The report's own statistics are recomputed from per-target scores by
 
 ## Status
 
-Six of the seven models completed checkpoint A. ConGLUDe still needs a successful A3 run
-before retraining can begin. Section 6.5 of the report presents preliminary CausalBind
-results for one policy. The project lead evaluated all five policies on LigUnity.
+**Project complete.** The final archive contains seven A2 reproductions, five completed A3
+smoke runs, the ConGLUDe hardware-limited A3 record, and the SPRINT A3 cost analysis. The
+reports preserve the exact limits of each result. Checkpoint B and most checkpoint C runs are
+not part of this archive, so no further run is implied by the repository. Section 6.5 of the
+report presents preliminary CausalBind results for one policy. The project lead evaluated all
+five policies on LigUnity.

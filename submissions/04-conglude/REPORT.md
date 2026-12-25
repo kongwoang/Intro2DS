@@ -1,6 +1,6 @@
 # Report — ConGLUDe (id: 04-conglude)
 
-Status: **A1 and A2 done. A3 incomplete, and blocked on hardware, not on work.** Everything up to and
+Final archive status: **closed. A1 and A2 are done, and the A3 attempt is recorded as hardware-limited.** Everything up to and
 including SB feature processing has executed. **No training step has completed on any machine**: the
 smoke train, the checkpoint load-back, the resume test and the full epoch have never run to
 completion anywhere. Kaggle ran out of writable disk before reaching them; the operator's RTX A5000

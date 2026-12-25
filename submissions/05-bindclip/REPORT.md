@@ -1,8 +1,8 @@
 # Report — BindCLIP — 05-bindclip
 
-Checkpoint A is complete: environment/source checks, released-checkpoint scoring,
-one-epoch smoke training, checkpoint reload and submission validation passed.
-B and C have not started and remain subject to the merged-review gates.
+The final archive is closed after Checkpoint A. Environment/source checks, released-checkpoint
+scoring, one-epoch smoke training, checkpoint reload and submission validation passed. B and C
+are outside this final archive.
 
 ## A1 — environment and source verification
 

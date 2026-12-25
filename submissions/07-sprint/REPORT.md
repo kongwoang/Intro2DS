@@ -1,5 +1,7 @@
 # Report — SPRINT — Nguyen Hoang Khoi (id: 07-sprint)
 
+The final archive is closed with the A1 and A2 evidence and the recorded A3 cost analysis.
+
 Update this as you go. Short prose per section, not bullet soup: we read this, and it is where you
 tell us things the JSON cannot.
 

@@ -64,13 +64,15 @@ We created a 480-record subset (`10` batches at global `batch_size=48`) in `trai
   - **Checkpoint C (`drugclip_train_ligandish` and `drugclip_train_ligandish_matched`, 58,857 records each, `245,400` steps per arm)**: **`36.20 GPU-hours`** train + `1.30` h eval = **`37.50 GPU-hours` per variant** (**`75.01 GPU-hours` for both C arms**).
   - **Grand Total (B + C1 + C2)**: **`116.95 GPU-hours`** (`A3_smoke/b_c_cost_estimate.json`).
 
+The final archive is closed after the completed A3 timing work. No B or C training run is included.
+
 ## B — retrain on the released training data
 
-A3 smoke (`num_updates = 10`, `0` OOMs) and the isolated 300-update timing run (`0.52582 s/step` on quiet RTX A6000 48 GB with 5/5 fused Uni-Core kernels; `41.94 GPU-hours` for B, `116.95 GPU-hours` total for B + C) are complete. Pending Checkpoint B authorization.
+A3 smoke (`num_updates = 10`, `0` OOMs) and the isolated 300-update timing run (`0.52582 s/step` on quiet RTX A6000 48 GB with 5/5 fused Uni-Core kernels; `41.94 GPU-hours` for B, `116.95 GPU-hours` total for B + C) are complete. The B and C estimates are retained for reference.
 
 ## C — retrain on the supplied variants
 
-Pending Checkpoint B review and merge.
+No C run is included in the final archive.
 
 ## Changes to upstream code
 

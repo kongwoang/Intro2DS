@@ -1,5 +1,7 @@
 # Report — CausalBind — 03-causalbind
 
+The final archive is closed with the reproduction and smoke evidence recorded below.
+
 ## A1 — environment
 
 Built on a single NVIDIA GeForce RTX 3060 (12 GB), which also drives the desktop session

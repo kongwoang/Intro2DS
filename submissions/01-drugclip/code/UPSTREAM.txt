@@ -1,2 +1,2 @@
-url: https://github.com/microsoft/DrugCLIP
-commit: 1234567890abcdef1234567890abcdef12345678
+url: https://github.com/bowen-gao/DrugCLIP
+commit: 7a3a3fa33673f8668c811790f2e4681c98af44ef

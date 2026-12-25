@@ -1,6 +1,6 @@
 # HypSeek · 02-hypseek · Checkpoint A
 
-21 December 2026. The DUD-E reproduction gate passes. The final successful A2 reproduction covers **198/198 targets (4,341,490 ligand records)**, with 1,188 metric comparisons matching the historical results within 1.5e-14. Measured wrapper wall time is 2.417254 hours and the attached-device allocation-time proxy is 4.834508 GPU-hours.
+21 December 2026. The final archive is closed. The DUD-E reproduction gate passes. The final successful A2 reproduction covers **198/198 targets (4,341,490 ligand records)**, with 1,188 metric comparisons matching the historical results within 1.5e-14. Measured wrapper wall time is 2.417254 hours and the attached-device allocation-time proxy is 4.834508 GPU-hours.
 
 ## Submission guide
 
